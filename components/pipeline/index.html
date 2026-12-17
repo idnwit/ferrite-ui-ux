@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Visualization</span>
+  <span class="demo-bar__title">Pipeline</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Training run — click a stage to load its log</h2>
+    <p>Stages of a job with per-stage state. The running stage pulses and updates its progress. Click any stage to load its log below.</p>
+    <div class="demo-stage demo-stage--block">
+
+      <div style="width:100%;display:grid;gap:var(--space-3)">
+        <div class="fe-pipe" id="p1"></div>
+        <section class="fe-panel"><div class="fe-panel__head"><h2 class="fe-panel__title" id="lt">Log</h2><span class="fe-panel__meta" id="lm"></span></div><div class="fe-panel__body fe-panel__body--flush"><pre class="fe-log" id="lg" style="border:0;border-radius:0;max-height:200px"></pre></div></section>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Failed deploy — retry</h2>
+    <p>A failed stage stops the pipeline; later stages stay pending. Retry re-runs from the failed stage and keeps earlier results.</p>
+    <div class="demo-stage demo-stage--block">
+
+      <div style="width:100%;display:grid;gap:var(--space-3)">
+        <div class="fe-pipe" id="p2"></div>
+        <div class="fe-btn-group"><button class="fe-btn fe-btn--primary" id="retry">Retry from Canary</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+function render(host, steps, sel) {
+  host.innerHTML = steps.map(function (s, i) { return '<div class="fe-pipe__step" role="button" tabindex="0" data-i="' + i + '" data-state="' + s.st + '" aria-pressed="' + (sel === i) + '" aria-label="' + s.n + ", " + s.st + '"><span class="fe-pipe__name"><span class="fe-dot"></span>' + s.n + '</span><span class="fe-pipe__meta">' + s.m + "</span></div>"; }).join("");
+}
+var S1 = [{ n: "Data prep", st: "done", m: "12m 04s" }, { n: "Tokenize", st: "done", m: "38m 51s" }, { n: "Train", st: "running", m: "" }, { n: "Eval", st: "pending", m: "—" }, { n: "Export", st: "pending", m: "safetensors" }];
+var step = 18400, sel1 = 2;
+var LOGS = { "Data prep": [["info", "read 2 418 shards from s3://corpus/v7"], ["info", "dedup removed 3.1% rows"], ["info", "wrote 1.92 TiB parquet"]], "Tokenize": [["info", "tokenizer=llama3 vocab=128256"], ["debug", "worker 14 done 182M tokens"], ["info", "total 1.06T tokens"]], "Eval": [], "Export": [] };
+function trainLog() { return [["info", "step " + FeMock.fmt(step) + " loss=1.84 lr=2.0e-4"], ["info", "tokens/s=412k mfu=48.1%"], ["warn", "rank 5 slow all-reduce 812ms"], ["info", "checkpoint step 18 000 saved 141 GiB"]]; }
+function showLog() {
+  var s = S1[sel1], L = s.n === "Train" ? trainLog() : LOGS[s.n];
+  document.getElementById("lt").textContent = s.n + " · log"; document.getElementById("lm").textContent = s.st + (s.st === "running" ? " · following" : "");
+  document.getElementById("lg").innerHTML = L.length ? L.map(function (l, i) { return '<div class="fe-log__line" data-level="' + (l[0] === "error" ? "error" : l[0]) + '"><span class="fe-log__ts">14:' + String(2 + i).padStart(2, "0") + ':11.000</span><span class="fe-log__lvl">' + l[0] + '</span><span class="fe-log__msg">' + l[1] + "</span></div>"; }).join("") : '<div class="fe-log__line"><span class="fe-log__ts">—</span><span class="fe-log__lvl"></span><span class="fe-log__msg" style="color:var(--ink-faint)">Stage has not started. Waits for Train.</span></div>';
+}
+function d1() { S1[2].m = "step " + FeMock.fmt(step) + " / 50" + "\u202f" + "000"; render(document.getElementById("p1"), S1, sel1); showLog(); }
+document.getElementById("p1").addEventListener("click", function (e) { var t = e.target.closest(".fe-pipe__step"); if (t) { sel1 = +t.dataset.i; d1(); document.querySelector('#p1 [data-i="' + sel1 + '"]').focus(); } });
+document.getElementById("p1").addEventListener("keydown", function (e) { var t = e.target.closest(".fe-pipe__step"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
+setInterval(function () { step += 100; if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#p1")) { S1[2].m = "step " + FeMock.fmt(step) + " / 50\u202f000"; document.querySelector('#p1 [data-i="2"] .fe-pipe__meta').textContent = S1[2].m; return; } d1(); }, 1500);
+d1();
+var S2 = [{ n: "Build", st: "done", m: "2m 11s" }, { n: "Test", st: "done", m: "4m 38s · 812 passed" }, { n: "Canary", st: "failed", m: "p99 7.2 ms > 5 ms" }, { n: "Rollout", st: "pending", m: "48 nodes" }, { n: "Verify", st: "pending", m: "—" }];
+function d2() { render(document.getElementById("p2"), S2, -1); }
+var rb = document.getElementById("retry");
+rb.onclick = function () {
+  if (rb.getAttribute("aria-busy")) return; rb.setAttribute("aria-busy", "true");
+  var i = 2; S2[i].st = "running"; S2[i].m = "watching p99 · 0/60 s"; d2();
+  var seq = [function () { S2[2].st = "done"; S2[2].m = "p99 3.9 ms · 60 s"; S2[3].st = "running"; S2[3].m = "12/48 nodes"; }, function () { S2[3].m = "36/48 nodes"; }, function () { S2[3].st = "done"; S2[3].m = "48/48 · 3m 02s"; S2[4].st = "running"; S2[4].m = "health checks"; }, function () { S2[4].st = "done"; S2[4].m = "48 healthy"; rb.removeAttribute("aria-busy"); rb.textContent = "Deployed"; rb.disabled = true; Ferrite.toast({ level: "ok", title: "Deploy v2.14.0 completed", body: "48/48 nodes healthy" }); }];
+  seq.forEach(function (f, k) { setTimeout(function () { f(); d2(); }, 1200 * (k + 1)); });
+};
+d2();
+</script>
+</body>
+</html>

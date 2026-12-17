@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Feedback</span>
+  <span class="demo-bar__title">Spinner</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Sizes</h2>
+    <p>12px inline (default) for text and buttons, 16px <code class="fe-inline-code">--lg</code> for a panel that is waiting. Never larger: a console never blocks the whole screen on a spinner.</p>
+    <div class="demo-stage">
+      <span class="fe-spinner" role="status" aria-label="Loading"></span>
+      <span class="fe-spinner fe-spinner--lg" role="status" aria-label="Loading"></span>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>With a label</h2>
+    <p>Always say what is loading, in the same line.</p>
+    <div class="demo-stage">
+      <span style="display:inline-flex;gap:var(--space-2);align-items:center;font-size:13px;color:var(--ink-muted)"><span class="fe-spinner"></span>Loading 3 regions…</span>
+      <span style="display:inline-flex;gap:var(--space-2);align-items:center;font-size:13px;color:var(--ink-muted)"><span class="fe-spinner"></span>Checking sg-core-07 <span class="fe-num">attempt 2/3</span></span>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>In a button — try it</h2>
+    <p>The built-in busy state of <code class="fe-inline-code">fe-btn</code>: same width, spinner instead of label.</p>
+    <div class="demo-stage">
+      <button class="fe-btn fe-btn--primary" data-fe-busy="1500">Deploy</button>
+      <button class="fe-btn" data-fe-busy="1500">Refresh</button>
+      <button class="fe-btn" aria-busy="true">Saving</button>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Background refresh — try it</h2>
+    <p>Keep the current data on screen and show a small spinner next to the timestamp while it refreshes. Do not blank the panel.</p>
+    <div class="demo-stage">
+      <div class="fe-panel" style="width:420px"><div class="fe-panel__head"><h3 class="fe-panel__title">Throughput</h3><span class="fe-panel__meta" id="upd">updated 14:02:11</span><button class="fe-btn fe-btn--sm fe-btn--ghost" id="rf" aria-label="Refresh" data-tip="Refresh">↻</button></div><div class="fe-panel__body"><span class="fe-num" id="val" style="font-size:20px">12 480</span> <span class="fe-faint">req/s</span></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var t = 11;
+  document.getElementById("rf").addEventListener("click", function () {
+    var u = document.getElementById("upd"); u.innerHTML = '<span class="fe-spinner"></span> refreshing';
+    setTimeout(function () { t += 15; var v = 12000 + Math.round(Math.random() * 900); document.getElementById("val").textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"); u.textContent = "updated 14:02:" + String(t % 60).padStart(2, "0"); }, 1100);
+  });
+</script>
+</body>
+</html>

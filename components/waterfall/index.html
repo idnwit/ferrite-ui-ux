@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterfall — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Visualization</span>
+  <span class="demo-bar__title">Waterfall</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Request trace — click a span, filter by kind</h2>
+    <p>Spans on a shared time axis show where a request spent its time. Click a row for span attributes; click legend items to dim kinds. Switch to the failed trace to see an error span.</p>
+    <div class="demo-stage demo-stage--block">
+
+      <div class="fe-panel" style="width:100%">
+        <div class="fe-panel__head"><div><h2 class="fe-panel__title" id="wt"></h2><span class="fe-panel__meta" id="wm"></span></div>
+          <div class="fe-seg" role="group" aria-label="Trace" id="tr"><button aria-pressed="true" value="ok">req_8f3a2c · 200</button><button aria-pressed="false" value="fail">req_91be07 · 504</button></div></div>
+        <div class="fe-panel__body" style="display:grid;gap:var(--space-3)">
+          <div class="fe-wf" id="wf"></div>
+          <div class="fe-legend" id="wl"></div>
+          <div class="fe-inspect" id="wi" data-empty>Click a span to see its attributes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var T = {
+  ok: { id: "req_8f3a2c", total: 412, status: "200", spans: [
+    ["POST /v1/chat/completions", 0, "net", 0, 412], ["gateway · auth + route", 1, "net", 0, 11], ["scheduler · queue", 1, "queue", 11, 92],
+    ["replica-3 · prefill", 1, "prefill", 103, 58], ["kv-cache · lookup", 2, "net", 103, 6], ["replica-3 · decode", 1, "decode", 161, 243],
+    ["stream · 187 tokens", 2, "decode", 165, 239, "187 tok"], ["gateway · flush", 1, "net", 404, 8]] },
+  fail: { id: "req_91be07", total: 5000, status: "504", spans: [
+    ["POST /v1/chat/completions", 0, "err", 0, 5000], ["gateway · auth + route", 1, "net", 0, 9], ["scheduler · queue", 1, "queue", 9, 4991],
+    ["replica-? · no capacity", 2, "err", 9, 4991, "timeout"]] }
+};
+var KINDS = [["net", "network", "s1"], ["queue", "queue", ""], ["prefill", "prefill", "s3"], ["decode", "decode", "s2"], ["err", "error", ""]];
+var off = {}, cur = "ok", sel = -1;
+function ms(v) { return v >= 1000 ? (v / 1000).toFixed(2) + " s" : v + " ms"; }
+function draw() {
+  var t = T[cur], h = '<div class="fe-wf__axis"><span class="fe-label-text">span</span><div class="ticks">';
+  for (var i = 0; i <= 4; i++) h += "<span>" + (i === 4 ? ms(t.total) : Math.round(t.total * i / 4)) + "</span>";
+  h += "</div><span></span></div>";
+  t.spans.forEach(function (s, i) { h += '<div class="fe-wf__row" role="button" tabindex="0" data-i="' + i + '" aria-pressed="' + (sel === i) + '"' + (off[s[2]] ? " data-dim" : "") + '><span class="fe-wf__name" style="--depth:' + s[1] + '">' + s[0] + '</span><div class="fe-wf__track"><span class="fe-wf__span" data-kind="' + s[2] + '" style="--s:' + (s[3] / t.total * 100).toFixed(2) + "%;--w:" + (s[4] / t.total * 100).toFixed(2) + '%"></span></div><span class="fe-wf__dur">' + (s[5] || ms(s[4])) + "</span></div>"; });
+  document.getElementById("wf").innerHTML = h;
+  document.getElementById("wt").textContent = t.id;
+  document.getElementById("wm").textContent = "POST /v1/chat/completions · " + t.status + " · " + ms(t.total) + " · " + t.spans.length + " spans";
+  document.getElementById("wl").innerHTML = KINDS.map(function (k) { var bg = k[0] === "queue" ? "var(--line-control)" : k[0] === "err" ? "var(--err)" : ""; return '<button class="fe-btn fe-btn--sm fe-btn--ghost" aria-pressed="' + !off[k[0]] + '" data-k="' + k[0] + '"' + (off[k[0]] ? ' style="opacity:.45"' : "") + '><i class="box ' + k[2] + '"' + (bg ? ' style="background:' + bg + '"' : "") + "></i>" + k[1] + "</button>"; }).join("");
+}
+function inspect(i) {
+  sel = i; draw(); var s = T[cur].spans[i], el = document.getElementById("wi"); el.removeAttribute("data-empty");
+  var lv = s[2] === "err" ? '<span class="fe-status fe-status--err"><span class="fe-dot"></span>Error</span>' : '<span class="fe-status fe-status--ok"><span class="fe-dot"></span>Ok</span>';
+  el.innerHTML = '<div class="fe-inspect__title">' + s[0] + " " + lv + '</div><dl class="fe-kv"><dt>Kind</dt><dd class="mono">' + s[2] + '</dd><dt>Start</dt><dd class="mono">+' + ms(s[3]) + '</dd><dt>Duration</dt><dd class="mono">' + ms(s[4]) + ' · ' + (s[4] / T[cur].total * 100).toFixed(1) + ' % of request</dd><dt>Span id</dt><dd class="mono">' + (0x3a00 + i * 977).toString(16) + "e1c" + i + "</dd>" + (s[2] === "err" ? '<dt>Error</dt><dd class="mono">deadline exceeded after 5.00 s · no replica with free kv blocks</dd>' : "") + "</dl>";
+  document.querySelector('#wf [data-i="' + i + '"]').focus();
+}
+document.getElementById("wf").addEventListener("click", function (e) { var r = e.target.closest(".fe-wf__row[data-i]"); if (r) inspect(+r.dataset.i); });
+document.getElementById("wf").addEventListener("keydown", function (e) { var r = e.target.closest(".fe-wf__row[data-i]"); if (!r) return; var i = +r.dataset.i; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inspect(i); } if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); var n = document.querySelector('#wf [data-i="' + (i + (e.key === "ArrowDown" ? 1 : -1)) + '"]'); if (n) n.focus(); } });
+document.getElementById("wl").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; off[b.dataset.k] = !off[b.dataset.k]; draw(); });
+document.getElementById("tr").addEventListener("fe:change", function (e) { cur = e.detail.indexOf("504") > 0 ? "fail" : "ok"; sel = -1; draw(); var el = document.getElementById("wi"); el.setAttribute("data-empty", ""); el.textContent = "Click a span to see its attributes."; });
+draw(); inspect(2); document.activeElement.blur();
+</script>
+</body>
+</html>

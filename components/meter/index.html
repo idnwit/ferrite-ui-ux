@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Meter</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Thresholds</h2>
+    <p>Fill color comes from thresholds (warn ≥ 75%, err ≥ 90%), never from the raw number. The value is always printed with its unit.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-4);width:360px" id="meters"></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Try it</h2>
+    <p>Drag the slider: the level and the label both change at the thresholds.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-3);width:360px"><input type="range" min="0" max="100" value="62" id="rng" aria-label="Disk usage"><div class="fe-meter" id="m-live" role="meter" aria-valuemin="0" aria-valuemax="100"><div class="fe-meter__row"><span>disk /var <span class="fe-badge" id="m-lvl">ok</span></span><span id="m-val"></span></div><div class="fe-meter__track"><div class="fe-meter__fill"></div></div></div></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Missing value</h2>
+    <p>When the source is unavailable show an empty track and —, not 0%.</p>
+    <div class="demo-stage">
+      <div class="fe-meter" style="width:360px"><div class="fe-meter__row"><span>gpu0 memory</span><span>— / 80 GiB</span></div><div class="fe-meter__track"></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+function lvl(p) { return p >= 90 ? "err" : p >= 75 ? "warn" : "ok"; }
+function meter(label, used, total, unit) { var p = used / total * 100; return '<div class="fe-meter" data-level="' + lvl(p) + '" role="meter" aria-label="' + label + '" aria-valuenow="' + p.toFixed(0) + '" aria-valuemin="0" aria-valuemax="100"><div class="fe-meter__row"><span>' + label + '</span><span>' + used + ' / ' + total + ' ' + unit + ' · ' + p.toFixed(0) + '%</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:' + p.toFixed(1) + '%"></div></div></div>'; }
+document.getElementById("meters").innerHTML = meter("cpu hn-edge-01", 22, 64, "cores") + meter("memory hn-edge-01", 51.2, 64, "GiB") + meter("disk /data", 1.87, 2, "TiB");
+var m = document.getElementById("m-live");
+function upd(v) { var l = lvl(v); m.dataset.level = l; m.setAttribute("aria-valuenow", v); m.querySelector(".fe-meter__fill").style.setProperty("--value", v + "%"); document.getElementById("m-val").textContent = (v * 4.8).toFixed(0) + " / 480 GiB · " + v + "%"; var b = document.getElementById("m-lvl"); b.className = "fe-badge fe-badge--" + l; b.textContent = l === "ok" ? "ok" : l === "warn" ? "warn" : "critical"; }
+document.getElementById("rng").addEventListener("input", function () { upd(+this.value); }); upd(62);
+</script>
+</body>
+</html>

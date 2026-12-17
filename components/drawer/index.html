@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Overlays</span>
+  <span class="demo-bar__title">Drawer</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Preview</h2>
+    <p>Static render of the node detail drawer for the reference PNG.</p>
+    <div class="demo-stage">
+      <div style="width:520px">
+      <div class="fe-drawer fe-static" role="presentation">
+        <div class="fe-drawer__head"><div><div style="font-weight:600">hn-edge-02</div><div class="fe-faint fe-num" style="font-size:12px">node-002 · 10.2.0.12</div></div><button class="fe-close" tabindex="-1" aria-label="Close">×</button></div>
+        <div class="fe-drawer__body">
+          <dl class="fe-kv"><dt>Status</dt><dd><span class="fe-status fe-status--warn"><span class="fe-dot"></span>High load</span></dd><dt>Region</dt><dd class="fe-num">hn-edge</dd><dt>CPU</dt><dd class="fe-num">87.4 %</dd><dt>p99</dt><dd class="fe-num">7.20 ms</dd><dt>Version</dt><dd class="fe-num">v2.14.0</dd><dt>Uptime</dt><dd class="fe-num">41d 6h</dd></dl>
+        </div>
+        <div class="fe-drawer__foot"><button class="fe-btn" tabindex="-1">View logs</button><button class="fe-btn fe-btn--danger" tabindex="-1">Drain node</button></div>
+      </div></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Open from a table row — try it</h2>
+    <p>Click a row (or focus it and press Enter) to open the detail sheet on the right. The list stays visible behind the overlay so the user keeps context; the selected row is highlighted. Esc or a backdrop click closes it and returns focus to the row. Use ↑ / ↓ inside the drawer to step to the previous or next node without closing.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-table-wrap" style="width:100%">
+        <table class="fe-table" id="nodes">
+          <thead><tr><th>Node</th><th>Status</th><th class="fe-num" style="text-align:right">CPU</th><th class="fe-num" style="text-align:right">p99</th><th>Version</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="fe-drawer" id="node-drawer" aria-labelledby="dr-title">
+  <div class="fe-drawer__head"><div><div id="dr-title" style="font-weight:600"></div><div class="fe-faint fe-num" id="dr-sub" style="font-size:12px"></div></div><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-drawer__body">
+    <dl class="fe-kv" id="dr-kv"></dl>
+    <div class="fe-panel"><div class="fe-panel__head"><h3 class="fe-panel__title">Recent log</h3></div><div class="fe-panel__body fe-num" id="dr-log" style="font-size:12px;line-height:18px;color:var(--ink-muted)"></div></div>
+  </div>
+  <div class="fe-drawer__foot"><span class="fe-faint" style="margin-right:auto;font-size:12px">↑ ↓ next node · Esc close</span><button class="fe-btn" data-fe-close>Close</button><button class="fe-btn fe-btn--danger" id="dr-drain">Drain node</button></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var nodes = FeMock.nodes.slice(0, 8), tb = document.querySelector("#nodes tbody"), dr = document.getElementById("node-drawer"), cur = 0;
+  function v(x, u) { return x == null ? "—" : x + u; }
+  nodes.forEach(function (n, i) {
+    var tr = document.createElement("tr"); tr.dataset.rowOpen = i; tr.tabIndex = 0;
+    tr.innerHTML = "<td>" + n.name + ' <span class="id">· ' + n.ip + "</span></td><td><span class=\"fe-status fe-status--" + n.level + '"><span class="fe-dot"></span>' + n.status + '</span></td><td class="fe-num" style="text-align:right">' + v(n.cpu, " %") + '</td><td class="fe-num" style="text-align:right">' + v(n.p99, " ms") + '</td><td class="fe-num">' + n.version + "</td>";
+    tb.appendChild(tr);
+  });
+  function fill(i) {
+    cur = (i + nodes.length) % nodes.length; var n = nodes[cur];
+    tb.querySelectorAll("tr").forEach(function (r, k) { r.setAttribute("aria-current", String(k === cur)); });
+    document.getElementById("dr-title").textContent = n.name;
+    document.getElementById("dr-sub").textContent = n.id + " · " + n.ip;
+    document.getElementById("dr-kv").innerHTML = '<dt>Status</dt><dd><span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + "</span></dd><dt>Region</dt><dd class=\"fe-num\">" + n.region + '</dd><dt>CPU</dt><dd class="fe-num">' + v(n.cpu, " %") + '</dd><dt>Memory</dt><dd class="fe-num">' + v(n.mem, " GiB") + '</dd><dt>p99</dt><dd class="fe-num">' + v(n.p99, " ms") + '</dd><dt>Version</dt><dd class="fe-num">' + n.version + '</dd><dt>Uptime</dt><dd class="fe-num">' + n.uptime + "</dd>";
+    var log = ""; for (var k = 0; k < 5; k++) { var l = FeMock.logLine(cur * 7 + k); log += l.ts + "  " + l.level.padEnd(5) + "  " + l.msg + "<br>"; }
+    document.getElementById("dr-log").innerHTML = log;
+  }
+  tb.addEventListener("click", function (e) { var r = e.target.closest("tr"); if (!r) return; r.focus(); fill(+r.dataset.rowOpen); Ferrite.openDialog(dr); });
+  tb.addEventListener("keydown", function (e) { if (e.key === "Enter") e.target.click(); });
+  dr.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); fill(cur + (e.key === "ArrowDown" ? 1 : -1)); } });
+  dr.addEventListener("close", function () { var r = tb.rows[cur]; r.removeAttribute("aria-current"); r.focus(); });
+  document.getElementById("dr-drain").addEventListener("click", function () { Ferrite.toast({ level: "ok", title: nodes[cur].name + " drained", body: "Jobs rescheduled in 2.8 s" }); dr.close(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command palette — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Overlays</span>
+  <span class="demo-bar__title">Command palette</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Preview</h2>
+    <p>Static render for the reference PNG.</p>
+    <div class="demo-stage">
+      <div class="fe-cmdk fe-static" id="cmdk-static">
+        <input class="fe-cmdk__input" placeholder="Type a command or search…" aria-label="Command" tabindex="-1">
+        <div class="fe-cmdk__list" role="listbox"><div class="fe-cmdk__group">Navigate</div>
+      <div class="fe-cmdk__item" role="option" aria-selected="true"><span>Go to Nodes</span><span class="fe-meta">g n</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Go to Deployments</span><span class="fe-meta">g d</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Go to Logs</span><span class="fe-meta">g l</span></div>
+      <div class="fe-cmdk__group">Actions</div>
+      <div class="fe-cmdk__item" role="option"><span>Deploy v2.15.0</span><span class="fe-meta">prod-hn-01</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Restart sg-core-07</span><span class="fe-meta">node</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Drain hn-edge-02…</span><span class="fe-meta">node</span></div>
+      <div class="fe-cmdk__group">Resources</div>
+      <div class="fe-cmdk__item" role="option"><span>hn-edge-02</span><span class="fe-meta">10.2.0.12</span></div>
+      <div class="fe-cmdk__item" role="option"><span>job-7f3a2c</span><span class="fe-meta">running</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Toggle theme</span><span class="fe-meta">settings</span></div>
+      <div class="fe-cmdk__empty fe-empty" hidden style="padding:var(--space-5)"><p class="fe-empty__title">No commands match</p><div class="fe-empty__body">Try a node name, an action verb, or a page.</div></div></div>
+        <div class="fe-cmdk__foot"><span><span class="fe-kbd">↑</span> <span class="fe-kbd">↓</span> move</span><span><span class="fe-kbd">↵</span> run</span><span><span class="fe-kbd">esc</span> close</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Open it — try it</h2>
+    <p>Press <span class="fe-kbd">⌘K</span> / <span class="fe-kbd">Ctrl K</span> anywhere, or click the button. Type to filter; groups with no matches hide. ↑ / ↓ move, Enter runs, Esc closes. Destructive commands end with … and open their usual confirm dialog.</p>
+    <div class="demo-stage">
+      <button class="fe-btn" data-fe-open="#cmdk">Search or run a command <span class="fe-kbd">⌘K</span></button>
+    </div>
+  </section>
+</main>
+
+<dialog class="fe-cmdk" id="cmdk" data-fe-cmdk aria-label="Command palette">
+  <input class="fe-cmdk__input" placeholder="Type a command or search…" aria-label="Command" role="combobox" aria-controls="cmdk-list" aria-expanded="true">
+  <div class="fe-cmdk__list" role="listbox" id="cmdk-list"><div class="fe-cmdk__group">Navigate</div>
+      <div class="fe-cmdk__item" role="option" aria-selected="true"><span>Go to Nodes</span><span class="fe-meta">g n</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Go to Deployments</span><span class="fe-meta">g d</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Go to Logs</span><span class="fe-meta">g l</span></div>
+      <div class="fe-cmdk__group">Actions</div>
+      <div class="fe-cmdk__item" role="option"><span>Deploy v2.15.0</span><span class="fe-meta">prod-hn-01</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Restart sg-core-07</span><span class="fe-meta">node</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Drain hn-edge-02…</span><span class="fe-meta">node</span></div>
+      <div class="fe-cmdk__group">Resources</div>
+      <div class="fe-cmdk__item" role="option"><span>hn-edge-02</span><span class="fe-meta">10.2.0.12</span></div>
+      <div class="fe-cmdk__item" role="option"><span>job-7f3a2c</span><span class="fe-meta">running</span></div>
+      <div class="fe-cmdk__item" role="option"><span>Toggle theme</span><span class="fe-meta">settings</span></div>
+      <div class="fe-cmdk__empty fe-empty" hidden style="padding:var(--space-5)"><p class="fe-empty__title">No commands match</p><div class="fe-empty__body">Try a node name, an action verb, or a page.</div></div></div>
+  <div class="fe-cmdk__foot"><span><span class="fe-kbd">↑</span> <span class="fe-kbd">↓</span> move</span><span><span class="fe-kbd">↵</span> run</span><span><span class="fe-kbd">esc</span> close</span></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+document.getElementById("cmdk-static").addEventListener("click", function (e) { e.stopPropagation(); });
+  var cm = document.getElementById("cmdk");
+  cm.addEventListener("close", function () {
+    var i = cm.querySelector(".fe-cmdk__input"); i.value = ""; i.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  cm.addEventListener("click", function (e) {
+    var it = e.target.closest(".fe-cmdk__item"); if (!it) return;
+    var label = it.querySelector("span").textContent;
+    if (label === "Toggle theme") setTimeout(function () { document.querySelector("[data-fe-theme-toggle]").click(); }, 0);
+  });
+</script>
+</body>
+</html>

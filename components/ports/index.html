@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Visualization</span>
+  <span class="demo-bar__title">Ports</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>leaf-a1 front panel — hover, click, filter</h2>
+    <p>Ports are laid out in physical order (two rows of 26, odd on top like the faceplate). Speed is a text label, state is colour plus the tooltip word. Click a port for details; “Problems only” dims healthy ports without moving them. A port flaps every few seconds to show live updates.</p>
+    <div class="demo-stage demo-stage--block">
+
+      <div class="fe-panel" style="width:100%">
+        <div class="fe-panel__head"><div><h2 class="fe-panel__title">leaf-a1 · 48×25G + 4×100G</h2><span class="fe-panel__meta" id="pm"></span></div>
+          <div class="fe-seg" role="group" aria-label="Filter" id="pf"><button aria-pressed="true" value="all">all</button><button aria-pressed="false" value="problems">problems only</button></div></div>
+        <div class="fe-panel__body" style="display:grid;gap:var(--space-4)">
+          <div class="fe-ports" style="--cols:26" id="ports"></div>
+          <div class="fe-legend"><span><i class="box" style="background:var(--ok)"></i>up</span><span><i class="box" style="background:var(--warn)"></i>high util / flapping</span><span><i class="box" style="background:var(--err)"></i>errors</span><span><i class="box" style="background:transparent;border:1px dashed var(--line-strong)"></i>down</span></div>
+          <div class="fe-inspect" id="pi" data-empty>Click a port to see counters.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var P = [];
+for (var i = 1; i <= 52; i++) { var up = i <= 48 ? 25 : 100, st = "up"; if (i === 7) st = "err"; else if (i === 18 || i === 31) st = "warn"; else if (i === 40 || i === 44 || i === 50) st = "down"; P.push({ n: i, sp: up, st: st, rx: st === "down" ? 0 : +(up * (st === "warn" ? .92 : .3 + FeMock.rnd() * .45)).toFixed(1), crc: st === "err" ? 1200 : 0, peer: st === "down" ? "—" : (i % 2 ? "hn-dc1-" : "sg-core-") + String(i).padStart(2, "0") }); }
+var filter = "all", sel = null;
+var WORD = { up: "up", warn: "high util", err: "crc errors", down: "down" };
+function order() { var o = []; for (var c = 0; c < 26; c++) o.push(P[c * 2]); for (c = 0; c < 26; c++) o.push(P[c * 2 + 1]); return o; }
+function tip(p) { return "Eth1/" + p.n + " · " + WORD[p.st] + " · " + p.sp + "G" + (p.st === "down" ? "" : "\nrx " + p.rx + " Gbps") + (p.crc ? "\ncrc " + FeMock.fmt(p.crc) + "/s" : ""); }
+function draw() {
+  var h = ""; order().forEach(function (p) { var t = tip(p); h += '<span class="fe-port" role="button" tabindex="0" data-n="' + p.n + '" data-state="' + p.st + '" aria-pressed="' + (sel === p.n) + '" data-tip="' + t + '" aria-label="' + t.replace(/\n/g, ", ") + '"' + (filter === "problems" && p.st === "up" ? ' style="opacity:.25"' : "") + ">" + p.n + "<small>" + p.sp + "G</small></span>"; });
+  document.getElementById("ports").innerHTML = h;
+  var c = { up: 0, warn: 0, err: 0, down: 0 }; P.forEach(function (p) { c[p.st]++; });
+  document.getElementById("pm").textContent = c.up + " up · " + c.warn + " warn · " + c.err + " err · " + c.down + " down";
+  if (sel) inspect(sel);
+}
+function inspect(n) {
+  sel = n; var p = P[n - 1], el = document.getElementById("pi"); el.removeAttribute("data-empty");
+  var lv = { up: "ok", warn: "warn", err: "err", down: "off" }[p.st];
+  el.innerHTML = '<div class="fe-inspect__title">Eth1/' + p.n + ' <span class="fe-status fe-status--' + lv + '"><span class="fe-dot"></span>' + WORD[p.st] + '</span></div><dl class="fe-kv"><dt>Speed</dt><dd class="mono">' + p.sp + ' G</dd><dt>Peer</dt><dd class="mono">' + p.peer + '</dd><dt>rx</dt><dd class="mono">' + (p.st === "down" ? "—" : p.rx + " Gbps") + '</dd><dt>CRC errors</dt><dd class="mono">' + FeMock.fmt(p.crc) + ' /s</dd></dl><div class="fe-btn-group"><button class="fe-btn fe-btn--sm" data-fe-busy="800">Clear counters</button>' + (p.st === "down" ? '<button class="fe-btn fe-btn--sm">Admin up</button>' : '<button class="fe-btn fe-btn--sm fe-btn--danger">Shut port</button>') + "</div>";
+}
+document.getElementById("ports").addEventListener("click", function (e) { var t = e.target.closest(".fe-port"); if (t) { sel = +t.dataset.n; draw(); document.querySelector('#ports [data-n="' + sel + '"]').focus(); } });
+document.getElementById("ports").addEventListener("keydown", function (e) { var t = e.target.closest(".fe-port"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
+document.getElementById("pf").addEventListener("fe:change", function (e) { filter = e.detail === "all" ? "all" : "problems"; draw(); });
+var flap = P[22];
+setInterval(function () { if (document.activeElement && document.activeElement.classList.contains("fe-port")) return; flap.st = flap.st === "up" ? "warn" : "up"; draw(); }, 4000);
+draw();
+</script>
+</body>
+</html>

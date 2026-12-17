@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Field</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Controls</h2>
+    <p>Label above, control, help text below. Machine values (hostname, IP, path) use the mono input. Units live in the label or a suffix addon, never in the value.</p>
+    <div class="demo-stage" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)">
+      <div class="fe-field">
+        <label for="f-name">Cluster name</label>
+        <input id="f-name" class="fe-input" value="Production EU">
+        <span class="fe-help">Shown in the nav and in alerts.</span>
+      </div>
+      <div class="fe-field">
+        <label for="f-host">Hostname</label>
+        <input id="f-host" class="fe-input fe-input--mono" value="hn-edge-01.int" spellcheck="false">
+        <span class="fe-help">Lowercase, a–z 0–9 and dashes.</span>
+      </div>
+      <div class="fe-field">
+        <label for="f-region">Region</label>
+        <select id="f-region" class="fe-select"><option>hn-dc1</option><option selected>sg-core</option><option>hn-edge</option><option>fra-02</option></select>
+        <span class="fe-help">Cannot be changed after create.</span>
+      </div>
+      <div class="fe-field">
+        <label for="f-timeout">Request timeout</label>
+        <div class="fe-input-group"><input id="f-timeout" class="fe-input fe-input--mono" value="5000" inputmode="numeric"><span class="fe-addon fe-addon--suffix">ms</span></div>
+        <span class="fe-help">100–60 000 ms. Default 5 000.</span>
+      </div>
+      <div class="fe-field">
+        <label for="f-path">Data path</label>
+        <div class="fe-input-group"><span class="fe-addon">/var/</span><input id="f-path" class="fe-input fe-input--mono" value="lib/ferrite"></div>
+        <span class="fe-help">Absolute path on every node.</span>
+      </div>
+      <div class="fe-field">
+        <label for="f-dis">Cluster ID</label>
+        <input id="f-dis" class="fe-input fe-input--mono" value="cl-8f3a91" disabled>
+        <span class="fe-help">Read-only. Assigned at create.</span>
+      </div>
+      <div class="fe-field" style="grid-column:span 3">
+        <label for="f-notes">Startup flags</label>
+        <textarea id="f-notes" class="fe-textarea" spellcheck="false">--max-conns=1024
+--log-level=info</textarea>
+        <span class="fe-help">One flag per line.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Validation — try it</h2>
+    <p>Validate on blur, not on every keystroke. Once a field shows an error, re-check on input so the error clears as soon as the value is fixed. Submit validates everything and focuses the first invalid field.</p>
+    <form class="demo-stage" id="vform" novalidate style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)">
+      <div class="fe-field">
+        <label for="v-host">Hostname <span class="fe-faint" aria-hidden="true">*</span></label>
+        <input id="v-host" name="host" class="fe-input fe-input--mono" required data-rule="host" placeholder="e.g. sg-core-07" aria-describedby="v-host-h" spellcheck="false">
+        <span class="fe-help" id="v-host-h" data-help="Lowercase, a–z 0–9 and dashes.">Lowercase, a–z 0–9 and dashes.</span>
+      </div>
+      <div class="fe-field">
+        <label for="v-port">Port <span class="fe-faint" aria-hidden="true">*</span></label>
+        <input id="v-port" name="port" class="fe-input fe-input--mono" required data-rule="port" value="80800" inputmode="numeric" aria-describedby="v-port-h">
+        <span class="fe-help" id="v-port-h" data-help="1024–65 535.">1024–65 535.</span>
+      </div>
+      <div class="fe-field">
+        <label for="v-cap">Disk quota</label>
+        <div class="fe-input-group"><input id="v-cap" name="cap" class="fe-input fe-input--mono" data-rule="num" value="500" aria-describedby="v-cap-h"><span class="fe-addon fe-addon--suffix">GiB</span></div>
+        <span class="fe-help" id="v-cap-h" data-help="Optional. Empty means no quota.">Optional. Empty means no quota.</span>
+      </div>
+      <div class="fe-row" style="grid-column:span 3">
+        <button class="fe-btn fe-btn--primary" type="submit">Add node</button>
+        <span class="fe-help" id="v-sum" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var rules = {
+    host: function (v) { return !v ? "Enter a hostname." : /^[a-z0-9-]+$/.test(v) ? "" : "Use lowercase a–z, 0–9 and dashes only."; },
+    port: function (v) { if (!v) return "Enter a port."; var n = +v; return /^\d+$/.test(v) && n >= 1024 && n <= 65535 ? "" : "Port must be 1024–65 535. Got " + v + "."; },
+    num: function (v) { return !v || /^\d+$/.test(v) ? "" : "Enter a whole number of GiB."; }
+  };
+  function check(inp) {
+    var msg = rules[inp.dataset.rule](inp.value.trim()), help = document.getElementById(inp.getAttribute("aria-describedby"));
+    inp.setAttribute("aria-invalid", msg ? "true" : "false");
+    help.textContent = msg || help.dataset.help; help.classList.toggle("fe-help--err", !!msg);
+    return !msg;
+  }
+  var form = document.getElementById("vform");
+  form.querySelectorAll("[data-rule]").forEach(function (i) {
+    i.addEventListener("blur", function () { check(i); });
+    i.addEventListener("input", function () { if (i.getAttribute("aria-invalid") === "true") check(i); });
+  });
+  check(document.getElementById("v-port"));
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var bad = [].filter.call(form.querySelectorAll("[data-rule]"), function (i) { return !check(i); });
+    document.getElementById("v-sum").textContent = bad.length ? bad.length + " field" + (bad.length > 1 ? "s" : "") + " need fixing." : "";
+    if (bad.length) { bad[0].focus(); return; }
+    Ferrite.toast({ level: "ok", title: document.getElementById("v-host").value + " added", body: "Joining cluster on port " + document.getElementById("v-port").value });
+  });
+})();
+</script>
+</body>
+</html>

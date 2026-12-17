@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Segmented</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Time range — try it</h2>
+    <p>Pick a range; the panel's numbers change in place. The selection is a view filter: it never saves anything and belongs in the URL (<code class="fe-inline-code">?range=6h</code>).</p>
+    <div class="fe-panel" style="max-width:720px">
+      <div class="fe-panel__head">
+        <h3 class="fe-panel__title">Request latency · prod-eu</h3>
+        <span class="fe-spacer"></span>
+        <div class="fe-seg" role="group" aria-label="Time range" id="range">
+          <button type="button" value="1h" aria-pressed="false">1h</button>
+          <button type="button" value="6h" aria-pressed="true">6h</button>
+          <button type="button" value="24h" aria-pressed="false">24h</button>
+          <button type="button" value="7d" aria-pressed="false">7d</button>
+        </div>
+      </div>
+      <div class="fe-panel__body fe-panel__body--flush">
+        <div class="fe-stats" id="stats" style="border:0;border-radius:0"></div>
+      </div>
+      <div class="fe-panel__foot fe-mono" id="foot"></div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Other uses</h2>
+    <p>View mode and unit switches. Keep labels to one short word or value; 2–5 segments.</p>
+    <div class="demo-stage" style="align-items:center">
+      <div class="fe-seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Table</button><button type="button" aria-pressed="false">Map</button></div>
+      <div class="fe-seg" role="group" aria-label="Unit"><button type="button" aria-pressed="false">ops/s</button><button type="button" aria-pressed="true">MiB/s</button></div>
+      <div class="fe-seg" role="group" aria-label="Log level"><button type="button" aria-pressed="true">all</button><button type="button" aria-pressed="false">warn</button><button type="button" aria-pressed="false">error</button></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var data = {
+    "1h": { p50: "2.31", p99: "6.84", rps: 18240, err: "0.02", n: "60 points · 1 min step" },
+    "6h": { p50: "2.18", p99: "7.20", rps: 17105, err: "0.04", n: "72 points · 5 min step" },
+    "24h": { p50: "2.05", p99: "5.91", rps: 14388, err: "0.03", n: "96 points · 15 min step" },
+    "7d": { p50: "2.12", p99: "6.02", rps: 13902, err: "0.05", n: "168 points · 1 h step" }
+  };
+  function render(r) {
+    var d = data[r];
+    document.getElementById("stats").innerHTML =
+      stat("p50", d.p50, "ms") + stat("p99", d.p99, "ms") + stat("Throughput", FeMock.fmt(d.rps), "req/s") + stat("Errors", d.err, "%");
+    document.getElementById("foot").textContent = "range=" + r + " · " + d.n;
+  }
+  function stat(k, v, u) { return '<div class="fe-stat"><div class="fe-stat__label">' + k + '</div><div class="fe-stat__value fe-num">' + v + ' <span class="fe-stat__unit">' + u + "</span></div></div>"; }
+  document.getElementById("range").addEventListener("fe:change", function (e) { render(e.detail); var u = new URLSearchParams(location.search); u.set("range", e.detail); history.replaceState(null, "", "?" + u); });
+  render("6h");
+})();
+</script>
+</body>
+</html>

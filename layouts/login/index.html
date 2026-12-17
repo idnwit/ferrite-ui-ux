@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Standalone</span>
+  <span class="demo-bar__title">Login</span>
+  <span class="fe-spacer"></span>
+  <span class="fe-faint" style="font-size:12px">Try: any email + password "wrong" for the error state</span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="fe-auth">
+  <div class="fe-auth__card">
+    <div class="fe-auth__brand"><span class="fe-mark"></span>ferrite</div>
+    <div>
+      <h1 class="fe-auth__title">Sign in to console</h1>
+      <p class="fe-muted" style="margin:4px 0 0;font-size:13px">acme-infra · prod-apse1</p>
+    </div>
+
+    <div class="fe-alert fe-alert--err" role="alert" id="err" hidden>
+      <span class="fe-alert__tag">err</span>
+      <div><div class="fe-alert__title">Email or password is incorrect</div><div class="fe-alert__body">4 attempts left before a 15 min lock.</div></div><span></span>
+    </div>
+
+    <button class="fe-btn fe-btn--lg fe-btn--block" id="sso" type="button">Continue with SSO · okta</button>
+    <div class="fe-auth__or">or</div>
+
+    <form class="fe-stack" id="form" novalidate>
+      <div class="fe-field"><label for="email">Email</label><input class="fe-input" style="height:32px" id="email" type="email" autocomplete="username" placeholder="you@acme.io" required><span class="fe-help fe-help--err" id="email-err" hidden>Enter an email like name@acme.io</span></div>
+      <div class="fe-field">
+        <div class="fe-row" style="justify-content:space-between"><label for="pw" class="fe-field-label">Password</label><a href="#" style="font-size:12px">Forgot password</a></div>
+        <div class="fe-row" style="flex-wrap:nowrap;gap:4px"><input class="fe-input" style="height:32px" id="pw" type="password" autocomplete="current-password" required><button class="fe-btn fe-btn--lg fe-btn--ghost" type="button" id="reveal" aria-pressed="false" aria-label="Show password">Show</button></div>
+        <span class="fe-help" id="caps" hidden>Caps Lock is on</span>
+      </div>
+      <label class="fe-choice"><input type="checkbox" class="fe-check" checked>Keep me signed in for 12 h</label>
+      <button class="fe-btn fe-btn--lg fe-btn--primary fe-btn--block" type="submit" id="go">Sign in</button>
+    </form>
+
+    <div class="fe-auth__foot">v2.14.0 · <a href="#">status</a> · <a href="#">docs</a></div>
+  </div>
+</main>
+
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $("reveal").addEventListener("click", function () { var on = $("pw").type === "password"; $("pw").type = on ? "text" : "password"; this.textContent = on ? "Hide" : "Show"; this.setAttribute("aria-pressed", String(on)); this.setAttribute("aria-label", on ? "Hide password" : "Show password"); });
+  $("pw").addEventListener("keyup", function (e) { $("caps").hidden = !(e.getModifierState && e.getModifierState("CapsLock")); });
+  $("email").addEventListener("blur", function () { if (this.value) check(); });
+  function check() { var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value); $("email").setAttribute("aria-invalid", String(!ok)); $("email-err").hidden = ok; return ok; }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault(); $("err").hidden = true;
+    if (!check()) { $("email").focus(); return; }
+    if (!$("pw").value) { $("pw").setAttribute("aria-invalid", "true"); $("pw").focus(); return; }
+    $("pw").removeAttribute("aria-invalid");
+    var b = $("go"); b.setAttribute("aria-busy", "true"); b.disabled = true;
+    setTimeout(function () {
+      b.removeAttribute("aria-busy"); b.disabled = false;
+      if ($("pw").value === "wrong") { $("err").hidden = false; $("pw").value = ""; $("pw").focus(); }
+      else Ferrite.toast({ level: "ok", title: "Signed in as " + $("email").value, body: "Redirecting to /overview" });
+    }, 900);
+  });
+  $("sso").addEventListener("click", function () { var b = this; b.setAttribute("aria-busy", "true"); setTimeout(function () { b.removeAttribute("aria-busy"); Ferrite.toast({ level: "info", title: "Redirecting to okta", body: "acme.okta.com/app/ferrite" }); }, 900); });
+  if (new URLSearchParams(location.search).has("shot")) { $("email").value = "giang@acme.io"; $("err").hidden = false; $("pw").setAttribute("aria-invalid", "true"); }
+})();
+</script>
+</body>
+</html>

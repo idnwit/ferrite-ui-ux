@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Overlays</span>
+  <span class="demo-bar__title">Popover</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Filter popover — try it</h2>
+    <p>Non-modal panel anchored to its trigger. Changes are staged until Apply, so the table does not reflow under the pointer. The trigger shows the active count. Esc or an outside click discards unapplied changes.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-3);width:100%;min-height:320px;align-content:start">
+      <div class="fe-toolbar" style="display:flex;gap:var(--space-2);align-items:center">
+        <div class="fe-dropdown" data-fe-menu>
+          <button class="fe-btn fe-btn--sm" aria-haspopup="dialog" aria-expanded="true" id="flt-btn">Status · <span class="fe-num" id="flt-count">2</span></button>
+          <div class="fe-popover" role="dialog" aria-label="Filter by status" id="flt-pop">
+            <div style="font-weight:600">Filter by status</div>
+            <label class="fe-choice"><input type="checkbox" class="fe-check" value="ok" checked> Healthy</label>
+            <label class="fe-choice"><input type="checkbox" class="fe-check" value="warn" checked> High load</label>
+            <label class="fe-choice"><input type="checkbox" class="fe-check" value="err"> Unreachable</label>
+            <label class="fe-choice"><input type="checkbox" class="fe-check" value="off"> Drained</label>
+            <div class="fe-btn-group" style="justify-content:flex-end"><button class="fe-btn fe-btn--sm" id="flt-reset">Reset</button><button class="fe-btn fe-btn--sm fe-btn--primary" id="flt-apply">Apply</button></div>
+          </div>
+        </div>
+        <span class="fe-faint" style="font-size:12px" id="flt-sum"></span>
+      </div>
+      <div class="fe-faint fe-num" style="font-size:12px" id="flt-list"></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Details popover</h2>
+    <p>Click an ID to peek at its details without leaving the list. Keep it to a handful of key/value rows and one link to the full page.</p>
+    <div class="demo-stage">
+      <div class="fe-dropdown" data-fe-menu>
+        <button class="fe-btn fe-btn--sm fe-btn--ghost fe-num" aria-haspopup="dialog" aria-expanded="false">job-7f3a2c</button>
+        <div class="fe-popover" role="dialog" aria-label="job-7f3a2c details" hidden>
+          <dl class="fe-kv"><dt>Status</dt><dd><span class="fe-status fe-status--ok"><span class="fe-dot"></span>Running</span></dd><dt>Node</dt><dd class="fe-num">hn-edge-02</dd><dt>Started</dt><dd class="fe-num">14:02:11</dd><dt>GPU</dt><dd class="fe-num">4 × a100</dd></dl>
+          <a href="#" onclick="return false">Open job →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var pop = document.getElementById("flt-pop");
+  function counts() { var c = {}; FeMock.nodes.forEach(function (n) { c[n.level] = (c[n.level] || 0) + 1; }); return c; }
+  function apply() {
+    var on = [].slice.call(pop.querySelectorAll("input:checked")).map(function (i) { return i.value; });
+    var list = FeMock.nodes.filter(function (n) { return on.indexOf(n.level) >= 0; });
+    document.getElementById("flt-count").textContent = on.length;
+    document.getElementById("flt-sum").textContent = list.length + " of " + FeMock.nodes.length + " nodes";
+    document.getElementById("flt-list").textContent = list.slice(0, 12).map(function (n) { return n.name; }).join("  ") + (list.length > 12 ? "  …" : "");
+  }
+  document.getElementById("flt-apply").addEventListener("click", function () { apply(); pop.hidden = true; document.getElementById("flt-btn").setAttribute("aria-expanded", "false"); document.getElementById("flt-btn").focus(); });
+  document.getElementById("flt-reset").addEventListener("click", function () { pop.querySelectorAll("input").forEach(function (i) { i.checked = true; }); });
+  apply();
+</script>
+</body>
+</html>

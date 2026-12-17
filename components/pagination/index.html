@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Pagination</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Over a table</h2>
+    <p>48 nodes from mock data. Change page size, step with Prev / Next or jump to a page. The range label always states exactly what is on screen.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-table-wrap"><table class="fe-table"><thead><tr><th>Node</th><th>Status</th><th class="num">CPU %</th><th class="num">p99 ms</th></tr></thead><tbody id="pg-body"></tbody></table></div>
+      <nav class="fe-pager" aria-label="Pagination" id="pager">
+        <span class="fe-pager__range" id="pg-range" aria-live="polite"></span>
+        <span class="fe-spacer"></span>
+        <label>Rows <select class="fe-select" id="pg-size"><option>10</option><option selected>15</option><option>25</option><option>50</option></select></label>
+        <button class="fe-btn fe-btn--sm" id="pg-prev">Prev</button>
+        <span class="fe-pager__pages" id="pg-pages"></span>
+        <button class="fe-btn fe-btn--sm" id="pg-next">Next</button>
+      </nav>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Cursor variant</h2>
+    <p>For log or event streams with no stable total, show only Prev / Next and the time range. Never fake a page count.</p>
+    <div class="demo-stage  demo-stage--block">
+      <nav class="fe-pager" aria-label="Events pagination"><span class="fe-pager__range">14:02:11 → 13:12:55 · 50 per page</span><span class="fe-spacer"></span><button class="fe-btn fe-btn--sm" disabled>Newer</button><button class="fe-btn fe-btn--sm">Older</button></nav>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var N = FeMock.nodes, page = 1, size = 15;
+function render() {
+  var pages = Math.ceil(N.length / size); page = Math.min(page, pages);
+  var s = (page - 1) * size, rows = N.slice(s, s + size);
+  document.getElementById("pg-body").innerHTML = rows.map(function (n) { return '<tr><td>' + n.name + ' <span class="id">· ' + n.ip + '</span></td><td><span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + '</span></td><td class="num">' + (n.cpu == null ? '—' : n.cpu.toFixed(1)) + '</td><td class="num">' + (n.p99 == null ? '—' : n.p99.toFixed(2)) + '</td></tr>'; }).join("");
+  document.getElementById("pg-range").textContent = (s + 1) + "–" + (s + rows.length) + " of " + N.length + " nodes";
+  var html = "", list = [];
+  for (var i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - page) <= 1) list.push(i);
+  list.forEach(function (i, k) { if (k && i - list[k - 1] > 1) html += '<span class="fe-pager__gap">…</span>'; html += '<button class="fe-pager__page" data-p="' + i + '"' + (i === page ? ' aria-current="page"' : '') + ' aria-label="Page ' + i + '">' + i + '</button>'; });
+  document.getElementById("pg-pages").innerHTML = html;
+  document.getElementById("pg-prev").disabled = page === 1; document.getElementById("pg-next").disabled = page === pages;
+}
+document.getElementById("pager").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.id === "pg-prev") page--; else if (b.id === "pg-next") page++; else if (b.dataset.p) page = +b.dataset.p; render();
+});
+document.getElementById("pg-size").addEventListener("change", function () { size = +this.value; page = 1; render(); });
+render();
+</script>
+</body>
+</html>

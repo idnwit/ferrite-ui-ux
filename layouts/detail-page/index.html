@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail page — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Resource detail</span>
+  <span class="demo-bar__title">Detail page</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#">Overview</a>
+    <a class="fe-nav__item" href="#" aria-current="page">Nodes <span class="fe-count">48</span></a>
+    <a class="fe-nav__item" href="#">Deployments <span class="fe-count">7</span></a>
+    <a class="fe-nav__item" href="#">Volumes <span class="fe-count">112</span></a>
+    <a class="fe-nav__item" href="#">Events</a>
+    <div class="fe-nav__section">Observe</div>
+    <a class="fe-nav__item" href="#">Logs</a>
+    <a class="fe-nav__item" href="#">Alerts <span class="fe-count">2</span></a>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-pagehead">
+      <div>
+        <ol class="fe-crumbs" aria-label="Breadcrumb" style="margin-bottom:4px"><li><a href="#">prod-apse1</a></li><li><a href="#">nodes</a></li><li aria-current="page">hn-edge-02</li></ol>
+        <h1 class="fe-pagehead__title">hn-edge-02 <span class="fe-status fe-status--warn" id="status"><span class="fe-dot"></span>High load</span></h1>
+        <div class="fe-row fe-faint" style="margin-top:4px;font-size:12px"><span class="fe-hash"><span>node-002</span><button class="fe-hash__copy" data-fe-copy="node-002" aria-label="Copy ID">copy</button></span><span>·</span><span class="fe-num">10.0.4.12</span><span>·</span><span>created 2026-09-02 by giang</span></div>
+      </div>
+      <div class="fe-toolbar">
+        <button class="fe-btn" data-fe-busy="1200" id="restart">Restart</button>
+        <button class="fe-btn" id="cordon">Cordon</button>
+        <div class="fe-dropdown" data-fe-menu>
+          <button class="fe-btn" aria-haspopup="menu" aria-expanded="false">More ▾</button>
+          <div class="fe-menu" data-align="end" role="menu" hidden>
+            <button class="fe-menu__item" role="menuitem" data-fe-copy="ssh ops@10.0.4.12">Copy SSH command</button>
+            <button class="fe-menu__item" role="menuitem" data-fe-toast='{"level":"ok","title":"Snapshot snap-0413 queued","body":"12.1 GiB · ETA 40 s"}'>Take snapshot <span class="fe-kbd">S</span></button>
+            <button class="fe-menu__item" role="menuitem" aria-disabled="true" data-tip="Node is not drained">Upgrade kernel</button>
+            <div class="fe-menu__sep"></div>
+            <button class="fe-menu__item" role="menuitem" data-variant="danger" data-fe-open="#del">Decommission node</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fe-stack" style="gap:16px">
+      <div class="fe-tabs" role="tablist" aria-label="Node sections">
+        <button class="fe-tab" role="tab" aria-selected="true" aria-controls="t-ov" id="tab-ov">Overview</button>
+        <button class="fe-tab" role="tab" aria-selected="false" aria-controls="t-me">Metrics</button>
+        <button class="fe-tab" role="tab" aria-selected="false" aria-controls="t-lo">Logs</button>
+        <button class="fe-tab" role="tab" aria-selected="false" aria-controls="t-ev">Events <span class="fe-count">5</span></button>
+        <button class="fe-tab" role="tab" aria-selected="false" aria-controls="t-co">Config</button>
+      </div>
+
+      <section id="t-ov" role="tabpanel" aria-labelledby="tab-ov" class="fe-stack">
+        <div class="fe-stats">
+          <div class="fe-stat"><span class="fe-stat__label">CPU</span><span class="fe-stat__value">86.4<span class="fe-stat__unit">%</span></span><span class="fe-stat__delta" data-trend="bad">+22 pp / 1h</span></div>
+          <div class="fe-stat"><span class="fe-stat__label">Memory</span><span class="fe-stat__value">21.3<span class="fe-stat__unit">/ 32 GiB</span></span><span class="fe-stat__delta">+0.4 GiB / 1h</span></div>
+          <div class="fe-stat"><span class="fe-stat__label">P99 latency</span><span class="fe-stat__value">7.20<span class="fe-stat__unit">ms</span></span><span class="fe-stat__delta" data-trend="bad">SLO 5.00 ms</span></div>
+          <div class="fe-stat"><span class="fe-stat__label">Jobs</span><span class="fe-stat__value">12</span><span class="fe-stat__delta">3 pending</span></div>
+        </div>
+        <div class="fe-grid fe-grid--2-1">
+          <section class="fe-panel">
+            <header class="fe-panel__head"><h2 class="fe-panel__title">CPU and P99 · last hour</h2><span class="fe-panel__meta">1m buckets</span></header>
+            <div class="fe-panel__body"><div class="fe-chart" id="ovchart"></div></div>
+          </section>
+          <section class="fe-panel">
+            <header class="fe-panel__head"><h2 class="fe-panel__title">Properties</h2><button class="fe-btn fe-btn--sm fe-btn--ghost" data-fe-copy="node-002 10.0.4.12 hn-edge v2.14.0">Copy all</button></header>
+            <div class="fe-panel__body">
+              <dl class="fe-kv">
+                <dt>Region</dt><dd class="mono">hn-edge</dd>
+                <dt>Zone</dt><dd class="mono">hn-edge-b</dd>
+                <dt>Instance</dt><dd class="mono">c6i.4xlarge</dd>
+                <dt>Version</dt><dd class="mono">v2.14.0</dd>
+                <dt>Kernel</dt><dd class="mono">6.8.0-44-generic</dd>
+                <dt>Uptime</dt><dd class="mono">41d 9h</dd>
+                <dt>Last heartbeat</dt><dd class="mono">14:05:28 · 2 s ago</dd>
+                <dt>Labels</dt><dd><span class="fe-badge">tier=edge</span> <span class="fe-badge">gpu=none</span></dd>
+                <dt>Owner</dt><dd>—</dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="t-me" role="tabpanel" hidden class="fe-stack">
+        <div class="fe-row"><div class="fe-seg" role="group" aria-label="Time range" id="mrange"><button type="button" aria-pressed="false">15m</button><button type="button" aria-pressed="true">1h</button><button type="button" aria-pressed="false">6h</button></div></div>
+        <div class="fe-grid fe-grid--2">
+          <section class="fe-panel"><header class="fe-panel__head"><h2 class="fe-panel__title">Network</h2><span class="fe-panel__meta">Mbps</span></header><div class="fe-panel__body"><div class="fe-chart" id="m1"></div></div></section>
+          <section class="fe-panel"><header class="fe-panel__head"><h2 class="fe-panel__title">Disk IO</h2><span class="fe-panel__meta">MiB/s</span></header><div class="fe-panel__body"><div class="fe-chart" id="m2"></div></div></section>
+        </div>
+      </section>
+
+      <section id="t-lo" role="tabpanel" hidden class="fe-stack">
+        <div class="fe-row">
+          <div class="fe-seg" role="group" aria-label="Level" id="lvl"><button type="button" aria-pressed="true" value="">all</button><button type="button" aria-pressed="false" value="info">info</button><button type="button" aria-pressed="false" value="warn">warn</button><button type="button" aria-pressed="false" value="error">error</button></div>
+          <span class="fe-spacer"></span>
+          <span class="fe-livebadge" data-state="live" id="livebadge"><span class="fe-dot fe-dot--pulse"></span>live</span>
+          <button class="fe-btn fe-btn--sm" id="pause">Pause</button>
+        </div>
+        <div class="fe-log fe-log--tall" id="log" role="log" aria-live="off" style="height:420px"></div>
+      </section>
+
+      <section id="t-ev" role="tabpanel" hidden>
+        <section class="fe-panel"><div class="fe-panel__body"><ol class="fe-timeline" id="events"></ol></div></section>
+      </section>
+
+      <section id="t-co" role="tabpanel" hidden class="fe-stack">
+        <div class="fe-row"><span class="fe-label-text">node.toml · rev 14</span><span class="fe-spacer"></span><button class="fe-btn fe-btn--sm" data-fe-copy="[node]">Copy</button><button class="fe-btn fe-btn--sm" data-fe-toast='{"level":"info","title":"Opening editor"}'>Edit config</button></div>
+<pre class="fe-code"><span class="c"># managed by ferrite · do not edit by hand</span>
+<span class="k">[node]</span>
+name      = <span class="s">"hn-edge-02"</span>
+region    = <span class="s">"hn-edge"</span>
+max_jobs  = <span class="n">16</span>
+
+<span class="k">[health]</span>
+interval  = <span class="s">"5s"</span>
+timeout   = <span class="s">"2s"</span>
+failures  = <span class="n">3</span></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog class="fe-dialog" id="del" aria-labelledby="del-t">
+  <form method="dialog">
+    <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="del-t">Decommission hn-edge-02?</h2><button type="button" class="fe-close" data-fe-close aria-label="Close">×</button></div>
+    <div class="fe-dialog__body">
+      <span>This removes the node from the cluster and wipes its disks. <b>12 running jobs</b> will be rescheduled. This cannot be undone.</span>
+      <div class="fe-field"><label for="cf">Type <b class="fe-mono">hn-edge-02</b> to confirm</label><input class="fe-input fe-input--mono" id="cf" data-fe-confirm="hn-edge-02" autocomplete="off"></div>
+    </div>
+    <div class="fe-dialog__foot"><button type="button" class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--danger" data-fe-confirm-target disabled id="delGo">Decommission</button></div>
+  </form>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script src="../../assets/js/ferrite-charts.js"></script>
+<script>
+(function () {
+  var M = FeMock, L = FeLayout, $ = function (id) { return document.getElementById(id); };
+  function labels(n, step) { var o = []; for (var i = 0; i < n; i++) { var t = 14 * 60 + 5 - (n - 1 - i) * step; o.push(String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.round(t % 60)).padStart(2, "0")); } return o; }
+  L.lineChart($("ovchart"), { labels: labels(40, 1.5), series: [{ name: "cpu %", data: M.series(40, 62, 8).map(function (v, i) { return Math.min(99, v + i * 0.6); }) }, { name: "p99 ms ×10", data: M.series(40, 48, 6) }], limit: { value: 90, label: "cpu alert 90 %" } });
+  var drawn = false;
+  function drawMetrics(step) {
+    L.lineChart($("m1"), { unit: "Mbps", labels: labels(30, step), series: [{ name: "rx", data: M.series(30, 420, 60) }, { name: "tx", data: M.series(30, 260, 50) }] });
+    L.lineChart($("m2"), { unit: "MiB/s", labels: labels(30, step), series: [{ name: "read", data: M.series(30, 80, 20) }, { name: "write", data: M.series(30, 120, 30) }] });
+  }
+  document.querySelector('[role="tablist"]').addEventListener("fe:change", function (e) { if (/Metrics/.test(e.detail) && !drawn) { drawn = true; drawMetrics(2); } if (/Logs/.test(e.detail)) $("log").scrollTop = 1e6; });
+  $("mrange").addEventListener("fe:change", function (e) { drawMetrics({ "15m": 0.5, "1h": 2, "6h": 12 }[e.detail]); });
+
+  /* log tail */
+  var t = 0, paused = false, lvl = "", log = $("log");
+  function addLine() {
+    var l = M.logLine(t++), el = document.createElement("div");
+    el.className = "fe-log__line"; el.dataset.level = l.level; el.hidden = !!lvl && l.level !== lvl;
+    el.innerHTML = '<span class="fe-log__ts">' + l.ts + '</span><span class="fe-log__lvl">' + l.level + '</span><span class="fe-log__msg"></span>';
+    el.lastChild.textContent = l.msg; var stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 24;
+    log.appendChild(el); if (log.children.length > 400) log.firstChild.remove(); if (stick) log.scrollTop = log.scrollHeight;
+  }
+  for (var i = 0; i < 40; i++) addLine();
+  if (!Ferrite.reducedMotion()) setInterval(function () { if (!paused) addLine(); }, 900);
+  $("pause").addEventListener("click", function () { paused = !paused; this.textContent = paused ? "Resume" : "Pause"; $("livebadge").dataset.state = paused ? "paused" : "live"; $("livebadge").lastChild.nodeValue = paused ? "paused" : "live"; });
+  $("lvl").addEventListener("fe:change", function () { lvl = this.querySelector('[aria-pressed="true"]').value; log.querySelectorAll(".fe-log__line").forEach(function (l) { l.hidden = !!lvl && l.dataset.level !== lvl; }); });
+
+  $("events").innerHTML = M.events.map(function (e) { return '<li class="fe-timeline__item"><span class="fe-timeline__ts">' + e.ts + '</span><span class="fe-timeline__rail"><span class="fe-dot" style="color:var(--' + (e.level === "off" ? "ink-faint" : e.level) + ')"></span></span><div class="fe-timeline__body">' + e.title + '<div class="fe-timeline__meta">' + e.meta + "</div></div></li>"; }).join("");
+
+  $("restart").addEventListener("fe:done", function () { Ferrite.toast({ level: "ok", title: "hn-edge-02 restarted", body: "Healthy again in 4.2 s" }); });
+  $("cordon").addEventListener("click", function () {
+    var on = this.textContent === "Cordon"; this.textContent = on ? "Uncordon" : "Cordon";
+    $("status").className = "fe-status fe-status--" + (on ? "off" : "warn"); $("status").lastChild.nodeValue = on ? "Cordoned" : "High load";
+    Ferrite.toast({ level: "info", title: on ? "hn-edge-02 cordoned" : "hn-edge-02 uncordoned", body: on ? "No new jobs will be scheduled" : "Scheduling resumed" });
+  });
+  $("delGo").addEventListener("click", function () { Ferrite.toast({ level: "ok", title: "hn-edge-02 decommission started", body: "12 jobs rescheduling" }); });
+})();
+</script>
+</body>
+</html>

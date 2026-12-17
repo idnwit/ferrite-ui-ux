@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List page — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Resource list</span>
+  <span class="demo-bar__title">List page</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#">Overview</a>
+    <a class="fe-nav__item" href="#" aria-current="page">Nodes <span class="fe-count">48</span></a>
+    <a class="fe-nav__item" href="#">Deployments <span class="fe-count">7</span></a>
+    <a class="fe-nav__item" href="#">Volumes <span class="fe-count">112</span></a>
+    <a class="fe-nav__item" href="#">Events</a>
+    <div class="fe-nav__section">Observe</div>
+    <a class="fe-nav__item" href="#">Logs</a>
+    <a class="fe-nav__item" href="#">Alerts <span class="fe-count">2</span></a>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-pagehead">
+      <div>
+        <ol class="fe-crumbs" aria-label="Breadcrumb" style="margin-bottom:4px"><li><a href="#">prod-apse1</a></li><li aria-current="page">nodes</li></ol>
+        <h1 class="fe-pagehead__title">Nodes <span class="fe-faint fe-num" style="font-size:14px;font-weight:400" id="total">48</span></h1>
+      </div>
+      <div class="fe-toolbar">
+        <button class="fe-btn" id="export">Export CSV</button>
+        <button class="fe-btn fe-btn--primary" data-fe-toast='{"level":"info","title":"Add node","body":"Opens the create wizard"}'>Add node</button>
+      </div>
+    </div>
+
+    <div class="fe-stack" style="gap:12px">
+      <div class="fe-filterbar">
+        <label class="fe-search"><span class="fe-sr">Filter nodes</span><input class="fe-input" id="q" placeholder="Filter by name or IP" autocomplete="off"><span class="fe-kbd">/</span></label>
+        <select class="fe-select" id="fstatus" style="width:160px" aria-label="Status"><option value="">All statuses</option><option value="ok">Healthy</option><option value="warn">High load</option><option value="err">Unreachable</option><option value="off">Drained</option></select>
+        <select class="fe-select" id="fregion" style="width:140px" aria-label="Region"><option value="">All regions</option><option>hn-dc1</option><option>sg-core</option><option>hn-edge</option><option>fra-02</option></select>
+        <div id="chips" class="fe-row"></div>
+        <span class="fe-spacer"></span>
+        <span class="fe-faint fe-num" style="font-size:12px" id="count"></span>
+      </div>
+
+      <div class="fe-bulkbar" data-fe-bulkbar hidden>
+        <span class="fe-bulkbar__count">0 selected</span>
+        <button class="fe-btn fe-btn--sm" data-act="Restarted">Restart</button>
+        <button class="fe-btn fe-btn--sm" data-act="Cordoned">Cordon</button>
+        <button class="fe-btn fe-btn--sm fe-btn--danger" data-fe-open="#drain">Drain</button>
+        <span class="fe-spacer"></span>
+        <button class="fe-btn fe-btn--sm fe-btn--ghost" id="clearSel">Clear selection</button>
+      </div>
+
+      <div class="fe-table-wrap">
+        <table class="fe-table" data-fe-selectable data-fe-sortable id="tbl">
+          <thead><tr>
+            <th class="fe-table__check"><input type="checkbox" class="fe-check" aria-label="Select all on page"></th>
+            <th data-sort="text" aria-sort="ascending">Name</th>
+            <th data-sort="text" aria-sort="none">Status</th>
+            <th data-sort="text" aria-sort="none">Region</th>
+            <th class="num" data-sort="num" aria-sort="none">CPU</th>
+            <th class="num" data-sort="num" aria-sort="none">Mem</th>
+            <th class="num" data-sort="num" aria-sort="none">P99</th>
+            <th>Version</th>
+            <th class="num">Uptime</th>
+            <th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="fe-empty" id="empty" hidden><span class="fe-empty__glyph">no match</span><p class="fe-empty__title">No nodes match these filters</p><p class="fe-empty__body">Filters apply to name, IP, status and region.</p><div class="fe-btn-group"><button class="fe-btn" id="reset">Clear filters</button></div></div>
+        <div class="fe-pager fe-pager--footer">
+          <span class="fe-pager__range" id="pinfo"></span>
+          <div class="fe-row">
+            <select class="fe-select" id="psize" style="width:112px;height:24px" aria-label="Rows per page"><option value="10">10 / page</option><option value="20" selected>20 / page</option><option value="50">50 / page</option></select>
+            <div class="fe-pager__pages" id="pages"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog class="fe-drawer" id="drawer" aria-labelledby="dr-t">
+  <div class="fe-drawer__head"><div><div class="fe-label-text" id="dr-id">node</div><h2 class="fe-dialog__title" id="dr-t">—</h2></div><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-drawer__body" id="dr-body"></div>
+  <div class="fe-drawer__foot"><button class="fe-btn fe-btn--ghost" data-fe-close>Close</button><button class="fe-btn" data-fe-close data-fe-toast='{"level":"info","title":"Opening detail page"}'>Open detail</button><button class="fe-btn fe-btn--primary" data-fe-busy="900" id="dr-restart">Restart</button></div>
+</dialog>
+
+<dialog class="fe-dialog" id="drain" aria-labelledby="drain-t">
+  <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="drain-t">Drain selected nodes?</h2><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-dialog__body"><span>Running jobs move to other nodes. Nodes stay drained until you uncordon them. <b id="drain-n"></b></span></div>
+  <div class="fe-dialog__foot"><button class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--danger" data-fe-close id="drainGo">Drain nodes</button></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script src="../../assets/js/ferrite-charts.js"></script>
+<script>
+(function () {
+  var M = FeMock, L = FeLayout, nf = L.nf, esc = L.esc;
+  var state = { q: "", st: "", rg: "", page: 1, size: 20 };
+  var $ = function (id) { return document.getElementById(id); };
+  var lvlCls = { ok: "ok", warn: "warn", err: "err", off: "off" };
+  function filtered() {
+    var q = state.q.toLowerCase();
+    return M.nodes.filter(function (n) {
+      return (!q || n.name.indexOf(q) >= 0 || n.ip.indexOf(q) >= 0) && (!state.st || n.level === state.st) && (!state.rg || n.region === state.rg);
+    });
+  }
+  function row(n) {
+    return '<tr data-row="' + n.id + '"><td class="fe-table__check"><input type="checkbox" class="fe-check" aria-label="Select ' + n.name + '"></td>' +
+      "<td>" + n.name + ' <span class="id">· ' + n.ip + "</span></td>" +
+      '<td data-value="' + n.level + '"><span class="fe-status fe-status--' + lvlCls[n.level] + '"><span class="fe-dot"></span>' + n.status + "</span></td>" +
+      '<td class="id">' + n.region + "</td>" +
+      '<td class="num">' + (n.cpu == null ? "—" : nf(n.cpu, 1) + " %") + "</td>" +
+      '<td class="num">' + (n.mem == null ? "—" : nf(n.mem, 1) + " GiB") + "</td>" +
+      '<td class="num">' + (n.p99 == null ? "—" : nf(n.p99, 2) + " ms") + "</td>" +
+      '<td class="id">' + n.version + "</td>" +
+      '<td class="num">' + n.uptime + "</td>" +
+      '<td class="fe-table__actions fe-table__actions--visible"><div class="fe-dropdown" data-fe-menu><button class="fe-btn fe-btn--sm fe-btn--ghost" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ' + n.name + '">⋯</button><div class="fe-menu" data-align="end" role="menu" hidden><button class="fe-menu__item" role="menuitem">View logs</button><button class="fe-menu__item" role="menuitem" data-fe-copy="' + n.id + '">Copy ID</button><div class="fe-menu__sep"></div><button class="fe-menu__item" role="menuitem" data-variant="danger" data-fe-open="#drain">Drain</button></div></div></td></tr>';
+  }
+  function render() {
+    var list = filtered(), pages = Math.max(1, Math.ceil(list.length / state.size));
+    if (state.page > pages) state.page = pages;
+    var start = (state.page - 1) * state.size, slice = list.slice(start, start + state.size);
+    $("rows").innerHTML = slice.map(row).join("");
+    $("empty").hidden = list.length > 0;
+    $("tbl").hidden = list.length === 0;
+    $("count").textContent = list.length + " of " + M.nodes.length;
+    $("pinfo").textContent = list.length ? (start + 1) + "–" + (start + slice.length) + " of " + list.length : "0 of 0";
+    var h = '<button class="fe-pager__page" data-p="' + (state.page - 1) + '"' + (state.page === 1 ? " disabled" : "") + ' aria-label="Previous page">‹</button>';
+    for (var p = 1; p <= pages; p++) h += '<button class="fe-pager__page" data-p="' + p + '"' + (p === state.page ? ' aria-current="page"' : "") + ">" + p + "</button>";
+    h += '<button class="fe-pager__page" data-p="' + (state.page + 1) + '"' + (state.page === pages ? " disabled" : "") + ' aria-label="Next page">›</button>';
+    $("pages").innerHTML = h;
+    var all = document.querySelector("#tbl thead .fe-check"); all.checked = false; all.indeterminate = false;
+    document.querySelector("[data-fe-bulkbar]").hidden = true;
+    var chips = [];
+    if (state.st) chips.push(['status', $("fstatus").selectedOptions[0].textContent, "st"]);
+    if (state.rg) chips.push(['region', state.rg, "rg"]);
+    $("chips").innerHTML = chips.map(function (c) { return '<span class="fe-chip"><b>' + c[0] + ":</b>" + esc(c[1]) + '<button aria-label="Remove ' + c[0] + ' filter" data-chip="' + c[2] + '">×</button></span>'; }).join("");
+  }
+  $("q").addEventListener("input", function (e) { state.q = e.target.value; state.page = 1; render(); });
+  $("fstatus").addEventListener("change", function (e) { state.st = e.target.value; state.page = 1; render(); });
+  $("fregion").addEventListener("change", function (e) { state.rg = e.target.value; state.page = 1; render(); });
+  $("psize").addEventListener("change", function (e) { state.size = +e.target.value; state.page = 1; render(); });
+  $("pages").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (b && !b.disabled) { state.page = +b.dataset.p; render(); } });
+  $("chips").addEventListener("click", function (e) { var b = e.target.closest("[data-chip]"); if (!b) return; state[b.dataset.chip] = ""; (b.dataset.chip === "st" ? $("fstatus") : $("fregion")).value = ""; render(); });
+  $("reset").addEventListener("click", function () { state.q = state.st = state.rg = ""; $("q").value = ""; $("fstatus").value = ""; $("fregion").value = ""; render(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); } });
+  $("clearSel").addEventListener("click", function () { var all = document.querySelector("#tbl thead .fe-check"); all.checked = false; all.dispatchEvent(new Event("change", { bubbles: true })); });
+  function selected() { return [].slice.call(document.querySelectorAll("#rows .fe-check:checked")).map(function (c) { return c.closest("tr").dataset.row; }); }
+  document.querySelectorAll("[data-act]").forEach(function (b) { b.addEventListener("click", function () { var n = selected().length; Ferrite.toast({ level: "ok", title: b.dataset.act + " " + n + " node" + (n > 1 ? "s" : "") }); }); });
+  $("drain").addEventListener("toggle", function () { var n = selected().length; $("drain-n").textContent = n ? n + " node" + (n > 1 ? "s" : "") + " selected." : "1 node."; });
+  $("drainGo").addEventListener("click", function () { Ferrite.toast({ level: "ok", title: "Drain started", body: $("drain-n").textContent, action: { label: "Undo", run: function () { Ferrite.toast({ level: "info", title: "Drain cancelled" }); } } }); });
+  $("export").addEventListener("click", function () { Ferrite.toast({ level: "ok", title: "Exported " + filtered().length + " rows", body: "nodes-prod-apse1.csv · 4.1 KiB" }); });
+
+  /* row click opens the drawer; clicks on checkbox/menu do not */
+  $("rows").addEventListener("click", function (e) {
+    if (e.target.closest(".fe-check, .fe-dropdown, button, a")) return;
+    var tr = e.target.closest("tr[data-row]"); if (!tr) return;
+    var n = M.nodes.find(function (x) { return x.id === tr.dataset.row; });
+    $("dr-t").textContent = n.name; $("dr-id").textContent = n.id;
+    $("dr-body").innerHTML =
+      '<span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + "</span>" +
+      '<dl class="fe-kv"><dt>IP</dt><dd class="mono">' + n.ip + ' <button class="fe-copy" data-fe-copy="' + n.ip + '">copy</button></dd><dt>Region</dt><dd class="mono">' + n.region + '</dd><dt>Version</dt><dd class="mono">' + n.version + '</dd><dt>Uptime</dt><dd class="mono">' + n.uptime + "</dd></dl>" +
+      '<div class="fe-meter" data-level="' + (n.cpu > 80 ? "warn" : "ok") + '"><div class="fe-meter__row"><span>CPU</span><span>' + (n.cpu == null ? "—" : nf(n.cpu, 1) + " %") + '</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:' + (n.cpu || 0) + '%"></div></div></div>' +
+      '<div class="fe-meter"><div class="fe-meter__row"><span>Memory</span><span>' + (n.mem == null ? "—" : nf(n.mem, 1) + " / 32 GiB") + '</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:' + ((n.mem || 0) / 32 * 100) + '%"></div></div></div>' +
+      '<div class="fe-stack" style="gap:8px"><div class="fe-label-text">Recent log</div><div class="fe-log">' + [0, 3, 7, 12].map(function (t) { var l = M.logLine(t); return '<div class="fe-log__line" data-level="' + l.level + '"><span class="fe-log__ts">' + l.ts + '</span><span class="fe-log__lvl">' + l.level + '</span><span class="fe-log__msg">' + l.msg + "</span></div>"; }).join("") + "</div></div>";
+    Ferrite.openDialog("#drawer");
+  });
+  $("dr-restart").addEventListener("fe:done", function () { Ferrite.toast({ level: "ok", title: $("dr-t").textContent + " restarted", body: "Healthy again in 4.2 s" }); });
+  render();
+  if (new URLSearchParams(location.search).has("shot")) { var b = document.querySelectorAll("#rows .fe-check"); [1, 2, 4].forEach(function (i) { b[i].checked = true; }); b[4].dispatchEvent(new Event("change", { bubbles: true })); }
+})();
+</script>
+</body>
+</html>

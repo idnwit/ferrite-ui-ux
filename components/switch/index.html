@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Switch</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Immediate-apply settings — try it</h2>
+    <p>A switch saves the moment it flips. The UI updates optimistically, the switch is disabled while the request is in flight, and a toast confirms. "Auto-scaling" is wired to fail: the switch reverts and an error toast says why.</p>
+    <div class="fe-panel" style="max-width:720px">
+      <div class="fe-panel__head"><h3 class="fe-panel__title">Cluster prod-eu</h3><span class="fe-panel__meta">saved instantly</span></div>
+      <div class="fe-panel__body" style="padding-top:0;padding-bottom:0">
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><span>Maintenance mode</span><span class="fe-help">Stops scheduling new jobs. Running jobs finish.</span></div>
+          <div class="fe-form-row__control"><label class="fe-switch"><input type="checkbox" role="switch" data-name="Maintenance mode"> <span data-state>Off</span></label></div>
+        </div>
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><span>Debug logging</span><span class="fe-help">Raises log volume about 6×. Auto-off after 1 h.</span></div>
+          <div class="fe-form-row__control"><label class="fe-switch"><input type="checkbox" role="switch" checked data-name="Debug logging"> <span data-state>On</span></label></div>
+        </div>
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><span>Auto-scaling</span><span class="fe-help">Adds nodes when CPU &gt; 80% for 5 min.</span></div>
+          <div class="fe-form-row__control"><label class="fe-switch"><input type="checkbox" role="switch" data-name="Auto-scaling" data-fail="quota exceeded: 48/48 nodes in fra-02"> <span data-state>Off</span></label></div>
+        </div>
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><span>Public API</span><span class="fe-help">Managed by org policy.</span></div>
+          <div class="fe-form-row__control"><label class="fe-switch" data-tip="Locked by org policy sec-14"><input type="checkbox" role="switch" checked disabled> <span>On</span></label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>States</h2>
+    <div class="demo-stage">
+      <label class="fe-switch"><input type="checkbox" role="switch"> Off</label>
+      <label class="fe-switch"><input type="checkbox" role="switch" checked> On</label>
+      <label class="fe-switch"><input type="checkbox" role="switch" disabled> Disabled</label>
+      <label class="fe-switch"><input type="checkbox" role="switch" checked disabled> Disabled on</label>
+      <label class="fe-switch"><input type="checkbox" role="switch" checked disabled aria-busy="true"> Saving</label>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+document.querySelectorAll("input[data-name]").forEach(function (inp) {
+  var lbl = inp.parentNode.querySelector("[data-state]");
+  inp.addEventListener("change", function () {
+    var on = inp.checked; lbl.textContent = on ? "On" : "Off";
+    inp.disabled = true; inp.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      inp.disabled = false; inp.removeAttribute("aria-busy");
+      if (inp.dataset.fail && on) {
+        inp.checked = !on; lbl.textContent = "Off";
+        Ferrite.toast({ level: "err", title: inp.dataset.name + " not enabled", body: inp.dataset.fail });
+      } else {
+        Ferrite.toast({ level: "ok", title: inp.dataset.name + " " + (on ? "on" : "off"), body: "Applied to prod-eu at 14:02:11", action: { label: "Undo", run: function () { inp.checked = !on; lbl.textContent = on ? "Off" : "On"; } } });
+      }
+    }, 700);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Badge</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Badges</h2>
+    <p>Short mono labels for categorical state. Color carries meaning only when paired with the word.</p>
+    <div class="demo-stage">
+      <span class="fe-badge">v2.14.0</span><span class="fe-badge fe-badge--ok">running</span><span class="fe-badge fe-badge--warn">degraded</span><span class="fe-badge fe-badge--err">failed</span><span class="fe-badge fe-badge--info">syncing</span><span class="fe-badge fe-badge--accent">canary</span>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Badge with dot</h2>
+    <p>Use a dot inside a badge for live process state. Pulse only for in-progress states, and never under reduced motion.</p>
+    <div class="demo-stage">
+      <span class="fe-badge fe-badge--ok"><span class="fe-dot"></span>live</span><span class="fe-badge fe-badge--info"><span class="fe-dot fe-dot--pulse"></span>deploying</span><span class="fe-badge fe-badge--err"><span class="fe-dot"></span>down 3m</span>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Status labels</h2>
+    <p><code class="fe-inline-code">fe-status</code>: dot + plain word for table cells. Five levels: ok, warn, err, info, off.</p>
+    <div class="demo-stage">
+      <span class="fe-status fe-status--ok"><span class="fe-dot"></span>Healthy</span><span class="fe-status fe-status--warn"><span class="fe-dot"></span>High load</span><span class="fe-status fe-status--err"><span class="fe-dot"></span>Unreachable</span><span class="fe-status fe-status--info"><span class="fe-dot"></span>Provisioning</span><span class="fe-status fe-status--off"><span class="fe-dot"></span>Drained</span>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Live — click to cycle</h2>
+    <p>A node moving through its lifecycle. The label changes together with the color, and screen readers hear the new word.</p>
+    <div class="demo-stage">
+      <button class="fe-btn fe-btn--sm" id="cyc">Advance state</button><span id="live" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var states = [["info","Provisioning"],["ok","Healthy"],["warn","High load"],["err","Unreachable"],["off","Drained"]], i = 0;
+function show() { var s = states[i]; document.getElementById("live").innerHTML = '<span class="fe-status fe-status--' + s[0] + '"><span class="fe-dot"></span>hn-edge-02 · ' + s[1] + '</span>'; }
+document.getElementById("cyc").onclick = function () { i = (i + 1) % states.length; show(); }; show();
+</script>
+</body>
+</html>

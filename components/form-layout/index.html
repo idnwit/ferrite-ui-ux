@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form layout — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Form layout</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Settings section — try it</h2>
+    <p>Label column on the left (name + consequence), control on the right. Change any value: a sticky save bar appears with the number of unsaved changes. Discard restores the saved values. Leaving with unsaved changes asks first.</p>
+    <form class="fe-panel" id="sform" style="max-width:880px" novalidate>
+      <div class="fe-panel__head"><h3 class="fe-panel__title">Retention</h3><span class="fe-spacer"></span><span class="fe-panel__meta" id="saved-at">saved 13:41:02 by giang</span></div>
+      <div class="fe-panel__body" style="padding-top:0;padding-bottom:0">
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><label for="s-logs">Log retention</label><span class="fe-help">Older logs are deleted nightly at 03:00 UTC.</span></div>
+          <div class="fe-form-row__control">
+            <div class="fe-input-group" style="max-width:200px"><input id="s-logs" name="logs" class="fe-input fe-input--mono" value="14" inputmode="numeric" aria-describedby="s-logs-h"><span class="fe-addon fe-addon--suffix">days</span></div>
+            <span class="fe-help" id="s-logs-h" data-help="1–90 days.">1–90 days.</span>
+          </div>
+        </div>
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><label for="s-metrics">Metrics resolution</label><span class="fe-help">Finer steps cost more storage.</span></div>
+          <div class="fe-form-row__control">
+            <select id="s-metrics" name="metrics" class="fe-select" style="max-width:240px"><option value="10s">10 s · 4.1 GiB/day</option><option value="60s" selected>60 s · 0.7 GiB/day</option><option value="300s">5 min · 0.1 GiB/day</option></select>
+          </div>
+        </div>
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><span>Snapshot schedule</span><span class="fe-help">Applies to every volume in prod-eu.</span></div>
+          <div class="fe-form-row__control">
+            <fieldset class="fe-choice-group"><legend class="fe-sr">Snapshot schedule</legend>
+              <label class="fe-choice"><input type="radio" class="fe-radio" name="snap" value="daily" checked> Daily <span class="fe-faint">· 03:00 UTC, keep 7</span></label>
+              <label class="fe-choice"><input type="radio" class="fe-radio" name="snap" value="hourly"> Hourly <span class="fe-faint">· keep 48</span></label>
+              <label class="fe-choice"><input type="radio" class="fe-radio" name="snap" value="off"> Off</label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="fe-form-row">
+          <div class="fe-form-row__label"><label for="s-bucket">Archive bucket</label><span class="fe-help">Logs past retention are copied here first.</span></div>
+          <div class="fe-form-row__control">
+            <div class="fe-input-group"><span class="fe-addon">s3://</span><input id="s-bucket" name="bucket" class="fe-input fe-input--mono" value="ferrite-archive-eu" spellcheck="false"></div>
+            <label class="fe-choice"><input type="checkbox" class="fe-check" name="compress" checked> Compress with zstd</label>
+          </div>
+        </div>
+      </div>
+      <div class="fe-savebar" id="savebar" hidden role="region" aria-label="Unsaved changes">
+        <span class="fe-field-dirty" id="dirty-n">2 unsaved</span>
+        <span class="fe-savebar__msg" id="dirty-list"></span>
+        <span class="fe-spacer"></span>
+        <button type="button" class="fe-btn" id="discard">Discard</button>
+        <button type="submit" class="fe-btn fe-btn--primary" id="save">Save changes</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("sform"), bar = document.getElementById("savebar");
+  var labels = { logs: "log retention", metrics: "metrics resolution", snap: "snapshot schedule", bucket: "archive bucket", compress: "compression" };
+  function read() { var o = {}; ["logs", "metrics", "bucket"].forEach(function (k) { o[k] = form.elements[k].value; }); o.snap = form.querySelector("[name=snap]:checked").value; o.compress = form.elements.compress.checked; return o; }
+  function write(o) { ["logs", "metrics", "bucket"].forEach(function (k) { form.elements[k].value = o[k]; }); form.querySelector('[name=snap][value="' + o.snap + '"]').checked = true; form.elements.compress.checked = o.compress; }
+  var saved = read();
+  function diff() { var now = read(); return Object.keys(saved).filter(function (k) { return saved[k] !== now[k]; }); }
+  function update() {
+    var d = diff(); bar.hidden = !d.length;
+    document.getElementById("dirty-n").textContent = d.length + " unsaved";
+    document.getElementById("dirty-list").textContent = d.map(function (k) { return labels[k]; }).join(", ");
+  }
+  function check() {
+    var i = form.elements.logs, n = +i.value, ok = /^\d+$/.test(i.value) && n >= 1 && n <= 90, h = document.getElementById("s-logs-h");
+    i.setAttribute("aria-invalid", ok ? "false" : "true"); h.textContent = ok ? h.dataset.help : "Retention must be 1–90 days. Got " + (i.value || "—") + "."; h.classList.toggle("fe-help--err", !ok);
+    return ok;
+  }
+  form.addEventListener("input", update); form.addEventListener("change", update);
+  form.elements.logs.addEventListener("blur", check);
+  document.getElementById("discard").onclick = function () { write(saved); check(); update(); };
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!check()) { form.elements.logs.focus(); return; }
+    var btn = document.getElementById("save"), n = diff().length; btn.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      btn.removeAttribute("aria-busy"); saved = read(); update();
+      document.getElementById("saved-at").textContent = "saved 14:02:11 by you";
+      Ferrite.toast({ level: "ok", title: "Retention saved", body: n + " setting" + (n > 1 ? "s" : "") + " applied to prod-eu" });
+    }, 900);
+  });
+  window.addEventListener("beforeunload", function (e) { if (diff().length) { e.preventDefault(); e.returnValue = ""; } });
+  form.elements.logs.value = "30"; form.elements.metrics.value = "10s"; update();
+})();
+</script>
+</body>
+</html>

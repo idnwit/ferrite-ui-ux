@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Hash</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Truncate in the middle</h2>
+    <p>Keep the prefix and the last chars: humans compare both ends. Full value in the title and in the copy payload.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-2)">
+        <span class="fe-hash" title="sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"><span class="fe-hash__pre">sha256:</span><span>9f86d081</span><span class="fe-hash__mid">…</span><span>b0f00a08</span><button class="fe-hash__copy" data-fe-copy="sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08" aria-label="Copy sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08">copy</button></span>
+        <span class="fe-hash" title="12D3KooWQYhTNQdmr3ArTeUHRYzFg94BKyTkoWBDWez9kSCVe2Xo"><span>12D3KooW</span><span class="fe-hash__mid">…</span><span>SCVe2Xo</span><button class="fe-hash__copy" data-fe-copy="12D3KooWQYhTNQdmr3ArTeUHRYzFg94BKyTkoWBDWez9kSCVe2Xo" aria-label="Copy 12D3KooWQYhTNQdmr3ArTeUHRYzFg94BKyTkoWBDWez9kSCVe2Xo">copy</button></span>
+        <span class="fe-hash" title="bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"><span>bafybeig</span><span class="fe-hash__mid">…</span><span>y55fbzdi</span><button class="fe-hash__copy" data-fe-copy="bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi" aria-label="Copy bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi">copy</button></span>
+        <span class="fe-hash" title="0x71c7656ec7ab88b098defb751b7401b5f6d8976f"><span class="fe-hash__pre">0x</span><span>71c7</span><span class="fe-hash__mid">…</span><span>976f</span><button class="fe-hash__copy" data-fe-copy="0x71c7656ec7ab88b098defb751b7401b5f6d8976f" aria-label="Copy 0x71c7656ec7ab88b098defb751b7401b5f6d8976f">copy</button></span>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>In a table</h2>
+    <p>Hashes sit in mono id cells. Copy appears inline, no row navigation on click.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-table-wrap" style="width:100%"><table class="fe-table"><thead><tr><th>Image</th><th>Digest</th><th class="num">Size</th></tr></thead><tbody>
+        <tr><td>ingest:v2.14.0</td><td><span class="fe-hash" title="sha256:4a1c0e2f5b7d9a3c1e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4c6d"><span class="fe-hash__pre">sha256:</span><span>4a1c0e2f</span><span class="fe-hash__mid">…</span><span>0a2b4c6d</span><button class="fe-hash__copy" data-fe-copy="sha256:4a1c0e2f5b7d9a3c1e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4c6d" aria-label="Copy sha256:4a1c0e2f5b7d9a3c1e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4c6d">copy</button></span></td><td class="num">412 MiB</td></tr>
+        <tr><td>ingest:v2.13.2</td><td><span class="fe-hash" title="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"><span class="fe-hash__pre">sha256:</span><span>e3b0c442</span><span class="fe-hash__mid">…</span><span>7852b855</span><button class="fe-hash__copy" data-fe-copy="sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">copy</button></span></td><td class="num">409 MiB</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+</body>
+</html>

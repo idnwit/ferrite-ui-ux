@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page states — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · States</span>
+  <span class="demo-bar__title">Page states</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#">Overview</a>
+    <a class="fe-nav__item" href="#" aria-current="page">Volumes <span class="fe-count">112</span></a>
+    <a class="fe-nav__item" href="#">Nodes <span class="fe-count">48</span></a>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-pagehead">
+      <div><div class="fe-pagehead__crumb">prod-apse1 / volumes</div><h1 class="fe-pagehead__title">Volumes</h1></div>
+      <div class="fe-toolbar">
+        <span class="fe-label-text">Preview state</span>
+        <div class="fe-seg" role="group" aria-label="Page state" id="seg">
+          <button type="button" aria-pressed="true" value="ready">ready</button>
+          <button type="button" aria-pressed="false" value="loading">loading</button>
+          <button type="button" aria-pressed="false" value="empty">empty</button>
+          <button type="button" aria-pressed="false" value="error">error</button>
+          <button type="button" aria-pressed="false" value="403">403</button>
+          <button type="button" aria-pressed="false" value="404">404</button>
+        </div>
+        <button class="fe-btn fe-btn--primary" id="create">Create volume</button>
+      </div>
+    </div>
+
+    <!-- ready -->
+    <div data-state="ready" class="fe-stack">
+      <div class="fe-stats">
+        <div class="fe-stat"><span class="fe-stat__label">Volumes</span><span class="fe-stat__value">112</span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Provisioned</span><span class="fe-stat__value">41.6<span class="fe-stat__unit">TiB</span></span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Used</span><span class="fe-stat__value">68<span class="fe-stat__unit">%</span></span></div>
+      </div>
+      <div class="fe-table-wrap"><table class="fe-table"><thead><tr><th>Name</th><th>Status</th><th>Node</th><th class="num">Size</th><th class="num">Used</th></tr></thead><tbody>
+        <tr><td>pg-main-data</td><td><span class="fe-status fe-status--ok"><span class="fe-dot"></span>Attached</span></td><td class="id">hn-dc1-04</td><td class="num">2.0 TiB</td><td class="num">71 %</td></tr>
+        <tr><td>pg-main-wal</td><td><span class="fe-status fe-status--ok"><span class="fe-dot"></span>Attached</span></td><td class="id">hn-dc1-04</td><td class="num">256 GiB</td><td class="num">34 %</td></tr>
+        <tr><td>kafka-0</td><td><span class="fe-status fe-status--warn"><span class="fe-dot"></span>Degraded</span></td><td class="id">sg-core-03</td><td class="num">4.0 TiB</td><td class="num">88 %</td></tr>
+        <tr><td>scratch-17</td><td><span class="fe-status fe-status--off"><span class="fe-dot"></span>Detached</span></td><td class="id">—</td><td class="num">500 GiB</td><td class="num">—</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- loading: skeleton mirrors the ready layout so nothing jumps -->
+    <div data-state="loading" class="fe-stack" hidden aria-busy="true" aria-label="Loading volumes">
+      <div class="fe-stats">
+        <div class="fe-stat"><span class="fe-stat__label">Volumes</span><span class="fe-skel fe-skel--num" style="height:28px"></span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Provisioned</span><span class="fe-skel fe-skel--num" style="height:28px;width:80px"></span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Used</span><span class="fe-skel fe-skel--num" style="height:28px"></span></div>
+      </div>
+      <div class="fe-table-wrap"><table class="fe-table"><thead><tr><th>Name</th><th>Status</th><th>Node</th><th class="num">Size</th><th class="num">Used</th></tr></thead><tbody id="skelrows"></tbody></table></div>
+    </div>
+
+    <!-- empty: first-run, explains and offers the next step -->
+    <section data-state="empty" class="fe-panel" hidden>
+      <div class="fe-empty">
+        <span class="fe-empty__glyph">0 volumes</span>
+        <p class="fe-empty__title">No volumes in prod-apse1 yet</p>
+        <p class="fe-empty__body">Volumes are block devices you attach to nodes. Create one, or import an existing snapshot.</p>
+        <div class="fe-btn-group"><button class="fe-btn" data-fe-toast='{"level":"info","title":"Import from snapshot"}'>Import snapshot</button><button class="fe-btn fe-btn--primary" data-fe-toast='{"level":"info","title":"Create volume"}'>Create volume</button></div>
+        <a href="#" style="font-size:12px">Read: volumes and snapshots</a>
+      </div>
+    </section>
+
+    <!-- error: what failed, when, what to do; keep retry -->
+    <section data-state="error" class="fe-panel" hidden>
+      <div class="fe-state" role="alert">
+        <span class="fe-empty__glyph" style="color:var(--err);border-color:var(--err)">error · 503</span>
+        <p class="fe-empty__title">Could not load volumes</p>
+        <p class="fe-empty__body">storage-api did not respond within 10 s (14:05:31). Other pages still work. Data on this page may be stale.</p>
+        <div class="fe-btn-group"><button class="fe-btn" data-fe-copy="req_8f21c0a9e4">Copy request ID</button><button class="fe-btn fe-btn--primary" id="retry">Retry</button></div>
+        <span class="fe-faint fe-num" style="font-size:12px">request req_8f21c0a9e4 · <a href="#">status page</a></span>
+      </div>
+    </section>
+
+    <!-- 403 -->
+    <section data-state="403" class="fe-panel" hidden>
+      <div class="fe-state">
+        <span class="fe-state__code">403</span>
+        <p class="fe-empty__title">You do not have access to volumes</p>
+        <p class="fe-empty__body">Your role <code class="fe-inline-code">viewer</code> in prod-apse1 cannot list volumes. Required: <code class="fe-inline-code">storage.read</code>.</p>
+        <div class="fe-btn-group"><button class="fe-btn" onclick="history.back()">Go back</button><button class="fe-btn fe-btn--primary" data-fe-busy="900" id="req">Request access</button></div>
+        <span class="fe-faint" style="font-size:12px">Admins: ops-leads · 3 people</span>
+      </div>
+    </section>
+
+    <!-- 404 -->
+    <section data-state="404" class="fe-panel" hidden>
+      <div class="fe-state">
+        <span class="fe-state__code">404</span>
+        <p class="fe-empty__title">Volume vol-0x91f2 not found</p>
+        <p class="fe-empty__body">It may have been deleted, or it lives in a different cluster. Deleted volumes stay in the audit log for 30 days.</p>
+        <div class="fe-btn-group"><button class="fe-btn">Search all clusters</button><button class="fe-btn fe-btn--primary" id="toList">Go to volumes</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var w = [["60%", "40%", "50%", "40%", "30%"], ["45%", "50%", "40%", "50%", "35%"], ["70%", "40%", "55%", "40%", "30%"], ["50%", "45%", "45%", "45%", "40%"]];
+  $("skelrows").innerHTML = w.map(function (r) { return "<tr>" + r.map(function (x, i) { return "<td" + (i > 2 ? ' class="num"' : "") + '><span class="fe-skel" style="width:' + x + (i > 2 ? ";margin-left:auto" : "") + '"></span></td>'; }).join("") + "</tr>"; }).join("");
+  function show(s) {
+    document.querySelectorAll("[data-state]").forEach(function (el) { el.hidden = el.dataset.state !== s; });
+    document.querySelectorAll("#seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.value === s)); });
+    $("create").disabled = s === "403" || s === "loading";
+  }
+  $("seg").addEventListener("fe:change", function () { show(this.querySelector('[aria-pressed="true"]').value); });
+  $("retry").addEventListener("click", function () { show("loading"); setTimeout(function () { show("ready"); Ferrite.toast({ level: "ok", title: "Volumes loaded", body: "112 volumes" }); }, 1200); });
+  $("req").addEventListener("fe:done", function () { Ferrite.toast({ level: "ok", title: "Access requested", body: "ops-leads will be notified" }); });
+  $("toList").addEventListener("click", function () { show("ready"); });
+  var sp = new URLSearchParams(location.search), q = sp.get("state") || (sp.has("shot") ? "loading" : ""); if (q) show(q);
+})();
+</script>
+</body>
+</html>

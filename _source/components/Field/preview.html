@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=212 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Field — preview</title>
+<style>html,body{margin:0;background:var(--bg);} body{padding:16px;}</style></head>
+<body class="fe-root">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px">
+  <div class="fe-field"><label for="a">Hostname</label><input id="a" class="fe-input fe-input--mono" value="hn-edge-01.internal"><span class="fe-help">FQDN nội bộ, không có scheme.</span></div>
+  <div class="fe-field"><label for="b">Region</label><select id="b" class="fe-select"><option>ap-southeast-1 · Hà Nội</option><option>ap-southeast-2 · TP.HCM</option></select></div>
+  <div class="fe-field"><label for="c">Port</label><div class="fe-input-group"><span class="fe-addon">tcp/</span><input id="c" class="fe-input fe-input--mono" value="70000" aria-invalid="true"></div><span class="fe-help fe-help--err">Port phải nằm trong 1–65535.</span></div>
+  <div class="fe-field"><label for="d">Ghi chú</label><input id="d" class="fe-input" placeholder="Tuỳ chọn"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Code</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Code block with copy</h2>
+    <p>Commands and config the user will paste. The copy button copies the raw text without prompt characters.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-codeblock" style="width:640px"><button class="fe-btn fe-btn--sm fe-btn--ghost fe-codeblock__copy" data-fe-copy="ferrite nodes drain sg-core-07 --timeout 30s">Copy</button><pre class="fe-code"><span class="p">$ </span>ferrite nodes drain sg-core-07 <span class="k">--timeout</span> <span class="n">30s</span>
+<span class="c"># 12 jobs rescheduled · node stays drained until uncordon</span></pre></div>
+      <div class="fe-codeblock" style="width:640px"><button class="fe-btn fe-btn--sm fe-btn--ghost fe-codeblock__copy" id="cp-yaml">Copy</button><pre class="fe-code" id="yaml"><span class="k">replicas</span>: <span class="n">3</span>
+<span class="k">image</span>: <span class="s">"registry.local/ingest:v2.14.0"</span>
+<span class="k">resources</span>:
+  <span class="k">limits</span>: { <span class="k">cpu</span>: <span class="s">"4"</span>, <span class="k">memory</span>: <span class="s">"8Gi"</span> }  <span class="c"># per pod</span></pre></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Inline code and keys</h2>
+    <p>Inline code for identifiers inside prose. Kbd for shortcuts.</p>
+    <div class="demo-stage">
+      <p style="margin:0;font-size:13px">Set <code class="fe-inline-code">max_conns</code> to <code class="fe-inline-code">256</code> on <code class="fe-inline-code">hn-edge-02</code>. Open the command palette with <kbd class="fe-kbd">Ctrl</kbd> <kbd class="fe-kbd">K</kbd>, close with <kbd class="fe-kbd">Esc</kbd>.</p>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+document.getElementById("cp-yaml").onclick = function () { Ferrite.copy(document.getElementById("yaml").textContent, this); };
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Navigation</span>
+  <span class="demo-bar__title">Nav</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Sidebar — click items, collapse groups</h2>
+    <p>The current page carries <code class="fe-inline-code">aria-current="page"</code>. Group headers are buttons with <code class="fe-inline-code">aria-expanded</code>; the collapsed state is remembered per browser. Counts are mono and turn warn/err only when something needs attention.</p>
+    <div class="demo-stage">
+
+      <nav class="fe-nav" id="nav" aria-label="Primary" style="min-height:520px">
+        <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite-ops</div>
+        <div class="fe-nav__group">
+          <button class="fe-nav__toggle" aria-expanded="true" aria-controls="g-infra">Infrastructure</button>
+          <div class="fe-nav__items" id="g-infra">
+            <a class="fe-nav__item" href="#overview"><span>Overview</span></a>
+            <a class="fe-nav__item" href="#nodes" aria-current="page"><span>Nodes</span><span class="fe-count">48</span></a>
+            <a class="fe-nav__item" href="#alerts"><span>Alerts</span><span class="fe-count" data-level="err">3</span></a>
+            <a class="fe-nav__item" href="#network"><span>Network</span><span class="fe-count">12</span></a>
+          </div>
+        </div>
+        <div class="fe-nav__group">
+          <button class="fe-nav__toggle" aria-expanded="true" aria-controls="g-work">Workloads</button>
+          <div class="fe-nav__items" id="g-work">
+            <a class="fe-nav__item" href="#deploys"><span>Deployments</span><span class="fe-count">7</span></a>
+            <a class="fe-nav__item" href="#jobs"><span>Jobs</span><span class="fe-count" data-level="warn">112</span></a>
+            <a class="fe-nav__item" href="#inference"><span>Inference</span><span class="fe-count">4</span></a>
+          </div>
+        </div>
+        <div class="fe-nav__group">
+          <button class="fe-nav__toggle" aria-expanded="false" aria-controls="g-admin">Admin</button>
+          <div class="fe-nav__items" id="g-admin">
+            <a class="fe-nav__item" href="#users"><span>Users</span><span class="fe-count">23</span></a>
+            <a class="fe-nav__item" href="#keys"><span>API keys</span><span class="fe-count">6</span></a>
+            <a class="fe-nav__item" href="#audit"><span>Audit log</span></a>
+          </div>
+        </div>
+        <div class="fe-nav__foot">v2.14.0 · hn-dc1</div>
+      </nav>
+      <div style="flex:1;min-width:280px;display:grid;gap:var(--space-3);align-content:start">
+        <ol class="fe-crumbs" aria-label="Breadcrumb" id="crumb"><li><a href="#">ferrite-ops</a></li><li><span aria-current="page">Nodes</span></li></ol>
+        <h1 class="fe-pagehead__title" id="ptitle">Nodes</h1>
+        <div class="fe-inspect" id="navlog"><span class="fe-label-text">Last navigation</span><span class="fe-inline-code" style="justify-self:start">GET /nodes · hx-boost · 38 ms</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var KEY = "fe-nav-groups";
+var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+document.querySelectorAll(".fe-nav__toggle").forEach(function (b) {
+  var id = b.getAttribute("aria-controls");
+  if (id in saved) b.setAttribute("aria-expanded", String(saved[id]));
+  b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open)); saved[id] = open;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  });
+});
+document.getElementById("nav").addEventListener("click", function (e) {
+  var a = e.target.closest(".fe-nav__item"); if (!a) return; e.preventDefault();
+  document.querySelectorAll("#nav .fe-nav__item").forEach(function (x) { x.removeAttribute("aria-current"); });
+  a.setAttribute("aria-current", "page");
+  var label = a.firstElementChild.textContent, path = "/" + a.getAttribute("href").slice(1);
+  document.getElementById("ptitle").textContent = label;
+  document.querySelector("#crumb [aria-current]").textContent = label;
+  document.querySelector("#navlog .fe-inline-code").textContent = "GET " + path + " · hx-boost · " + (20 + Math.floor(FeMock.rnd() * 60)) + " ms";
+});
+</script>
+</body>
+</html>

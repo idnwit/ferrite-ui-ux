@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diff — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Diff</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Config diff before apply</h2>
+    <p>Show exactly what will change before a destructive or config apply. Summary counts on top, unchanged lines as context, hide-unchanged toggle.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-toolbar" style="width:100%"><span class="fe-diff__sum">ingest.yaml · <span class="add">+3</span> <span class="del">−2</span></span><span class="fe-spacer"></span><label class="fe-log__state"><input type="checkbox" class="fe-check" id="df-ctx"> changes only</label><button class="fe-btn fe-btn--sm">Cancel</button><button class="fe-btn fe-btn--sm fe-btn--primary" data-fe-busy="1000" id="df-apply">Apply 5 changes</button></div>
+      <div class="fe-diff" id="diff" style="width:100%"><div class="fe-diff__hunk">@@ -4,8 +4,9 @@ spec</div>
+<div class="fe-diff__line" data-op="ctx"><span class="fe-diff__ln">4</span><span class="fe-diff__ln">4</span><span class="fe-diff__sign"> </span><span class="fe-diff__code">  replicas: 3</span></div>
+<div class="fe-diff__line" data-op="del"><span class="fe-diff__ln">5</span><span class="fe-diff__ln"></span><span class="fe-diff__sign">−</span><span class="fe-diff__code">  image: registry.local/ingest:v2.13.2</span></div>
+<div class="fe-diff__line" data-op="add"><span class="fe-diff__ln"></span><span class="fe-diff__ln">5</span><span class="fe-diff__sign">+</span><span class="fe-diff__code">  image: registry.local/ingest:v2.14.0</span></div>
+<div class="fe-diff__line" data-op="ctx"><span class="fe-diff__ln">6</span><span class="fe-diff__ln">6</span><span class="fe-diff__sign"> </span><span class="fe-diff__code">  resources:</span></div>
+<div class="fe-diff__line" data-op="ctx"><span class="fe-diff__ln">7</span><span class="fe-diff__ln">7</span><span class="fe-diff__sign"> </span><span class="fe-diff__code">    limits:</span></div>
+<div class="fe-diff__line" data-op="del"><span class="fe-diff__ln">8</span><span class="fe-diff__ln"></span><span class="fe-diff__sign">−</span><span class="fe-diff__code">      memory: "4Gi"</span></div>
+<div class="fe-diff__line" data-op="add"><span class="fe-diff__ln"></span><span class="fe-diff__ln">8</span><span class="fe-diff__sign">+</span><span class="fe-diff__code">      memory: "8Gi"</span></div>
+<div class="fe-diff__line" data-op="add"><span class="fe-diff__ln"></span><span class="fe-diff__ln">9</span><span class="fe-diff__sign">+</span><span class="fe-diff__code">      cpu: "4"</span></div>
+<div class="fe-diff__line" data-op="ctx"><span class="fe-diff__ln">9</span><span class="fe-diff__ln">10</span><span class="fe-diff__sign"> </span><span class="fe-diff__code">  env:</span></div>
+<div class="fe-diff__line" data-op="ctx"><span class="fe-diff__ln">10</span><span class="fe-diff__ln">11</span><span class="fe-diff__sign"> </span><span class="fe-diff__code">    LOG_LEVEL: info</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+document.getElementById("df-ctx").onchange = function () { var c = this.checked; document.querySelectorAll('#diff [data-op="ctx"]').forEach(function (l) { l.hidden = c; }); };
+document.getElementById("df-apply").addEventListener("fe:done", function () { Ferrite.toast({ level: "ok", title: "ingest.yaml applied", body: "5 changes · rolling 3 replicas" }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU tile — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Visualization</span>
+  <span class="demo-bar__title">GPU tile</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>One node, 8 GPUs — live every 2 s, click to inspect</h2>
+    <p>Big util number, util bar, then memory, temperature and power. Tiles turn warn on throttling or heat, err on XID errors or a GPU that dropped to 0% during a job. Thresholds: temp ≥ 80 °C warn, ≥ 88 °C err.</p>
+    <div class="demo-stage demo-stage--block">
+
+      <div style="width:100%;display:grid;gap:var(--space-3)">
+        <div style="display:flex;gap:var(--space-2);align-items:center"><button class="fe-btn fe-btn--sm" id="gp" aria-pressed="false">Pause</button><span class="fe-label-text" id="gm">hn-dc1-07 · 8 × H100 SXM · live</span></div>
+        <div class="fe-gpus" id="gpus"></div>
+        <div class="fe-inspect" id="gi" data-empty>Click a GPU to see processes and errors.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var G = []; for (var i = 0; i < 8; i++) G.push({ id: i, util: 90 + Math.round(FeMock.rnd() * 9), mem: 70 + Math.round(FeMock.rnd() * 8), temp: 66 + Math.round(FeMock.rnd() * 10), pw: 650 + Math.round(FeMock.rnd() * 50) });
+G[2].temp = 83; G[2].mem = 79; G[5] = { id: 5, util: 0, mem: 0, temp: 41, pw: 72, xid: 79 };
+var sel = 5, live = true;
+function lv(g) { return g.xid || g.temp >= 88 ? "err" : g.temp >= 80 ? "warn" : ""; }
+function draw() {
+  document.getElementById("gpus").innerHTML = G.map(function (g) { var s = lv(g), tl = g.temp >= 88 ? "err" : g.temp >= 80 ? "warn" : "";
+    return '<div class="fe-gpu" role="button" tabindex="0" data-i="' + g.id + '" aria-pressed="' + (sel === g.id) + '"' + (s ? ' data-state="' + s + '"' : "") + ' aria-label="GPU' + g.id + ", " + g.util + "% util" + (g.xid ? ", XID " + g.xid : "") + '"><div class="fe-gpu__head"><span class="fe-gpu__id">GPU' + g.id + '</span><span class="fe-gpu__model">' + (g.xid ? '<span class="fe-status fe-status--err" style="font-size:11px"><span class="fe-dot"></span>XID ' + g.xid + "</span>" : s === "warn" ? '<span class="fe-status fe-status--warn" style="font-size:11px"><span class="fe-dot"></span>hot</span>' : "H100 SXM") + '</span></div><div class="fe-gpu__util">' + g.util + '<small>% util</small></div><div class="fe-gpu__bar" data-kind="util" role="meter" aria-valuenow="' + g.util + '" aria-valuemin="0" aria-valuemax="100" aria-label="Util"><i style="--v:' + g.util + '%"></i></div><div class="fe-gpu__facts"><span><b' + (g.mem >= 79 ? ' data-level="warn"' : "") + ">" + g.mem + "/80</b>GiB</span><span><b" + (tl ? ' data-level="' + tl + '"' : "") + ">" + g.temp + "°C</b>temp</span><span><b>" + g.pw + "W</b>power</span></div></div>"; }).join("");
+  inspect();
+}
+function inspect() {
+  var g = G[sel], el = document.getElementById("gi"); if (!g) return; el.removeAttribute("data-empty");
+  if (g.xid) { el.innerHTML = '<div class="fe-inspect__title">GPU' + g.id + ' <span class="fe-status fe-status--err"><span class="fe-dot"></span>Fell off the bus</span></div><span style="color:var(--ink-muted)">XID ' + g.xid + ' at 14:02:11. job-4127 rank 5 is stalled; 7 other ranks are waiting on all-reduce.</span><div class="fe-btn-group"><button class="fe-btn fe-btn--sm" data-fe-busy="1200">Reset GPU</button><button class="fe-btn fe-btn--sm fe-btn--danger">Drain node</button></div>'; return; }
+  el.innerHTML = '<div class="fe-inspect__title">GPU' + g.id + ' <span class="fe-panel__meta">H100 SXM · pci 0000:' + (0x18 + g.id * 0x10).toString(16) + ':00.0</span></div><dl class="fe-kv"><dt>Process</dt><dd class="mono">python train.py · pid ' + (40210 + g.id) + ' · job-4127 rank ' + g.id + '</dd><dt>Memory</dt><dd class="mono">' + g.mem + ' / 80 GiB</dd><dt>Clocks</dt><dd class="mono">' + (g.temp >= 80 ? "1 590 MHz · thermal throttle" : "1 980 MHz") + '</dd><dt>ECC</dt><dd class="mono">0 uncorrectable · 2 correctable</dd></dl>';
+}
+var host = document.getElementById("gpus");
+host.addEventListener("click", function (e) { var t = e.target.closest(".fe-gpu"); if (t) { sel = +t.dataset.i; draw(); host.querySelector('[data-i="' + sel + '"]').focus(); } });
+host.addEventListener("keydown", function (e) { var t = e.target.closest(".fe-gpu"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
+var gp = document.getElementById("gp"); gp.onclick = function () { live = !live; gp.textContent = live ? "Pause" : "Resume"; gp.setAttribute("aria-pressed", String(!live)); document.getElementById("gm").textContent = "hn-dc1-07 · 8 × H100 SXM · " + (live ? "live" : "paused"); };
+setInterval(function () { if (!live || (document.activeElement && document.activeElement.classList.contains("fe-gpu"))) return; G.forEach(function (g) { if (g.xid) return; g.util = Math.max(60, Math.min(100, g.util + Math.round((FeMock.rnd() - .5) * 8))); g.temp = Math.max(60, Math.min(90, g.temp + Math.round((FeMock.rnd() - .5) * 3))); g.pw = Math.max(500, Math.min(700, g.pw + Math.round((FeMock.rnd() - .5) * 30))); }); draw(); }, 2000);
+draw();
+</script>
+</body>
+</html>

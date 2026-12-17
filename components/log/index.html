@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Log</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Live tail</h2>
+    <p>Streams a line every 400 ms. Pause freezes the view (new lines buffer and are counted). Scrolling up turns follow off; Follow jumps back to the newest line. Filter by level, toggle wrap.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-logview">
+        <div class="fe-toolbar">
+          <button class="fe-btn fe-btn--sm" id="lg-pause" aria-pressed="false">Pause</button>
+          <div class="fe-seg" id="lg-lvl" aria-label="Minimum level"><button aria-pressed="true" value="debug">all</button><button aria-pressed="false" value="info">info+</button><button aria-pressed="false" value="warn">warn+</button><button aria-pressed="false" value="error">error</button></div>
+          <label class="fe-log__state"><input type="checkbox" class="fe-check" id="lg-follow" checked> follow</label>
+          <label class="fe-log__state"><input type="checkbox" class="fe-check" id="lg-wrap"> wrap</label>
+          <span class="fe-spacer"></span>
+          <span class="fe-log__state" id="lg-state" aria-live="polite">streaming · 0 lines</span>
+        </div>
+        <pre class="fe-log fe-log--tall" id="log" role="log" aria-label="hn-edge-02 logs"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var log = document.getElementById("log"), t = 0, paused = false, buffered = 0, min = "debug", total = 0;
+var rank = { debug: 0, info: 1, warn: 2, error: 3 }, follow = document.getElementById("lg-follow");
+function line(l) {
+  var d = document.createElement("div"); d.className = "fe-log__line"; d.dataset.level = l.level;
+  d.innerHTML = '<span class="fe-log__ts"></span><span class="fe-log__lvl"></span><span class="fe-log__msg"></span>';
+  d.children[0].textContent = l.ts; d.children[1].textContent = l.level; d.children[2].textContent = l.msg;
+  d.hidden = rank[l.level] < rank[min]; return d;
+}
+function add(n) {
+  for (var i = 0; i < n; i++) { log.appendChild(line(FeMock.logLine(t++))); total++; }
+  while (log.children.length > 500) log.firstChild.remove();
+  if (follow.checked) log.scrollTop = log.scrollHeight;
+  state();
+}
+function state() { document.getElementById("lg-state").textContent = (paused ? "paused · " + buffered + " new" : "streaming") + " · " + total + " lines"; }
+add(24);
+if (!document.documentElement.hasAttribute("data-shot")) setInterval(function () { if (paused) { buffered++; state(); } else add(1); }, 400);
+document.getElementById("lg-pause").onclick = function () { paused = !paused; this.textContent = paused ? "Resume" : "Pause"; this.setAttribute("aria-pressed", String(paused)); if (!paused) { add(buffered); buffered = 0; } state(); };
+document.getElementById("lg-lvl").addEventListener("fe:change", function (e) { min = this.querySelector('[aria-pressed="true"]').value; [].forEach.call(log.children, function (d) { d.hidden = rank[d.dataset.level] < rank[min]; }); if (follow.checked) log.scrollTop = log.scrollHeight; });
+document.getElementById("lg-wrap").onchange = function () { log.classList.toggle("fe-log--wrap", this.checked); };
+follow.onchange = function () { if (this.checked) log.scrollTop = log.scrollHeight; };
+log.addEventListener("wheel", function (e) { if (e.deltaY < 0) follow.checked = false; });
+log.addEventListener("scroll", function () { if (log.scrollHeight - log.scrollTop - log.clientHeight < 4) follow.checked = true; });
+</script>
+</body>
+</html>

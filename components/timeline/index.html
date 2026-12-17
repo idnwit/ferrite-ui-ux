@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Timeline</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Events</h2>
+    <p>Newest first. Level dot + word, mono meta. Filter by level; the list never reflows the rail.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-toolbar"><div class="fe-seg" id="tl-f"><button aria-pressed="true" value="all">all</button><button aria-pressed="false" value="err">err</button><button aria-pressed="false" value="warn">warn</button><button aria-pressed="false" value="ok">ok</button></div></div>
+      <div class="fe-panel" style="max-width:640px"><div class="fe-panel__body"><ol class="fe-timeline" id="tl"></ol></div></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Audit trail</h2>
+    <p>Audit entries name the actor, the verb and the object. Meta carries the request id and channel.</p>
+    <div class="demo-stage  demo-stage--block">
+      <ol class="fe-timeline" style="max-width:640px">
+        <li class="fe-timeline__item" data-level="info"><span class="fe-timeline__ts">14:05:31</span><span class="fe-timeline__rail"><span class="fe-dot"></span></span><div><div class="fe-timeline__title"><b>giang</b> drained <code class="fe-inline-code">sg-core-07</code></div><div class="fe-timeline__meta">req 7f3a9c · via console · 10.0.0.12</div></div></li>
+        <li class="fe-timeline__item" data-level="warn"><span class="fe-timeline__ts">13:59:02</span><span class="fe-timeline__rail"><span class="fe-dot"></span></span><div><div class="fe-timeline__title"><b>ci-bot</b> changed <code class="fe-inline-code">max_conns</code> 128 → 256</div><div class="fe-timeline__meta">req 1b2e44 · via api · token ci-deploy</div></div></li>
+        <li class="fe-timeline__item" data-level="off"><span class="fe-timeline__ts">13:40:17</span><span class="fe-timeline__rail"><span class="fe-dot"></span></span><div><div class="fe-timeline__title"><b>linh</b> rotated key <code class="fe-inline-code">key-prod-03</code></div><div class="fe-timeline__meta">req 08d1ff · via cli</div></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var W = { ok: "ok", warn: "warn", err: "error", info: "info", off: "note" };
+function render(f) {
+  var ev = FeMock.events.filter(function (e) { return f === "all" || e.level === f; });
+  document.getElementById("tl").innerHTML = ev.length ? ev.map(function (e) { return '<li class="fe-timeline__item" data-level="' + e.level + '"><span class="fe-timeline__ts">' + e.ts + '</span><span class="fe-timeline__rail"><span class="fe-dot"></span></span><div><div class="fe-timeline__title">' + e.title + ' <span class="fe-badge' + (e.level === "off" ? "" : " fe-badge--" + e.level) + '">' + W[e.level] + '</span></div><div class="fe-timeline__meta">' + e.meta + '</div></div></li>'; }).join("") : '<li class="fe-timeline__meta">No events at this level in the last 24 h.</li>';
+}
+document.getElementById("tl-f").addEventListener("fe:change", function () { render(this.querySelector('[aria-pressed="true"]').value); }); render("all");
+</script>
+</body>
+</html>

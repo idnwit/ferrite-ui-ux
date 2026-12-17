@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search &amp; filter — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Search &amp; filter</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Filter a node list — try it</h2>
+    <p>Press <span class="fe-kbd">/</span> anywhere to focus search, <span class="fe-kbd">Esc</span> to clear. Add filters from the menu; each becomes a removable chip. The result count and the table update on every change.</p>
+    <div class="fe-panel">
+      <div class="fe-panel__head" style="display:block">
+        <div class="fe-filterbar">
+          <label class="fe-search"><span class="fe-sr">Search nodes</span><input class="fe-input fe-input--mono" id="q" placeholder="Search name or IP" autocomplete="off" spellcheck="false"><span class="fe-kbd" aria-hidden="true">/</span></label>
+          <div class="fe-dropdown" data-fe-menu>
+            <button class="fe-btn fe-btn--sm" aria-haspopup="menu" aria-expanded="false">Add filter</button>
+            <div class="fe-menu" role="menu" hidden id="fmenu">
+              <button class="fe-menu__item" role="menuitem" data-k="status" data-v="Healthy">status: Healthy</button>
+              <button class="fe-menu__item" role="menuitem" data-k="status" data-v="High load">status: High load</button>
+              <button class="fe-menu__item" role="menuitem" data-k="status" data-v="Unreachable">status: Unreachable</button>
+              <button class="fe-menu__item" role="menuitem" data-k="region" data-v="hn-dc1">region: hn-dc1</button>
+              <button class="fe-menu__item" role="menuitem" data-k="region" data-v="sg-core">region: sg-core</button>
+              <button class="fe-menu__item" role="menuitem" data-k="version" data-v="v2.13.2">version: v2.13.2</button>
+            </div>
+          </div>
+          <span id="chips" class="fe-row"></span>
+          <button class="fe-btn fe-btn--sm fe-btn--ghost" id="clear" hidden>Clear all</button>
+          <span class="fe-spacer"></span>
+          <span class="fe-help fe-mono" id="count" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="fe-panel__body fe-panel__body--flush">
+        <div class="fe-table-wrap" style="border:0;border-radius:0;max-height:340px;overflow:auto">
+          <table class="fe-table fe-table--compact">
+            <thead><tr><th>Node</th><th>IP</th><th>Region</th><th>Status</th><th style="text-align:right">CPU</th><th>Version</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="fe-empty" id="empty" style="display:none;padding:var(--space-6)">
+          <div>No nodes match <span class="fe-mono" id="empty-q"></span></div>
+          <button class="fe-btn fe-btn--sm" id="empty-clear">Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Pieces</h2>
+    <div class="demo-stage" style="align-items:center">
+      <label class="fe-search"><span class="fe-sr">Search</span><input class="fe-input" placeholder="Search"><span class="fe-kbd" aria-hidden="true">⌘K</span></label>
+      <span class="fe-chip">status <b>Healthy</b><button aria-label="Remove filter status Healthy">×</button></span>
+      <span class="fe-chip">region <b>sg-core</b><button aria-label="Remove filter region sg-core">×</button></span>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var q = document.getElementById("q"), filters = [], total = FeMock.nodes.length;
+  var lv = { ok: "ok", warn: "warn", err: "err", off: "off" };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function render() {
+    var term = q.value.trim().toLowerCase();
+    var list = FeMock.nodes.filter(function (n) {
+      if (term && (n.name + " " + n.ip).toLowerCase().indexOf(term) < 0) return false;
+      var keys = {}; filters.forEach(function (f) { (keys[f.k] = keys[f.k] || []).push(f.v); });
+      return Object.keys(keys).every(function (k) { return keys[k].indexOf(n[k]) > -1; });
+    });
+    document.getElementById("rows").innerHTML = list.map(function (n) {
+      return "<tr><td>" + n.name + '</td><td class="fe-mono">' + n.ip + '</td><td class="fe-mono">' + n.region + '</td><td><span class="fe-status fe-status--' + lv[n.level] + '"><span class="fe-dot"></span>' + n.status +
+        '</span></td><td class="fe-num" style="text-align:right">' + (n.cpu == null ? "—" : n.cpu.toFixed(1) + " %") + '</td><td class="fe-mono">' + n.version + "</td></tr>";
+    }).join("");
+    document.getElementById("count").textContent = list.length + " of " + total + " nodes";
+    var none = !list.length; document.getElementById("empty").style.display = none ? "" : "none"; document.querySelector(".fe-table-wrap").style.display = none ? "none" : "";
+    document.getElementById("empty-q").textContent = [term ? '"' + term + '"' : ""].concat(filters.map(function (f) { return f.k + ":" + f.v; })).filter(Boolean).join(" · ");
+    document.getElementById("chips").innerHTML = filters.map(function (f, i) {
+      return '<span class="fe-chip">' + f.k + " <b>" + esc(f.v) + '</b><button data-i="' + i + '" aria-label="Remove filter ' + f.k + " " + esc(f.v) + '">×</button></span>';
+    }).join("");
+    document.getElementById("clear").hidden = !filters.length && !term;
+    var u = new URLSearchParams(location.search); u.set("q", term); u.set("f", filters.map(function (f) { return f.k + ":" + f.v; }).join(",")); history.replaceState(null, "", "?" + u);
+  }
+  q.addEventListener("input", render);
+  q.addEventListener("keydown", function (e) { if (e.key === "Escape") { q.value = ""; render(); } });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (e.key === "/" && tag !== "input" && tag !== "textarea") { e.preventDefault(); q.focus(); }
+  });
+  document.getElementById("fmenu").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-k]"); if (!b) return;
+    if (!filters.some(function (f) { return f.k === b.dataset.k && f.v === b.dataset.v; })) filters.push({ k: b.dataset.k, v: b.dataset.v });
+    render();
+  });
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b) return; filters.splice(+b.dataset.i, 1); render(); q.focus();
+  });
+  function clearAll() { filters = []; q.value = ""; render(); q.focus(); }
+  document.getElementById("clear").onclick = clearAll; document.getElementById("empty-clear").onclick = clearAll;
+  filters.push({ k: "region", v: "sg-core" });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training run — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Domain page</span>
+  <span class="demo-bar__title">Training run</span>
+  <span class="fe-spacer"></span>
+  <span class="fe-faint" style="font-size:12px">Click nodes, ports, cells and rows to inspect</span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app"><nav class="fe-nav" aria-label="Main"><div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div><a class="fe-nav__item" href="#" data-nav>Overview</a><a class="fe-nav__item" href="#" aria-current="page">Runs <span class="fe-count">14</span></a><a class="fe-nav__item" href="#" data-nav>Jobs <span class="fe-count">3</span></a><a class="fe-nav__item" href="#" data-nav>Checkpoints</a><a class="fe-nav__item" href="#" data-nav>Datasets</a><div class="fe-nav__section">Cluster</div><a class="fe-nav__item" href="#" data-nav>Nodes <span class="fe-count">8</span></a><a class="fe-nav__item" href="#" data-nav>GPUs <span class="fe-count">64</span></a><a class="fe-nav__item" href="#" data-nav>Interconnect</a></nav>
+<main class="fe-main">
+<div class="fe-pagehead"><div><div class="fe-pagehead__crumb">training / runs</div><h1 class="fe-pagehead__title">llama-ft-70b-r42 <span class="fe-badge fe-badge--info"><span class="fe-dot fe-dot--pulse"></span>training</span></h1></div><div class="fe-toolbar"><div class="fe-seg" role="group" aria-label="Time range" data-range><button type="button" aria-pressed="false">15m</button><button type="button" aria-pressed="true">1h</button><button type="button" aria-pressed="false">6h</button><button type="button" aria-pressed="false">24h</button></div><button class="fe-btn" data-fe-busy="1500" data-done-toast='{"level":"ok","title":"Checkpoint step 18 412 saved","body":"s3://ckpt/llama-ft-70b-r42 · 141 GiB · 38 s"}'>Checkpoint now</button><button class="fe-btn fe-btn--danger" data-fe-open="#stop">Stop run</button></div></div>
+<div class="fe-pipe"><div class="fe-pipe__step" data-state="done"><span class="fe-pipe__name"><span class="fe-dot"></span>Data prep</span><span class="fe-pipe__meta">12m 04s</span></div><div class="fe-pipe__step" data-state="done"><span class="fe-pipe__name"><span class="fe-dot"></span>Tokenize</span><span class="fe-pipe__meta">38m 51s · 1.2T tok</span></div><div class="fe-pipe__step" data-state="running"><span class="fe-pipe__name"><span class="fe-dot"></span>Train</span><span class="fe-pipe__meta">step 18 400 / 50 000</span></div><div class="fe-pipe__step" data-state="pending"><span class="fe-pipe__name"><span class="fe-dot"></span>Eval</span><span class="fe-pipe__meta">MMLU · GSM8K</span></div><div class="fe-pipe__step" data-state="pending"><span class="fe-pipe__name"><span class="fe-dot"></span>Export</span><span class="fe-pipe__meta">safetensors</span></div></div>
+<div class="fe-stats"><div class="fe-stat"><span class="fe-stat__label">Step</span><span class="fe-stat__value">18 400<span class="fe-stat__unit">/ 50k</span></span><span class="fe-stat__delta">36.8%</span></div><div class="fe-stat"><span class="fe-stat__label">Train loss</span><span class="fe-stat__value">1.618</span><span class="fe-stat__delta" data-trend="good">−0.041 / 1k step</span></div><div class="fe-stat"><span class="fe-stat__label">Throughput</span><span class="fe-stat__value">361k<span class="fe-stat__unit">tok/s</span></span><span class="fe-stat__delta" data-trend="bad">−12% after elastic resize</span></div><div class="fe-stat"><span class="fe-stat__label">MFU</span><span class="fe-stat__value">47.6<span class="fe-stat__unit">%</span></span><span class="fe-stat__delta">−0.3 pp</span></div><div class="fe-stat"><span class="fe-stat__label">ETA</span><span class="fe-stat__value">2d 07h</span><span class="fe-stat__delta">ckpt every 1 000 steps</span></div></div>
+<div class="fe-alert fe-alert--err" role="alert"><span class="fe-alert__tag">err</span><div><div class="fe-alert__title">node-05 GPU3 Xid 79 — node-05 removed from job</div><div class="fe-alert__body">Run resumed on 56/64 GPUs from checkpoint step 18 000. Lost 400 steps (≈ 7 min).</div></div><button class="fe-btn fe-btn--sm" data-fe-busy="900" data-done-toast='{"level":"ok","title":"node-05 cordoned","body":"No new jobs will be scheduled"}'>Cordon node-05</button></div>
+<div class="fe-grid fe-grid--2">
+<section class="fe-panel"><header class="fe-panel__head"><h2 class="fe-panel__title">Loss</h2><span class="fe-panel__meta">per 1k steps</span></header><div class="fe-panel__body"><div class="fe-chart"><div class="fe-legend"><span><i class="s1"></i>train</span><span><i class="s2"></i>eval</span></div><svg viewBox="0 0 460 240" role="img" aria-label="train, eval"><line class="base" x1="44" x2="396" y1="218.0" y2="218.0"/><text class="tick" x="38" y="221.0" text-anchor="end">1.00</text><line class="grid" x1="44" x2="396" y1="158.6" y2="158.6"/><text class="tick" x="38" y="161.6" text-anchor="end">2.00</text><line class="grid" x1="44" x2="396" y1="99.1" y2="99.1"/><text class="tick" x="38" y="102.1" text-anchor="end">3.00</text><line class="grid" x1="44" x2="396" y1="39.7" y2="39.7"/><text class="tick" x="38" y="42.7" text-anchor="end">4.00</text><text class="tick" x="44.0" y="234" text-anchor="middle">0k</text><text class="tick" x="92.6" y="234" text-anchor="middle">4k</text><text class="tick" x="141.1" y="234" text-anchor="middle">8k</text><text class="tick" x="189.7" y="234" text-anchor="middle">12k</text><text class="tick" x="238.2" y="234" text-anchor="middle">16k</text><text class="tick" x="286.8" y="234" text-anchor="middle">20k</text><text class="tick" x="335.3" y="234" text-anchor="middle">24k</text><text class="tick" x="383.9" y="234" text-anchor="middle">28k</text><polyline class="ln s1" points="44.0,11.3 56.1,32.8 68.3,45.1 80.4,63.1 92.6,76.1 104.7,85.8 116.8,95.4 129.0,107.0 141.1,115.8 153.2,122.1 165.4,128.2 177.5,134.8 189.7,140.0 201.8,145.8 213.9,150.8 226.1,150.6 238.2,156.8 250.3,159.1 262.5,163.5 274.6,163.6 286.8,164.7 298.9,170.2 311.0,168.2 323.2,169.9 335.3,172.3 347.4,175.2 359.6,174.5 371.7,176.0 383.9,179.5 396.0,178.2"/><polyline class="ln s2" points="44.0,5.8 56.1,24.9 68.3,39.6 80.4,55.3 92.6,67.8 104.7,81.5 116.8,90.0 129.0,101.7 141.1,108.9 153.2,117.3 165.4,123.9 177.5,129.5 189.7,133.9 201.8,139.9 213.9,144.2 226.1,148.2 238.2,152.5 250.3,155.7 262.5,156.9 274.6,159.5 286.8,161.2 298.9,164.6 311.0,167.0 323.2,168.1 335.3,168.1 347.4,170.4 359.6,171.7 371.7,171.7 383.9,172.6 396.0,175.0"/><circle class="end s1" cx="396.0" cy="178.2" r="4"/><circle class="end s2" cx="396.0" cy="175.0" r="4"/><text class="lbl-strong" x="404.0" y="179.0">1.72</text><text class="lbl-strong" x="404.0" y="192.0">1.67</text><g class="hit" tabindex="-1"><rect class="zone" x="37.9" y="10" width="12.1" height="208"/><line class="xh" x1="44.0" x2="44.0" y1="10" y2="218"/><g class="tip"><rect x="52.0" y="12" width="118" height="46" rx="4"/><text class="t" x="60.0" y="25">0k</text><line class="key s1" x1="60.0" x2="70.0" y1="36" y2="36"/><text class="v" x="76.0" y="40">4.48</text><line class="key s2" x1="60.0" x2="70.0" y1="50" y2="50"/><text class="v" x="76.0" y="54">4.57</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="50.1" y="10" width="12.1" height="208"/><line class="xh" x1="56.1" x2="56.1" y1="10" y2="218"/><g class="tip"><rect x="64.1" y="12" width="118" height="46" rx="4"/><text class="t" x="72.13793103448276" y="25">1k</text><line class="key s1" x1="72.13793103448276" x2="82.13793103448276" y1="36" y2="36"/><text class="v" x="88.13793103448276" y="40">4.12</text><line class="key s2" x1="72.13793103448276" x2="82.13793103448276" y1="50" y2="50"/><text class="v" x="88.13793103448276" y="54">4.25</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="62.2" y="10" width="12.1" height="208"/><line class="xh" x1="68.3" x2="68.3" y1="10" y2="218"/><g class="tip"><rect x="76.3" y="12" width="118" height="46" rx="4"/><text class="t" x="84.27586206896552" y="25">2k</text><line class="key s1" x1="84.27586206896552" x2="94.27586206896552" y1="36" y2="36"/><text class="v" x="100.27586206896552" y="40">3.91</text><line class="key s2" x1="84.27586206896552" x2="94.27586206896552" y1="50" y2="50"/><text class="v" x="100.27586206896552" y="54">4.00</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="74.3" y="10" width="12.1" height="208"/><line class="xh" x1="80.4" x2="80.4" y1="10" y2="218"/><g class="tip"><rect x="88.4" y="12" width="118" height="46" rx="4"/><text class="t" x="96.41379310344828" y="25">3k</text><line class="key s1" x1="96.41379310344828" x2="106.41379310344828" y1="36" y2="36"/><text class="v" x="112.41379310344828" y="40">3.61</text><line class="key s2" x1="96.41379310344828" x2="106.41379310344828" y1="50" y2="50"/><text class="v" x="112.41379310344828" y="54">3.74</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="86.5" y="10" width="12.1" height="208"/><line class="xh" x1="92.6" x2="92.6" y1="10" y2="218"/><g class="tip"><rect x="100.6" y="12" width="118" height="46" rx="4"/><text class="t" x="108.55172413793103" y="25">4k</text><line class="key s1" x1="108.55172413793103" x2="118.55172413793103" y1="36" y2="36"/><text class="v" x="124.55172413793103" y="40">3.39</text><line class="key s2" x1="108.55172413793103" x2="118.55172413793103" y1="50" y2="50"/><text class="v" x="124.55172413793103" y="54">3.53</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="98.6" y="10" width="12.1" height="208"/><line class="xh" x1="104.7" x2="104.7" y1="10" y2="218"/><g class="tip"><rect x="112.7" y="12" width="118" height="46" rx="4"/><text class="t" x="120.6896551724138" y="25">5k</text><line class="key s1" x1="120.6896551724138" x2="130.68965517241378" y1="36" y2="36"/><text class="v" x="136.68965517241378" y="40">3.22</text><line class="key s2" x1="120.6896551724138" x2="130.68965517241378" y1="50" y2="50"/><text class="v" x="136.68965517241378" y="54">3.30</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="110.8" y="10" width="12.1" height="208"/><line class="xh" x1="116.8" x2="116.8" y1="10" y2="218"/><g class="tip"><rect x="124.8" y="12" width="118" height="46" rx="4"/><text class="t" x="132.82758620689657" y="25">6k</text><line class="key s1" x1="132.82758620689657" x2="142.82758620689657" y1="36" y2="36"/><text class="v" x="148.82758620689657" y="40">3.06</text><line class="key s2" x1="132.82758620689657" x2="142.82758620689657" y1="50" y2="50"/><text class="v" x="148.82758620689657" y="54">3.15</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="122.9" y="10" width="12.1" height="208"/><line class="xh" x1="129.0" x2="129.0" y1="10" y2="218"/><g class="tip"><rect x="137.0" y="12" width="118" height="46" rx="4"/><text class="t" x="144.9655172413793" y="25">7k</text><line class="key s1" x1="144.9655172413793" x2="154.9655172413793" y1="36" y2="36"/><text class="v" x="160.9655172413793" y="40">2.87</text><line class="key s2" x1="144.9655172413793" x2="154.9655172413793" y1="50" y2="50"/><text class="v" x="160.9655172413793" y="54">2.96</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="135.0" y="10" width="12.1" height="208"/><line class="xh" x1="141.1" x2="141.1" y1="10" y2="218"/><g class="tip"><rect x="149.1" y="12" width="118" height="46" rx="4"/><text class="t" x="157.10344827586206" y="25">8k</text><line class="key s1" x1="157.10344827586206" x2="167.10344827586206" y1="36" y2="36"/><text class="v" x="173.10344827586206" y="40">2.72</text><line class="key s2" x1="157.10344827586206" x2="167.10344827586206" y1="50" y2="50"/><text class="v" x="173.10344827586206" y="54">2.84</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="147.2" y="10" width="12.1" height="208"/><line class="xh" x1="153.2" x2="153.2" y1="10" y2="218"/><g class="tip"><rect x="161.2" y="12" width="118" height="46" rx="4"/><text class="t" x="169.24137931034483" y="25">9k</text><line class="key s1" x1="169.24137931034483" x2="179.24137931034483" y1="36" y2="36"/><text class="v" x="185.24137931034483" y="40">2.61</text><line class="key s2" x1="169.24137931034483" x2="179.24137931034483" y1="50" y2="50"/><text class="v" x="185.24137931034483" y="54">2.69</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="159.3" y="10" width="12.1" height="208"/><line class="xh" x1="165.4" x2="165.4" y1="10" y2="218"/><g class="tip"><rect x="173.4" y="12" width="118" height="46" rx="4"/><text class="t" x="181.3793103448276" y="25">10k</text><line class="key s1" x1="181.3793103448276" x2="191.3793103448276" y1="36" y2="36"/><text class="v" x="197.3793103448276" y="40">2.51</text><line class="key s2" x1="181.3793103448276" x2="191.3793103448276" y1="50" y2="50"/><text class="v" x="197.3793103448276" y="54">2.58</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="171.4" y="10" width="12.1" height="208"/><line class="xh" x1="177.5" x2="177.5" y1="10" y2="218"/><g class="tip"><rect x="185.5" y="12" width="118" height="46" rx="4"/><text class="t" x="193.51724137931035" y="25">11k</text><line class="key s1" x1="193.51724137931035" x2="203.51724137931035" y1="36" y2="36"/><text class="v" x="209.51724137931035" y="40">2.40</text><line class="key s2" x1="193.51724137931035" x2="203.51724137931035" y1="50" y2="50"/><text class="v" x="209.51724137931035" y="54">2.49</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="183.6" y="10" width="12.1" height="208"/><line class="xh" x1="189.7" x2="189.7" y1="10" y2="218"/><g class="tip"><rect x="197.7" y="12" width="118" height="46" rx="4"/><text class="t" x="205.6551724137931" y="25">12k</text><line class="key s1" x1="205.6551724137931" x2="215.6551724137931" y1="36" y2="36"/><text class="v" x="221.6551724137931" y="40">2.31</text><line class="key s2" x1="205.6551724137931" x2="215.6551724137931" y1="50" y2="50"/><text class="v" x="221.6551724137931" y="54">2.41</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="195.7" y="10" width="12.1" height="208"/><line class="xh" x1="201.8" x2="201.8" y1="10" y2="218"/><g class="tip"><rect x="209.8" y="12" width="118" height="46" rx="4"/><text class="t" x="217.79310344827587" y="25">13k</text><line class="key s1" x1="217.79310344827587" x2="227.79310344827587" y1="36" y2="36"/><text class="v" x="233.79310344827587" y="40">2.21</text><line class="key s2" x1="217.79310344827587" x2="227.79310344827587" y1="50" y2="50"/><text class="v" x="233.79310344827587" y="54">2.31</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="207.9" y="10" width="12.1" height="208"/><line class="xh" x1="213.9" x2="213.9" y1="10" y2="218"/><g class="tip"><rect x="221.9" y="12" width="118" height="46" rx="4"/><text class="t" x="229.93103448275863" y="25">14k</text><line class="key s1" x1="229.93103448275863" x2="239.93103448275863" y1="36" y2="36"/><text class="v" x="245.93103448275863" y="40">2.13</text><line class="key s2" x1="229.93103448275863" x2="239.93103448275863" y1="50" y2="50"/><text class="v" x="245.93103448275863" y="54">2.24</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="220.0" y="10" width="12.1" height="208"/><line class="xh" x1="226.1" x2="226.1" y1="10" y2="218"/><g class="tip"><rect x="234.1" y="12" width="118" height="46" rx="4"/><text class="t" x="242.06896551724137" y="25">15k</text><line class="key s1" x1="242.06896551724137" x2="252.06896551724137" y1="36" y2="36"/><text class="v" x="258.0689655172414" y="40">2.13</text><line class="key s2" x1="242.06896551724137" x2="252.06896551724137" y1="50" y2="50"/><text class="v" x="258.0689655172414" y="54">2.17</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="232.1" y="10" width="12.1" height="208"/><line class="xh" x1="238.2" x2="238.2" y1="10" y2="218"/><g class="tip"><rect x="246.2" y="12" width="118" height="46" rx="4"/><text class="t" x="254.20689655172413" y="25">16k</text><line class="key s1" x1="254.20689655172413" x2="264.2068965517241" y1="36" y2="36"/><text class="v" x="270.2068965517241" y="40">2.03</text><line class="key s2" x1="254.20689655172413" x2="264.2068965517241" y1="50" y2="50"/><text class="v" x="270.2068965517241" y="54">2.10</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="244.3" y="10" width="12.1" height="208"/><line class="xh" x1="250.3" x2="250.3" y1="10" y2="218"/><g class="tip"><rect x="258.3" y="12" width="118" height="46" rx="4"/><text class="t" x="266.34482758620686" y="25">17k</text><line class="key s1" x1="266.34482758620686" x2="276.34482758620686" y1="36" y2="36"/><text class="v" x="282.34482758620686" y="40">1.99</text><line class="key s2" x1="266.34482758620686" x2="276.34482758620686" y1="50" y2="50"/><text class="v" x="282.34482758620686" y="54">2.05</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="256.4" y="10" width="12.1" height="208"/><line class="xh" x1="262.5" x2="262.5" y1="10" y2="218"/><g class="tip"><rect x="270.5" y="12" width="118" height="46" rx="4"/><text class="t" x="278.48275862068965" y="25">18k</text><line class="key s1" x1="278.48275862068965" x2="288.48275862068965" y1="36" y2="36"/><text class="v" x="294.48275862068965" y="40">1.92</text><line class="key s2" x1="278.48275862068965" x2="288.48275862068965" y1="50" y2="50"/><text class="v" x="294.48275862068965" y="54">2.03</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="268.6" y="10" width="12.1" height="208"/><line class="xh" x1="274.6" x2="274.6" y1="10" y2="218"/><g class="tip"><rect x="148.6" y="12" width="118" height="46" rx="4"/><text class="t" x="156.62068965517244" y="25">19k</text><line class="key s1" x1="156.62068965517244" x2="166.62068965517244" y1="36" y2="36"/><text class="v" x="172.62068965517244" y="40">1.92</text><line class="key s2" x1="156.62068965517244" x2="166.62068965517244" y1="50" y2="50"/><text class="v" x="172.62068965517244" y="54">1.98</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="280.7" y="10" width="12.1" height="208"/><line class="xh" x1="286.8" x2="286.8" y1="10" y2="218"/><g class="tip"><rect x="160.8" y="12" width="118" height="46" rx="4"/><text class="t" x="168.75862068965517" y="25">20k</text><line class="key s1" x1="168.75862068965517" x2="178.75862068965517" y1="36" y2="36"/><text class="v" x="184.75862068965517" y="40">1.90</text><line class="key s2" x1="168.75862068965517" x2="178.75862068965517" y1="50" y2="50"/><text class="v" x="184.75862068965517" y="54">1.96</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="292.8" y="10" width="12.1" height="208"/><line class="xh" x1="298.9" x2="298.9" y1="10" y2="218"/><g class="tip"><rect x="172.9" y="12" width="118" height="46" rx="4"/><text class="t" x="180.8965517241379" y="25">21k</text><line class="key s1" x1="180.8965517241379" x2="190.8965517241379" y1="36" y2="36"/><text class="v" x="196.8965517241379" y="40">1.80</text><line class="key s2" x1="180.8965517241379" x2="190.8965517241379" y1="50" y2="50"/><text class="v" x="196.8965517241379" y="54">1.90</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="305.0" y="10" width="12.1" height="208"/><line class="xh" x1="311.0" x2="311.0" y1="10" y2="218"/><g class="tip"><rect x="185.0" y="12" width="118" height="46" rx="4"/><text class="t" x="193.0344827586207" y="25">22k</text><line class="key s1" x1="193.0344827586207" x2="203.0344827586207" y1="36" y2="36"/><text class="v" x="209.0344827586207" y="40">1.84</text><line class="key s2" x1="193.0344827586207" x2="203.0344827586207" y1="50" y2="50"/><text class="v" x="209.0344827586207" y="54">1.86</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="317.1" y="10" width="12.1" height="208"/><line class="xh" x1="323.2" x2="323.2" y1="10" y2="218"/><g class="tip"><rect x="197.2" y="12" width="118" height="46" rx="4"/><text class="t" x="205.17241379310343" y="25">23k</text><line class="key s1" x1="205.17241379310343" x2="215.17241379310343" y1="36" y2="36"/><text class="v" x="221.17241379310343" y="40">1.81</text><line class="key s2" x1="205.17241379310343" x2="215.17241379310343" y1="50" y2="50"/><text class="v" x="221.17241379310343" y="54">1.84</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="329.2" y="10" width="12.1" height="208"/><line class="xh" x1="335.3" x2="335.3" y1="10" y2="218"/><g class="tip"><rect x="209.3" y="12" width="118" height="46" rx="4"/><text class="t" x="217.31034482758622" y="25">24k</text><line class="key s1" x1="217.31034482758622" x2="227.31034482758622" y1="36" y2="36"/><text class="v" x="233.31034482758622" y="40">1.77</text><line class="key s2" x1="217.31034482758622" x2="227.31034482758622" y1="50" y2="50"/><text class="v" x="233.31034482758622" y="54">1.84</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="341.4" y="10" width="12.1" height="208"/><line class="xh" x1="347.4" x2="347.4" y1="10" y2="218"/><g class="tip"><rect x="221.4" y="12" width="118" height="46" rx="4"/><text class="t" x="229.44827586206895" y="25">25k</text><line class="key s1" x1="229.44827586206895" x2="239.44827586206895" y1="36" y2="36"/><text class="v" x="245.44827586206895" y="40">1.72</text><line class="key s2" x1="229.44827586206895" x2="239.44827586206895" y1="50" y2="50"/><text class="v" x="245.44827586206895" y="54">1.80</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="353.5" y="10" width="12.1" height="208"/><line class="xh" x1="359.6" x2="359.6" y1="10" y2="218"/><g class="tip"><rect x="233.6" y="12" width="118" height="46" rx="4"/><text class="t" x="241.58620689655174" y="25">26k</text><line class="key s1" x1="241.58620689655174" x2="251.58620689655174" y1="36" y2="36"/><text class="v" x="257.58620689655174" y="40">1.73</text><line class="key s2" x1="241.58620689655174" x2="251.58620689655174" y1="50" y2="50"/><text class="v" x="257.58620689655174" y="54">1.78</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="365.7" y="10" width="12.1" height="208"/><line class="xh" x1="371.7" x2="371.7" y1="10" y2="218"/><g class="tip"><rect x="245.7" y="12" width="118" height="46" rx="4"/><text class="t" x="253.72413793103448" y="25">27k</text><line class="key s1" x1="253.72413793103448" x2="263.7241379310345" y1="36" y2="36"/><text class="v" x="269.7241379310345" y="40">1.71</text><line class="key s2" x1="253.72413793103448" x2="263.7241379310345" y1="50" y2="50"/><text class="v" x="269.7241379310345" y="54">1.78</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="377.8" y="10" width="12.1" height="208"/><line class="xh" x1="383.9" x2="383.9" y1="10" y2="218"/><g class="tip"><rect x="257.9" y="12" width="118" height="46" rx="4"/><text class="t" x="265.86206896551727" y="25">28k</text><line class="key s1" x1="265.86206896551727" x2="275.86206896551727" y1="36" y2="36"/><text class="v" x="281.86206896551727" y="40">1.65</text><line class="key s2" x1="265.86206896551727" x2="275.86206896551727" y1="50" y2="50"/><text class="v" x="281.86206896551727" y="54">1.76</text></g></g><g class="hit" tabindex="-1"><rect class="zone" x="389.9" y="10" width="12.1" height="208"/><line class="xh" x1="396.0" x2="396.0" y1="10" y2="218"/><g class="tip"><rect x="270.0" y="12" width="118" height="46" rx="4"/><text class="t" x="278.0" y="25">29k</text><line class="key s1" x1="278.0" x2="288.0" y1="36" y2="36"/><text class="v" x="294.0" y="40">1.67</text><line class="key s2" x1="278.0" x2="288.0" y1="50" y2="50"/><text class="v" x="294.0" y="54">1.72</text></g></g></svg></div></div></section>
+<section class="fe-panel"><header class="fe-panel__head"><h2 class="fe-panel__title">GPU utilization · 8 × 8 H100</h2><span class="fe-panel__meta">DCGM · 15s</span></header><div class="fe-panel__body"><div class="fe-heat"><div class="fe-heat__grid" style="--cols:8"><span></span><span class="fe-heat__collbl">0</span><span class="fe-heat__collbl">1</span><span class="fe-heat__collbl">2</span><span class="fe-heat__collbl">3</span><span class="fe-heat__collbl">4</span><span class="fe-heat__collbl">5</span><span class="fe-heat__collbl">6</span><span class="fe-heat__collbl">7</span><span class="fe-heat__rowlbl">node-01</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU0
+89% SM util" aria-label="node-01 · GPU0
+89% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU1
+94% SM util" aria-label="node-01 · GPU1
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU2
+96% SM util" aria-label="node-01 · GPU2
+96% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU3
+91% SM util" aria-label="node-01 · GPU3
+91% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU4
+89% SM util" aria-label="node-01 · GPU4
+89% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU5
+93% SM util" aria-label="node-01 · GPU5
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU6
+94% SM util" aria-label="node-01 · GPU6
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-01 · GPU7
+96% SM util" aria-label="node-01 · GPU7
+96% SM util"></span><span class="fe-heat__rowlbl">node-02</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU0
+89% SM util" aria-label="node-02 · GPU0
+89% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU1
+89% SM util" aria-label="node-02 · GPU1
+89% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU2
+95% SM util" aria-label="node-02 · GPU2
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU3
+94% SM util" aria-label="node-02 · GPU3
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU4
+98% SM util" aria-label="node-02 · GPU4
+98% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU5
+96% SM util" aria-label="node-02 · GPU5
+96% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU6
+93% SM util" aria-label="node-02 · GPU6
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-02 · GPU7
+92% SM util" aria-label="node-02 · GPU7
+92% SM util"></span><span class="fe-heat__rowlbl">node-03</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU0
+100% SM util" aria-label="node-03 · GPU0
+100% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU1
+92% SM util" aria-label="node-03 · GPU1
+92% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU2
+91% SM util" aria-label="node-03 · GPU2
+91% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU3
+90% SM util" aria-label="node-03 · GPU3
+90% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU4
+93% SM util" aria-label="node-03 · GPU4
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU5
+93% SM util" aria-label="node-03 · GPU5
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU6
+92% SM util" aria-label="node-03 · GPU6
+92% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-03 · GPU7
+93% SM util" aria-label="node-03 · GPU7
+93% SM util"></span><span class="fe-heat__rowlbl">node-04</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU0
+94% SM util" aria-label="node-04 · GPU0
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU1
+95% SM util" aria-label="node-04 · GPU1
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU2
+96% SM util" aria-label="node-04 · GPU2
+96% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU3
+94% SM util" aria-label="node-04 · GPU3
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU4
+88% SM util" aria-label="node-04 · GPU4
+88% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU5
+95% SM util" aria-label="node-04 · GPU5
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU6
+89% SM util" aria-label="node-04 · GPU6
+89% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-04 · GPU7
+92% SM util" aria-label="node-04 · GPU7
+92% SM util"></span><span class="fe-heat__rowlbl">node-05</span><span class="fe-heat__cell" data-v="0" tabindex="0" data-tip="node-05 · GPU0
+1% SM util" aria-label="node-05 · GPU0
+1% SM util"></span><span class="fe-heat__cell" data-v="1" tabindex="0" data-tip="node-05 · GPU1
+1% SM util" aria-label="node-05 · GPU1
+1% SM util"></span><span class="fe-heat__cell" data-v="0" tabindex="0" data-tip="node-05 · GPU2
+1% SM util" aria-label="node-05 · GPU2
+1% SM util"></span><span class="fe-heat__cell" data-v="x" tabindex="0" data-tip="node-05 · GPU3
+Xid 79 · off bus" aria-label="node-05 · GPU3
+Xid 79 · off bus"></span><span class="fe-heat__cell" data-v="0" tabindex="0" data-tip="node-05 · GPU4
+0% SM util" aria-label="node-05 · GPU4
+0% SM util"></span><span class="fe-heat__cell" data-v="1" tabindex="0" data-tip="node-05 · GPU5
+5% SM util" aria-label="node-05 · GPU5
+5% SM util"></span><span class="fe-heat__cell" data-v="1" tabindex="0" data-tip="node-05 · GPU6
+1% SM util" aria-label="node-05 · GPU6
+1% SM util"></span><span class="fe-heat__cell" data-v="1" tabindex="0" data-tip="node-05 · GPU7
+3% SM util" aria-label="node-05 · GPU7
+3% SM util"></span><span class="fe-heat__rowlbl">node-06</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU0
+92% SM util" aria-label="node-06 · GPU0
+92% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU1
+95% SM util" aria-label="node-06 · GPU1
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU2
+93% SM util" aria-label="node-06 · GPU2
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU3
+94% SM util" aria-label="node-06 · GPU3
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU4
+93% SM util" aria-label="node-06 · GPU4
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU5
+90% SM util" aria-label="node-06 · GPU5
+90% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU6
+95% SM util" aria-label="node-06 · GPU6
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-06 · GPU7
+91% SM util" aria-label="node-06 · GPU7
+91% SM util"></span><span class="fe-heat__rowlbl">node-07</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU0
+99% SM util" aria-label="node-07 · GPU0
+99% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU1
+91% SM util" aria-label="node-07 · GPU1
+91% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU2
+78% SM util" aria-label="node-07 · GPU2
+78% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU3
+93% SM util" aria-label="node-07 · GPU3
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU4
+96% SM util" aria-label="node-07 · GPU4
+96% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU5
+91% SM util" aria-label="node-07 · GPU5
+91% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU6
+96% SM util" aria-label="node-07 · GPU6
+96% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-07 · GPU7
+93% SM util" aria-label="node-07 · GPU7
+93% SM util"></span><span class="fe-heat__rowlbl">node-08</span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU0
+97% SM util" aria-label="node-08 · GPU0
+97% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU1
+95% SM util" aria-label="node-08 · GPU1
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU2
+93% SM util" aria-label="node-08 · GPU2
+93% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU3
+91% SM util" aria-label="node-08 · GPU3
+91% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU4
+95% SM util" aria-label="node-08 · GPU4
+95% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU5
+94% SM util" aria-label="node-08 · GPU5
+94% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU6
+98% SM util" aria-label="node-08 · GPU6
+98% SM util"></span><span class="fe-heat__cell" data-v="4" tabindex="0" data-tip="node-08 · GPU7
+92% SM util" aria-label="node-08 · GPU7
+92% SM util"></span></div><div class="fe-heat__scale"><span>0%</span><i></i><i></i><i></i><i></i><i></i><span>100%</span></div></div></div></section>
+</div>
+<section class="fe-panel"><header class="fe-panel__head"><h2 class="fe-panel__title">node-07 · GPUs</h2><span class="fe-panel__meta">NVLink 4 · 900 GB/s</span></header><div class="fe-panel__body"><div class="fe-gpus"><div class="fe-gpu"><div class="fe-gpu__head"><span class="fe-gpu__id">GPU0</span><span class="fe-gpu__model">H100 SXM</span></div><div class="fe-gpu__util">97<small>% util</small></div><div class="fe-gpu__bar" data-kind="util" role="meter" aria-valuenow="97" aria-valuemax="100" aria-label="Util"><i style="--v:97%"></i></div><div class="fe-gpu__facts"><span><b>71/80</b>GiB</span><span><b>71°C</b>temp</span><span><b>688W</b>power</span></div></div><div class="fe-gpu"><div class="fe-gpu__head"><span class="fe-gpu__id">GPU1</span><span class="fe-gpu__model">H100 SXM</span></div><div class="fe-gpu__util">96<small>% util</small></div><div class="fe-gpu__bar" data-kind="util" role="meter" aria-valuenow="96" aria-valuemax="100" aria-label="Util"><i style="--v:96%"></i></div><div class="fe-gpu__facts"><span><b>72/80</b>GiB</span><span><b>72°C</b>temp</span><span><b>679W</b>power</span></div></div><div class="fe-gpu" data-state="warn"><div class="fe-gpu__head"><span class="fe-gpu__id">GPU2</span><span class="fe-gpu__model">H100 SXM</span></div><div class="fe-gpu__util">78<small>% util</small></div><div class="fe-gpu__bar" data-kind="util" role="meter" aria-valuenow="78" aria-valuemax="100" aria-label="Util"><i style="--v:78%"></i></div><div class="fe-gpu__facts"><span><b>72/80</b>GiB</span><span><b data-level="warn">84°C</b>temp</span><span><b>612W</b>power</span></div></div><div class="fe-gpu"><div class="fe-gpu__head"><span class="fe-gpu__id">GPU3</span><span class="fe-gpu__model">H100 SXM</span></div><div class="fe-gpu__util">95<small>% util</small></div><div class="fe-gpu__bar" data-kind="util" role="meter" aria-valuenow="95" aria-valuemax="100" aria-label="Util"><i style="--v:95%"></i></div><div class="fe-gpu__facts"><span><b>71/80</b>GiB</span><span><b>70°C</b>temp</span><span><b>690W</b>power</span></div></div></div></div><footer class="fe-panel__foot">GPU2 thermal throttling (84 °C) — util down 18 pp</footer></section>
+<section class="fe-panel"><header class="fe-panel__head"><h2 class="fe-panel__title">Run log</h2><span class="fe-panel__meta">rank 0 · tail</span></header><div class="fe-panel__body"><div class="fe-log" role="log"><div class="fe-log__line" data-level="info"><span class="fe-log__ts">14:02:08.114</span><span class="fe-log__lvl">INFO</span><span class="fe-log__msg">step 18400 | loss 1.6182 | lr 2.41e-4 | 412k tok/s | mfu 47.9%</span></div><div class="fe-log__line" data-level="warn"><span class="fe-log__ts">14:02:31.902</span><span class="fe-log__lvl">WARN</span><span class="fe-log__msg">node-05 GPU3: NCCL watchdog timeout on allreduce (seq 921044)</span></div><div class="fe-log__line" data-level="error"><span class="fe-log__ts">14:02:32.010</span><span class="fe-log__lvl">ERROR</span><span class="fe-log__msg">node-05 GPU3: Xid 79 — GPU has fallen off the bus</span></div><div class="fe-log__line" data-level="info"><span class="fe-log__ts">14:02:33.441</span><span class="fe-log__lvl">INFO</span><span class="fe-log__msg">elastic: removing node-05, resuming from ckpt step 18000 on 56 GPUs</span></div><div class="fe-log__line" data-level="info"><span class="fe-log__ts">14:04:12.877</span><span class="fe-log__lvl">INFO</span><span class="fe-log__msg">step 18400 | loss 1.6179 | lr 2.41e-4 | 361k tok/s | mfu 47.6%</span></div></div></div></section>
+</main></div>
+
+<!-- generic inspector drawer: filled from the clicked node / port / cell / row -->
+<dialog class="fe-drawer" id="inspect" aria-labelledby="ins-t">
+  <div class="fe-drawer__head"><div><div class="fe-label-text" id="ins-kind">detail</div><h2 class="fe-dialog__title" id="ins-t">—</h2></div><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-drawer__body" id="ins-body"></div>
+  <div class="fe-drawer__foot"><button class="fe-btn fe-btn--ghost" data-fe-close>Close</button><button class="fe-btn" id="ins-copy">Copy name</button></div>
+</dialog>
+
+<dialog class="fe-dialog" id="confirm" aria-labelledby="cf-t">
+  <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="cf-t">Confirm</h2><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-dialog__body" id="cf-body"></div>
+  <div class="fe-dialog__foot"><button class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn" data-fe-close id="cf-go">Confirm</button></div>
+</dialog>
+<dialog class="fe-dialog" id="stop" aria-labelledby="stop-t">
+  <form method="dialog">
+    <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="stop-t">Stop llama-ft-70b-r42?</h2><button type="button" class="fe-close" data-fe-close aria-label="Close">×</button></div>
+    <div class="fe-dialog__body"><span>Frees 56 GPUs. Progress since checkpoint step 18 000 (<b>400 steps, ≈ 7 min</b>) is lost unless you checkpoint first.</span>
+      <div class="fe-field"><label for="stopc">Type <b class="fe-mono">llama-ft-70b-r42</b> to confirm</label><input class="fe-input fe-input--mono" id="stopc" data-fe-confirm="llama-ft-70b-r42" autocomplete="off" spellcheck="false"></div></div>
+    <div class="fe-dialog__foot"><button type="button" class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--danger" data-fe-confirm-target disabled data-fe-toast='{"level":"err","title":"llama-ft-70b-r42 stopped","body":"56 GPUs released at step 18 412"}'>Stop run</button></div>
+  </form>
+</dialog>
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function inspect(kind, title, rows, extra) {
+    $("ins-kind").textContent = kind; $("ins-t").textContent = title;
+    $("ins-body").innerHTML = '<dl class="fe-kv">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + '</dt><dd class="mono">' + r[1] + "</dd>"; }).join("") + "</dl>" + (extra || "");
+    $("ins-copy").onclick = function () { Ferrite.copy(title, this); };
+    Ferrite.openDialog("#inspect");
+  }
+  function tipRows(t) { return String(t || "").split(/\n| · /).map(function (p, i) { return [i ? "detail " + i : "id", esc(p)]; }); }
+
+  /* button results: data-done-toast after data-fe-busy */
+  document.addEventListener("fe:done", function (e) { var j = e.target.getAttribute("data-done-toast"); if (j) Ferrite.toast(JSON.parse(j)); });
+  /* generic confirm dialog: data-confirm="title|body|verb|variant|toast" */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-confirm]"); if (!b) return;
+    var p = b.getAttribute("data-confirm").split("|");
+    $("cf-t").textContent = p[0]; $("cf-body").textContent = p[1]; $("cf-go").textContent = p[2];
+    $("cf-go").className = "fe-btn fe-btn--" + p[3];
+    $("cf-go").onclick = function () { Ferrite.toast({ level: p[3] === "danger" ? "warn" : "ok", title: p[4] }); };
+  }, true);
+  /* nav links are inert in the reference page */
+  document.querySelectorAll("[data-nav]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); document.querySelectorAll(".fe-nav__item").forEach(function (x) { x.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "page"); Ferrite.toast({ level: "info", title: "Navigate: " + a.firstChild.textContent.trim() }); }); });
+
+  /* time range: re-labels panel meta and deltas, dims panels while "loading" */
+  var range = document.querySelector("[data-range]"), cur = "1h";
+  if (range) range.addEventListener("fe:change", function (e) {
+    var to = e.detail, from = cur; cur = to;
+    var panels = document.querySelectorAll(".fe-panel, .fe-stats");
+    panels.forEach(function (p) { p.classList.add("htmx-swapping"); });
+    setTimeout(function () {
+      var re = new RegExp("(^|\\W)" + from + "(?=\\W|$)", "g");
+      document.querySelectorAll(".fe-panel__meta, .fe-stat__delta").forEach(function (m) { m.textContent = m.textContent.replace(re, "$1" + to); });
+      panels.forEach(function (p) { p.classList.remove("htmx-swapping"); });
+    }, Ferrite.reducedMotion() ? 0 : 350);
+  });
+
+  /* topology nodes */
+  document.querySelectorAll(".fe-topo .n").forEach(function (n) {
+    n.setAttribute("role", "button");
+    var open = function () {
+      var t = n.querySelector("title"), label = t ? t.textContent : n.textContent.trim();
+      var st = n.getAttribute("data-state") || "ok", parts = label.split(" · ");
+      var links = [].filter.call(document.querySelectorAll(".fe-topo .link"), function (l) { return true; }).length;
+      inspect("node", parts[0], [["state", '<span class="fe-status fe-status--' + (st === "err" ? "err" : st === "warn" ? "warn" : "ok") + '"><span class="fe-dot"></span>' + (st === "err" ? "down" : st === "warn" ? "degraded" : "up") + "</span>"], ["detail", esc(parts.slice(1).join(" · ") || "—")], ["role", esc(n.getAttribute("data-role") || "member")], ["links in view", String(links)]]);
+    };
+    n.addEventListener("click", open); n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+  /* ports, heat cells, bars, gpu tiles */
+  function bindTip(sel, kind) {
+    document.querySelectorAll(sel).forEach(function (c) {
+      if (!c.hasAttribute("data-tip")) return; c.setAttribute("role", "button");
+      var open = function () { var t = c.getAttribute("data-tip"), head = t.split(/\n| · /)[0]; inspect(kind, head, tipRows(t).slice(1).length ? tipRows(t).slice(1) : [["value", esc(t)]]); };
+      c.addEventListener("click", open); c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+  bindTip(".fe-port", "port"); bindTip(".fe-heat__cell", "cell"); bindTip(".fe-bar", "bucket");
+  document.querySelectorAll(".fe-gpu").forEach(function (g) {
+    g.tabIndex = 0; g.setAttribute("role", "button"); g.style.cursor = "pointer";
+    var open = function () { var id = g.querySelector(".fe-gpu__id"); var facts = [].map.call(g.querySelectorAll(".fe-gpu__facts > *"), function (f) { var b = f.querySelector("b"); return [f.textContent.replace(b ? b.textContent : "", "").trim(), b ? esc(b.textContent) : "—"]; }); inspect("gpu", id ? id.textContent : "gpu", [["util", esc((g.querySelector(".fe-gpu__util") || {}).textContent || "—")]].concat(facts)); };
+    g.addEventListener("click", open); g.addEventListener("keydown", function (e) { if (e.key === "Enter") open(); });
+  });
+  /* "View port 49" style links */
+  document.querySelectorAll("[data-goto-port]").forEach(function (b) { b.addEventListener("click", function () { var p = document.querySelectorAll(".fe-port")[+b.dataset.gotoPort - 1]; if (p) { p.scrollIntoView({ block: "center" }); p.focus(); p.click(); } }); });
+
+  /* table rows -> inspector with header:value pairs */
+  document.querySelectorAll(".fe-table").forEach(function (t) {
+    var heads = [].map.call(t.querySelectorAll("thead th"), function (h) { return h.textContent.trim(); });
+    t.querySelectorAll("tbody tr").forEach(function (tr) {
+      tr.setAttribute("data-row", ""); tr.tabIndex = 0;
+      var open = function (e) { if (e && e.target.closest("button, a")) return; var cells = [].slice.call(tr.cells); inspect("row", cells[0].textContent.trim().replace(/copy$/, ""), cells.slice(1).map(function (c, i) { return [heads[i + 1] || "—", c.innerHTML]; })); };
+      tr.addEventListener("click", open); tr.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target === tr) open(); });
+    });
+  });
+
+  /* live tick on the first stat (respect reduced motion) */
+  var v = document.querySelector(".fe-stat__value");
+  if (v && !Ferrite.reducedMotion()) {
+    var txt = v.firstChild, base = parseFloat(txt.nodeValue.replace(/\s|\u202f/g, "")), dec = (txt.nodeValue.split(".")[1] || "").length;
+    if (!isNaN(base)) setInterval(function () { var n = base * (1 + (FeMock.rnd() - 0.5) * 0.02); txt.nodeValue = n.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"); }, 2500);
+  }
+  /* hash copy buttons */
+  document.querySelectorAll(".fe-hash__copy").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var h = b.closest(".fe-hash"); Ferrite.copy(h.getAttribute("title") || h.textContent.replace("copy", ""), b); }); });
+
+  /* page-specific */
+  var dial = $("dialForm");
+  if (dial) dial.addEventListener("submit", function (e) {
+    var v = $("maddr").value.trim(), ok = /^\/(ip4|ip6|dns4|dns6)\/[^/]+\/(tcp|udp)\/\d+(\/quic-v1)?\/p2p\/\w{8,}$/.test(v);
+    $("maddr").setAttribute("aria-invalid", String(!ok)); $("maddr-help").className = "fe-help" + (ok ? "" : " fe-help--err");
+    $("maddr-help").textContent = ok ? "Must end with /p2p/<peer id>." : "Not a valid multiaddr. Example: /ip4/1.2.3.4/udp/4001/quic-v1/p2p/12D3KooW…";
+    if (!ok) { e.preventDefault(); return; }
+    Ferrite.toast({ level: "ok", title: "Connected to " + v.split("/p2p/")[1].slice(0, 12) + "…", body: "quic-v1 · rtt 21 ms" });
+  });
+})();
+
+</script>
+</body>
+</html>

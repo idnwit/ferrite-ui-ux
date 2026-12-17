@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty state — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Feedback</span>
+  <span class="demo-bar__title">Empty state</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Four reasons a list is empty</h2>
+    <p>Each case gets a different message and a different next step. Never show a bare table header with no rows.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);width:100%">
+        <div class="fe-panel"><div class="fe-panel__head"><h3 class="fe-panel__title">Clusters</h3></div><div class="fe-empty"><span class="fe-empty__glyph">first run</span><p class="fe-empty__title">No clusters yet</p><div class="fe-empty__body">A cluster groups nodes that share a network and scheduler. Create one, or connect an existing cluster with its join token.</div><div class="fe-btn-group"><button class="fe-btn">Read the guide</button><button class="fe-btn fe-btn--primary" data-fe-toast='{"level":"info","title":"Create cluster form would open"}'>Create cluster</button></div></div></div>
+        <div class="fe-panel"><div class="fe-panel__head"><h3 class="fe-panel__title">Permissions</h3></div><div class="fe-empty"><span class="fe-empty__glyph">403</span><p class="fe-empty__title">You can't view audit logs</p><div class="fe-empty__body">Audit logs require the <span class="fe-num">auditor</span> role. Your role is <span class="fe-num">operator</span>.</div><div class="fe-btn-group"><button class="fe-btn" data-fe-toast='{"level":"ok","title":"Access requested","body":"Sent to 2 org admins"}'>Request access</button></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>No results — try it</h2>
+    <p>Type a name that does not exist. The empty state repeats the query and offers to clear filters, not to create something.</p>
+    <div class="demo-stage demo-stage--block">
+      <div style="display:grid;gap:var(--space-3);width:100%">
+        <div style="display:flex;gap:var(--space-2);align-items:center"><input class="fe-input" id="q" placeholder="Filter nodes" value="gpu-a100" style="width:240px" aria-label="Filter nodes"><span class="fe-chip" id="chip">region: hn-edge</span><span class="fe-faint fe-num" id="cnt" style="font-size:12px"></span></div>
+        <div class="fe-panel" id="res"></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Error with retry — try it</h2>
+    <p>Say what failed and where, keep the region's frame, and offer Retry. Retry here fails once, then succeeds.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-panel" style="width:100%"><div class="fe-panel__head"><h3 class="fe-panel__title">Events</h3><span class="fe-panel__meta">sg-core</span></div><div id="err-body"></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var q = document.getElementById("q"), chip = document.getElementById("chip"), res = document.getElementById("res"), region = "hn-edge";
+  function draw() {
+    var v = q.value.trim().toLowerCase();
+    var list = FeMock.nodes.filter(function (n) { return (!region || n.region === region) && n.name.indexOf(v) >= 0; });
+    chip.hidden = !region; document.getElementById("cnt").textContent = list.length + " of " + FeMock.nodes.length;
+    if (!list.length) {
+      res.innerHTML = '<div class="fe-empty"><span class="fe-empty__glyph">no results</span><p class="fe-empty__title">No nodes match \u201c<span class="fe-num"></span>\u201d' + (region ? " in " + region : "") + '</p><div class="fe-empty__body">Check the spelling or clear filters to search all 48 nodes.</div><div class="fe-btn-group"><button class="fe-btn" id="clr">Clear filters</button></div></div>';
+      res.querySelector(".fe-num").textContent = q.value;
+      document.getElementById("clr").onclick = function () { q.value = ""; region = ""; draw(); q.focus(); };
+    } else {
+      res.innerHTML = '<table class="fe-table"><tbody>' + list.slice(0, 6).map(function (n) { return "<tr><td>" + n.name + '</td><td><span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + "</span></td></tr>"; }).join("") + "</tbody></table>";
+    }
+  }
+  q.addEventListener("input", draw); draw();
+  var eb = document.getElementById("err-body"), tries = 0;
+  function errState() {
+    eb.innerHTML = '<div class="fe-empty"><span class="fe-empty__glyph">error</span><p class="fe-empty__title">Couldn\u2019t load events</p><div class="fe-empty__body fe-num">GET /v1/events?region=sg-core \u2192 503 upstream timeout after 10 s</div><div class="fe-btn-group"><button class="fe-btn" id="retry">Retry</button></div></div>';
+    document.getElementById("retry").onclick = function () {
+      this.setAttribute("aria-busy", "true");
+      setTimeout(function () {
+        if (tries++ === 0) { errState(); Ferrite.toast({ level: "err", title: "Retry failed", body: "503 upstream timeout" }); return; }
+        eb.innerHTML = '<ul class="fe-timeline" style="padding:var(--space-4)">' + FeMock.events.slice(0, 3).map(function (e) { return '<li class="fe-timeline__item"><span class="fe-timeline__ts">' + e.ts + '</span><span class="fe-timeline__rail"><span class="fe-dot" style="background:var(--' + e.level + ')"></span></span><div class="fe-timeline__body">' + e.title + '<div class="fe-timeline__meta">' + e.meta + "</div></div></li>"; }).join("") + "</ul>";
+      }, 900);
+    };
+  }
+  errState();
+</script>
+</body>
+</html>

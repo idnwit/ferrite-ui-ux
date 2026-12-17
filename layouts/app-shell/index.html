@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App shell — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Shell</span>
+  <span class="demo-bar__title">App shell</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#" aria-current="page">Overview</a>
+    <a class="fe-nav__item" href="#">Nodes <span class="fe-count">48</span></a>
+    <a class="fe-nav__item" href="#">Deployments <span class="fe-count">7</span></a>
+    <a class="fe-nav__item" href="#">Volumes <span class="fe-count">112</span></a>
+    <a class="fe-nav__item" href="#">Events</a>
+    <div class="fe-nav__section">Observe</div>
+    <a class="fe-nav__item" href="#">Logs</a>
+    <a class="fe-nav__item" href="#">Metrics</a>
+    <a class="fe-nav__item" href="#">Alerts <span class="fe-count">2</span></a>
+    <div class="fe-nav__section">Admin</div>
+    <a class="fe-nav__item" href="#">Members</a>
+    <a class="fe-nav__item" href="#">Settings</a>
+    <div class="fe-nav__foot">prod-apse1 · v2.14.0</div>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-topbar">
+      <button class="fe-topbar__search" data-fe-open="#cmdk" aria-label="Search or run a command">Search or jump to <span class="fe-kbd">Ctrl K</span></button>
+      <span class="fe-spacer"></span>
+      <span class="fe-badge fe-badge--warn">env · prod</span>
+      <button class="fe-btn fe-btn--sm fe-btn--ghost" data-fe-theme-toggle>Light theme</button>
+      <div class="fe-dropdown" data-fe-menu>
+        <button class="fe-btn fe-btn--sm fe-btn--ghost" aria-haspopup="menu" aria-expanded="false"><span class="fe-avatar">gd</span>giang</button>
+        <div class="fe-menu" data-align="end" role="menu" hidden>
+          <div class="fe-menu__label">org · acme-infra</div>
+          <button class="fe-menu__item" role="menuitem">Profile</button>
+          <button class="fe-menu__item" role="menuitem">API tokens</button>
+          <div class="fe-menu__sep"></div>
+          <button class="fe-menu__item" role="menuitem" data-variant="danger">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fe-pagehead">
+      <div>
+        <ol class="fe-crumbs" aria-label="Breadcrumb" style="margin-bottom:4px"><li><a href="#">acme-infra</a></li><li><a href="#">prod-apse1</a></li><li aria-current="page">overview</li></ol>
+        <h1 class="fe-pagehead__title">Cluster prod-apse1 <span class="fe-badge fe-badge--warn"><span class="fe-dot"></span>degraded</span></h1>
+      </div>
+      <div class="fe-toolbar">
+        <div class="fe-seg" role="group" aria-label="Time range" id="range"><button type="button" aria-pressed="false">15m</button><button type="button" aria-pressed="true">1h</button><button type="button" aria-pressed="false">6h</button><button type="button" aria-pressed="false">24h</button></div>
+        <button class="fe-btn" id="refresh" data-fe-busy="700">Refresh</button>
+        <button class="fe-btn fe-btn--primary" data-fe-open="#deploy">Deploy</button>
+      </div>
+    </div>
+
+    <div class="fe-stats">
+      <div class="fe-stat"><span class="fe-stat__label">Nodes healthy</span><span class="fe-stat__value">45<span class="fe-stat__unit">/ 48</span></span><span class="fe-stat__delta" data-trend="bad">1 unreachable</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">Requests</span><span class="fe-stat__value" id="rps">12 480<span class="fe-stat__unit">req/s</span></span><span class="fe-stat__delta" data-trend="good">+4.2% / 1h</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">P99 latency</span><span class="fe-stat__value">4.81<span class="fe-stat__unit">ms</span></span><span class="fe-stat__delta">SLO 5.00 ms</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">Error rate</span><span class="fe-stat__value">0.12<span class="fe-stat__unit">%</span></span><span class="fe-stat__delta" data-trend="bad">+0.05 pp / 1h</span></div>
+    </div>
+
+    <div class="fe-alert fe-alert--err" role="alert">
+      <span class="fe-alert__tag">err</span>
+      <div><div class="fe-alert__title">sg-core-07 unreachable since 14:02:11</div><div class="fe-alert__body">Health check failed 3/3. 12 jobs rescheduled to sg-core-03 and sg-core-11.</div></div>
+      <button class="fe-btn fe-btn--sm" data-fe-toast='{"level":"info","title":"Opening sg-core-07","body":"Detail page would load here"}'>Open node</button>
+    </div>
+
+    <div class="fe-grid fe-grid--2-1">
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Requests · all nodes</h2><span class="fe-panel__meta">1h · 2m buckets</span></header>
+        <div class="fe-panel__body"><div class="fe-chart" id="chart"></div></div>
+      </section>
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Recent events</h2><a href="#" class="fe-panel__meta">view all</a></header>
+        <div class="fe-panel__body"><ol class="fe-timeline" id="events"></ol></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog class="fe-cmdk" id="cmdk" data-fe-cmdk aria-label="Command palette">
+  <input class="fe-cmdk__input" placeholder="Type a command or resource name" aria-label="Command">
+  <div class="fe-cmdk__list" role="listbox">
+    <div class="fe-cmdk__group">Jump to</div>
+    <div class="fe-cmdk__item" role="option" aria-selected="true"><span>Nodes</span><span class="fe-meta">g n</span></div>
+    <div class="fe-cmdk__item" role="option"><span>Deployments</span><span class="fe-meta">g d</span></div>
+    <div class="fe-cmdk__item" role="option"><span>Logs</span><span class="fe-meta">g l</span></div>
+    <div class="fe-cmdk__group">Resources</div>
+    <div class="fe-cmdk__item" role="option"><span>sg-core-07</span><span class="fe-meta">node · unreachable</span></div>
+    <div class="fe-cmdk__item" role="option"><span>hn-edge-02</span><span class="fe-meta">node · high load</span></div>
+    <div class="fe-cmdk__group">Actions</div>
+    <div class="fe-cmdk__item" role="option"><span>Deploy v2.14.1</span><span class="fe-meta">action</span></div>
+    <div class="fe-cmdk__item" role="option"><span>Toggle theme</span><span class="fe-meta">action</span></div>
+    <div class="fe-empty fe-cmdk__empty" hidden><p class="fe-empty__body">No match. Try a node name or "deploy".</p></div>
+  </div>
+  <div class="fe-cmdk__foot"><span><span class="fe-kbd">↑↓</span> move</span><span><span class="fe-kbd">Enter</span> run</span><span><span class="fe-kbd">Esc</span> close</span></div>
+</dialog>
+
+<dialog class="fe-dialog" id="deploy" aria-labelledby="deploy-t">
+  <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="deploy-t">Deploy v2.14.1 to prod-apse1?</h2><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-dialog__body">Rolls 48 nodes in batches of 6. Each batch waits for health checks before the next starts. <b>Estimated 9 min.</b></div>
+  <div class="fe-dialog__foot"><button class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--primary" data-fe-close data-fe-toast='{"level":"info","title":"Deploy v2.14.1 started","body":"Batch 1/8 · 6 nodes"}'>Deploy</button></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script src="../../assets/js/ferrite-charts.js"></script>
+<script>
+(function () {
+  var M = FeMock, L = FeLayout;
+  function labels(n, stepMin) { var out = []; for (var i = 0; i < n; i++) { var t = 14 * 60 - (n - 1 - i) * stepMin; out.push(String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0")); } return out; }
+  var ranges = { "15m": 0.5, "1h": 2, "6h": 12, "24h": 48 };
+  function draw(r) {
+    L.lineChart(document.getElementById("chart"), { unit: "req/s", labels: labels(30, ranges[r]),
+      series: [{ name: "2xx", data: M.series(30, 11000, 900) }, { name: "5xx ×100", data: M.series(30, 1500, 300) }] });
+  }
+  draw("1h");
+  document.getElementById("range").addEventListener("fe:change", function (e) { draw(e.detail); });
+  document.getElementById("refresh").addEventListener("fe:done", function () { draw("1h"); Ferrite.toast({ level: "ok", title: "Refreshed", body: "Data as of 14:05:30" }); });
+  document.getElementById("events").innerHTML = M.events.map(function (e) {
+    return '<li class="fe-timeline__item"><span class="fe-timeline__ts">' + e.ts + '</span><span class="fe-timeline__rail"><span class="fe-dot" style="color:var(--' + (e.level === "off" ? "ink-faint" : e.level) + ')"></span></span><div class="fe-timeline__body">' + e.title + '<div class="fe-timeline__meta">' + e.meta + "</div></div></li>";
+  }).join("");
+  var rps = document.getElementById("rps");
+  if (!Ferrite.reducedMotion()) setInterval(function () { rps.firstChild.nodeValue = L.nf(12000 + Math.round(M.rnd() * 900)); }, 2000);
+  document.querySelectorAll(".fe-cmdk__item").forEach(function (it) { if (/Toggle theme/.test(it.textContent)) it.addEventListener("click", function () { Ferrite.theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); }); });
+})();
+</script>
+</body>
+</html>

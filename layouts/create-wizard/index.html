@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create wizard — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Create flow</span>
+  <span class="demo-bar__title">Create wizard</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#">Overview</a>
+    <a class="fe-nav__item" href="#">Nodes <span class="fe-count">48</span></a>
+    <a class="fe-nav__item" href="#" aria-current="page">Deployments <span class="fe-count">7</span></a>
+    <a class="fe-nav__item" href="#">Volumes <span class="fe-count">112</span></a>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-pagehead">
+      <div>
+        <ol class="fe-crumbs" aria-label="Breadcrumb" style="margin-bottom:4px"><li><a href="#">prod-apse1</a></li><li><a href="#">deployments</a></li><li aria-current="page">new</li></ol>
+        <h1 class="fe-pagehead__title">Create deployment</h1>
+      </div>
+      <div class="fe-toolbar"><button class="fe-btn fe-btn--ghost" data-fe-open="#leave">Cancel</button></div>
+    </div>
+
+    <form class="fe-wizard" id="wiz" novalidate>
+      <ol class="fe-steps" id="steps">
+        <li aria-current="step">Source</li>
+        <li>Resources</li>
+        <li>Network</li>
+        <li>Review</li>
+      </ol>
+
+      <section class="fe-panel" data-step="0">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Source</h2><span class="fe-panel__meta">step 1 of 4</span></header>
+        <div class="fe-panel__body fe-stack">
+          <div class="fe-field"><label for="name">Name</label><input class="fe-input fe-input--mono" id="name" name="name" placeholder="api-gateway" autocomplete="off"><span class="fe-help" id="name-help">Lowercase, digits and dashes. Used in URLs and cannot change later.</span></div>
+          <div class="fe-field"><label for="image">Image</label><input class="fe-input fe-input--mono" id="image" name="image" value="registry.acme.io/api:v2.14.1"></div>
+          <div class="fe-field"><label for="ns">Namespace</label><select class="fe-select" id="ns" name="ns"><option>default</option><option selected>edge</option><option>batch</option></select></div>
+        </div>
+      </section>
+
+      <section class="fe-panel" data-step="1" hidden>
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Resources</h2><span class="fe-panel__meta">step 2 of 4</span></header>
+        <div class="fe-panel__body fe-stack">
+          <div class="fe-field"><span class="fe-field-label">Instance size</span>
+            <div class="fe-options" role="radiogroup">
+              <label class="fe-option"><span class="fe-option__head"><input type="radio" class="fe-radio" name="size" value="small">small</span><span class="fe-option__meta">2 vCPU · 4 GiB · $0.08/h</span></label>
+              <label class="fe-option"><span class="fe-option__head"><input type="radio" class="fe-radio" name="size" value="medium" checked>medium</span><span class="fe-option__meta">4 vCPU · 8 GiB · $0.16/h</span></label>
+              <label class="fe-option"><span class="fe-option__head"><input type="radio" class="fe-radio" name="size" value="large">large</span><span class="fe-option__meta">8 vCPU · 16 GiB · $0.32/h</span></label>
+            </div>
+          </div>
+          <div class="fe-grid fe-grid--2" style="gap:16px">
+            <div class="fe-field"><label for="rep">Replicas</label><input class="fe-input fe-input--mono" id="rep" name="rep" type="number" min="1" max="48" value="3"><span class="fe-help">1–48. Spread across zones.</span></div>
+            <div class="fe-field"><label for="mx">Max replicas (autoscale)</label><input class="fe-input fe-input--mono" id="mx" name="mx" type="number" min="1" max="48" value="6"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fe-panel" data-step="2" hidden>
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Network</h2><span class="fe-panel__meta">step 3 of 4</span></header>
+        <div class="fe-panel__body fe-stack">
+          <div class="fe-field"><label for="port">Container port</label><input class="fe-input fe-input--mono" id="port" name="port" type="number" value="8080"></div>
+          <label class="fe-switch"><input type="checkbox" name="public" id="public">Expose publicly via load balancer</label>
+          <div class="fe-field"><label for="host">Hostname</label><div class="fe-input-group"><span class="fe-addon">https://</span><input class="fe-input fe-input--mono" id="host" name="host" value="api.edge.acme.io" disabled></div><span class="fe-help">Enabled when exposed publicly.</span></div>
+        </div>
+      </section>
+
+      <section class="fe-panel" data-step="3" hidden>
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Review</h2><span class="fe-panel__meta">step 4 of 4</span></header>
+        <div class="fe-panel__body fe-stack">
+          <div class="fe-alert fe-alert--info"><span class="fe-alert__tag">info</span><div><div class="fe-alert__title" id="costline">Estimated cost</div><div class="fe-alert__body">Billed per second while replicas run.</div></div><span></span></div>
+          <dl class="fe-kv" id="summary"></dl>
+          <div class="fe-stack" style="gap:8px"><div class="fe-row"><span class="fe-label-text">Manifest diff · vs template</span><span class="fe-spacer"></span><button type="button" class="fe-copy" id="copyManifest">copy</button></div><div class="fe-diff" id="diff"></div></div>
+        </div>
+      </section>
+
+      <div class="fe-wizard__foot">
+        <button type="button" class="fe-btn" id="back" disabled>Back</button>
+        <span class="fe-spacer"></span>
+        <span class="fe-faint" style="font-size:12px">Draft saved locally</span>
+        <button type="button" class="fe-btn fe-btn--primary" id="next">Continue</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<dialog class="fe-dialog" id="leave" aria-labelledby="leave-t">
+  <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="leave-t">Discard this deployment draft?</h2><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-dialog__body">You will lose the values entered in all steps.</div>
+  <div class="fe-dialog__foot"><button class="fe-btn" data-fe-close>Keep editing</button><button class="fe-btn fe-btn--danger" data-fe-close data-fe-toast='{"level":"info","title":"Draft discarded"}'>Discard draft</button></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, cur = 0, f = $("wiz");
+  var panels = [].slice.call(document.querySelectorAll("[data-step]")), steps = [].slice.call(document.querySelectorAll("#steps li"));
+  var price = { small: 0.08, medium: 0.16, large: 0.32 };
+  function v(n) { var el = f.elements[n]; return el.length && el[0] && el[0].type === "radio" ? [].find.call(el, function (r) { return r.checked; }).value : el.type === "checkbox" ? el.checked : el.value; }
+  function validate(i) {
+    if (i === 0) {
+      var ok = /^[a-z][a-z0-9-]{2,31}$/.test($("name").value);
+      $("name").setAttribute("aria-invalid", String(!ok)); $("name-help").className = "fe-help" + (ok ? "" : " fe-help--err");
+      $("name-help").textContent = ok ? "Lowercase, digits and dashes. Used in URLs and cannot change later." : ($("name").value ? "Start with a letter; 3–32 lowercase letters, digits or dashes." : "Name is required.");
+      if (!ok) $("name").focus(); return ok;
+    }
+    if (i === 1) { var r = +$("rep").value, m = +$("mx").value; var ok2 = r >= 1 && r <= 48 && m >= r; $("rep").setAttribute("aria-invalid", String(!ok2)); if (!ok2) { $("rep").focus(); Ferrite.toast({ level: "err", title: "Replicas must be 1–48 and ≤ max replicas" }); } return ok2; }
+    return true;
+  }
+  function review() {
+    var rows = [["Name", v("name")], ["Image", v("image")], ["Namespace", v("ns")], ["Size", v("size")], ["Replicas", v("rep") + " (max " + v("mx") + ")"], ["Port", v("port")], ["Public", v("public") ? "yes · https://" + v("host") : "no"]];
+    $("summary").innerHTML = rows.map(function (r, i) { return "<dt>" + r[0] + '</dt><dd class="mono">' + r[1] + ' <a href="#" data-goto="' + [0, 0, 0, 1, 1, 2, 2][i] + '" style="font-family:var(--font-sans);font-size:12px;margin-left:8px">edit</a></dd>'; }).join("");
+    var cost = price[v("size")] * +v("rep") * 730;
+    $("costline").textContent = "Estimated $" + cost.toFixed(0) + " / month at " + v("rep") + " replicas";
+    var lines = [[" ", "kind: Deployment"], [" ", "metadata:"], ["-", "  name: example"], ["+", "  name: " + v("name")], [" ", "  namespace: " + v("ns")], ["-", "replicas: 1"], ["+", "replicas: " + v("rep")], ["+", "autoscale: { max: " + v("mx") + " }"], [" ", "image: " + v("image")], ["-", "size: small"], v("size") === "small" ? [" ", "size: small"] : ["+", "size: " + v("size")], [v("public") ? "+" : " ", "expose: " + (v("public") ? "public" : "internal")]];
+    var oa = 0, nb = 0;
+    $("diff").innerHTML = lines.filter(function (l) { return !(l[0] === "-" && l[1] === "size: small" && v("size") === "small"); }).map(function (l) { var op = l[0] === "+" ? "add" : l[0] === "-" ? "del" : "ctx"; if (op !== "add") oa++; if (op !== "del") nb++; return '<div class="fe-diff__line" data-op="' + op + '"><span class="fe-diff__ln">' + (op === "add" ? "" : oa) + '</span><span class="fe-diff__ln">' + (op === "del" ? "" : nb) + '</span><span class="fe-diff__sign">' + (l[0] === " " ? "" : l[0]) + '</span><span class="fe-diff__code">' + l[1].replace(/</g, "&lt;") + "</span></div>"; }).join("");
+  }
+  function go(i) {
+    cur = i;
+    panels.forEach(function (p, k) { p.hidden = k !== i; });
+    steps.forEach(function (s, k) { if (k === i) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); if (k < i) s.dataset.state = "done"; else delete s.dataset.state; });
+    $("back").disabled = i === 0;
+    $("next").textContent = i === 3 ? "Create deployment" : "Continue";
+    $("next").classList.toggle("fe-btn--primary", true);
+    if (i === 3) review();
+    var first = panels[i].querySelector("input:not([disabled]), select"); if (first && i < 3) first.focus({ preventScroll: true });
+  }
+  $("next").addEventListener("click", function () {
+    if (!validate(cur)) return;
+    if (cur < 3) return go(cur + 1);
+    var b = this; b.setAttribute("aria-busy", "true");
+    setTimeout(function () { b.removeAttribute("aria-busy"); Ferrite.toast({ level: "ok", title: "Deployment " + v("name") + " created", body: v("rep") + " replicas rolling out · ETA 2 min", action: { label: "View deployment", run: function () {} } }); }, 1100);
+  });
+  $("back").addEventListener("click", function () { if (cur > 0) go(cur - 1); });
+  $("public").addEventListener("change", function () { $("host").disabled = !this.checked; });
+  $("summary").addEventListener("click", function (e) { var a = e.target.closest("[data-goto]"); if (a) { e.preventDefault(); go(+a.dataset.goto); } });
+  $("copyManifest").addEventListener("click", function () { Ferrite.copy($("diff").innerText, this); });
+  f.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); $("next").click(); } });
+  if (new URLSearchParams(location.search).has("shot")) { $("name").value = "api-gateway"; $("rep").value = "4"; $("public").checked = true; $("host").disabled = false; go(3); }
+})();
+</script>
+</body>
+</html>

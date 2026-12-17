@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropdown menu — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Overlays</span>
+  <span class="demo-bar__title">Dropdown menu</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Row action menu — try it</h2>
+    <p>Click ⋯ on a row. Focus lands on the first enabled item; ↑ / ↓ move, Enter runs, Esc closes and returns focus to the trigger. Disabled items stay visible with the reason, so users learn what unlocks them. The destructive item sits last, after a separator, and ends with … because it opens a confirm step.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-table-wrap" style="width:100%;padding-bottom:230px">
+        <table class="fe-table">
+          <thead><tr><th>Node</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+          <tr><td>hn-edge-01</td><td><span class="fe-status fe-status--ok"><span class="fe-dot"></span>Healthy</span></td><td style="text-align:right">
+          <div class="fe-dropdown" data-fe-menu>
+            <button class="fe-btn fe-btn--sm fe-btn--ghost" aria-haspopup="menu" aria-expanded="true" aria-label="Actions for hn-edge-01">⋯</button>
+            <div class="fe-menu" role="menu" data-align="end">
+              <div class="fe-menu__label">hn-edge-01</div>
+              <button class="fe-menu__item" role="menuitem" data-act="logs" data-node="hn-edge-01">View logs <span class="fe-kbd">L</span></button>
+              <button class="fe-menu__item" role="menuitem" data-act="restart" data-node="hn-edge-01">Restart</button>
+              <button class="fe-menu__item" role="menuitem" data-act="copy" data-node="hn-edge-01">Copy node ID</button>
+              <button class="fe-menu__item" role="menuitem" aria-disabled="true" title="Requires admin role">Rotate keys <span class="fe-menu__reason">requires admin</span></button>
+              <div class="fe-menu__sep" role="separator"></div>
+              <button class="fe-menu__item" role="menuitem" data-variant="danger" data-act="drain" data-node="hn-edge-01">Drain node…</button>
+            </div>
+          </div>
+          </td></tr>          <tr><td>hn-edge-02</td><td><span class="fe-status fe-status--warn"><span class="fe-dot"></span>High load</span></td><td style="text-align:right">
+          <div class="fe-dropdown" data-fe-menu>
+            <button class="fe-btn fe-btn--sm fe-btn--ghost" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for hn-edge-02">⋯</button>
+            <div class="fe-menu" role="menu" data-align="end" hidden>
+              <div class="fe-menu__label">hn-edge-02</div>
+              <button class="fe-menu__item" role="menuitem" data-act="logs" data-node="hn-edge-02">View logs <span class="fe-kbd">L</span></button>
+              <button class="fe-menu__item" role="menuitem" data-act="restart" data-node="hn-edge-02">Restart</button>
+              <button class="fe-menu__item" role="menuitem" data-act="copy" data-node="hn-edge-02">Copy node ID</button>
+              <button class="fe-menu__item" role="menuitem" aria-disabled="true" title="Requires admin role">Rotate keys <span class="fe-menu__reason">requires admin</span></button>
+              <div class="fe-menu__sep" role="separator"></div>
+              <button class="fe-menu__item" role="menuitem" data-variant="danger" data-act="drain" data-node="hn-edge-02">Drain node…</button>
+            </div>
+          </div>
+          </td></tr>          <tr><td>sg-core-07</td><td><span class="fe-status fe-status--err"><span class="fe-dot"></span>Unreachable</span></td><td style="text-align:right">
+          <div class="fe-dropdown" data-fe-menu>
+            <button class="fe-btn fe-btn--sm fe-btn--ghost" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for sg-core-07">⋯</button>
+            <div class="fe-menu" role="menu" data-align="end" hidden>
+              <div class="fe-menu__label">sg-core-07</div>
+              <button class="fe-menu__item" role="menuitem" data-act="logs" data-node="sg-core-07">View logs <span class="fe-kbd">L</span></button>
+              <button class="fe-menu__item" role="menuitem" data-act="restart" data-node="sg-core-07">Restart</button>
+              <button class="fe-menu__item" role="menuitem" data-act="copy" data-node="sg-core-07">Copy node ID</button>
+              <button class="fe-menu__item" role="menuitem" aria-disabled="true" title="Requires admin role">Rotate keys <span class="fe-menu__reason">requires admin</span></button>
+              <div class="fe-menu__sep" role="separator"></div>
+              <button class="fe-menu__item" role="menuitem" data-variant="danger" data-act="drain" data-node="sg-core-07">Drain node…</button>
+            </div>
+          </div>
+          </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Toolbar menu</h2>
+    <p>A labelled trigger with a caret for page-level actions that do not deserve their own button.</p>
+    <div class="demo-stage">
+      <div class="fe-dropdown" data-fe-menu>
+        <button class="fe-btn" aria-haspopup="menu" aria-expanded="false">Export ▾</button>
+        <div class="fe-menu" role="menu" hidden>
+          <button class="fe-menu__item" role="menuitem" data-act="export" data-node="CSV">CSV <span class="fe-faint fe-num">48 rows</span></button>
+          <button class="fe-menu__item" role="menuitem" data-act="export" data-node="JSON">JSON <span class="fe-faint fe-num">48 rows</span></button>
+          <button class="fe-menu__item" role="menuitem" data-act="export" data-node="Prometheus">Prometheus snapshot</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="fe-dialog" id="dlg-drain" aria-labelledby="dd-t">
+  <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="dd-t">Drain <span id="dd-node"></span>?</h2><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-dialog__body">Running jobs are rescheduled to other nodes. The node stays drained until you uncordon it.</div></div>
+  <div class="fe-dialog__foot"><button class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--danger" data-fe-close id="dd-go">Drain node</button></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+    var it = e.target.closest(".fe-menu__item"); if (!it || it.getAttribute("aria-disabled") === "true") return;
+    var n = it.dataset.node, a = it.dataset.act;
+    if (a === "drain") { document.getElementById("dd-node").textContent = n; Ferrite.openDialog("#dlg-drain"); }
+    else if (a === "restart") Ferrite.toast({ level: "ok", title: n + " restarted", body: "Back to healthy in 4.2 s" });
+    else if (a === "copy") Ferrite.toast({ level: "info", tag: "copied", title: n });
+    else if (a === "export") Ferrite.toast({ level: "ok", title: "Export ready", body: "nodes." + n.toLowerCase() + " · 48 rows" });
+    else if (a === "logs") Ferrite.toast({ level: "info", title: "Opening logs for " + n });
+  });
+  document.getElementById("dd-go").addEventListener("click", function () { Ferrite.toast({ level: "ok", title: document.getElementById("dd-node").textContent + " drained" }); });
+</script>
+</body>
+</html>

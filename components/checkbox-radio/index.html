@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox &amp; radio — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Checkbox &amp; radio</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Checkbox group with select-all — try it</h2>
+    <p>The parent box is checked when all children are, empty when none are, and indeterminate in between. Clicking an indeterminate parent selects all. The count updates live.</p>
+    <div class="demo-stage" style="display:grid;gap:var(--space-3)">
+      <fieldset class="fe-choice-group" id="regions">
+        <legend>Deploy to regions</legend>
+        <label class="fe-choice"><input type="checkbox" class="fe-check" id="all"> <span>All regions</span> <span class="fe-faint fe-mono" id="count" style="font-size:12px">2 / 4</span></label>
+        <div class="fe-choice-group" style="padding-left:var(--space-5)">
+          <label class="fe-choice"><input type="checkbox" class="fe-check" name="r" value="hn-dc1" checked> <span class="fe-mono">hn-dc1</span> <span class="fe-faint">· 14 nodes</span></label>
+          <label class="fe-choice"><input type="checkbox" class="fe-check" name="r" value="sg-core" checked> <span class="fe-mono">sg-core</span> <span class="fe-faint">· 12 nodes</span></label>
+          <label class="fe-choice"><input type="checkbox" class="fe-check" name="r" value="hn-edge"> <span class="fe-mono">hn-edge</span> <span class="fe-faint">· 11 nodes</span></label>
+          <label class="fe-choice"><input type="checkbox" class="fe-check" name="r" value="fra-02"> <span class="fe-mono">fra-02</span> <span class="fe-faint">· 11 nodes</span></label>
+        </div>
+      </fieldset>
+      <div class="fe-row"><button class="fe-btn fe-btn--primary" id="deploy">Deploy v2.14.0 to 26 nodes</button></div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Radio group</h2>
+    <p>One choice from 2–5 options that need a sentence of explanation each. Always have one selected by default; the default is the safe option.</p>
+    <div class="demo-stage">
+      <fieldset class="fe-choice-group" id="strategy">
+        <legend>Rollout strategy</legend>
+        <label class="fe-choice"><input type="radio" class="fe-radio" name="s" value="rolling" checked> <span>Rolling <span class="fe-faint">· 4 nodes at a time, stop on first failure</span></span></label>
+        <label class="fe-choice"><input type="radio" class="fe-radio" name="s" value="canary"> <span>Canary <span class="fe-faint">· 1 node, wait 10 min, then rolling</span></span></label>
+        <label class="fe-choice"><input type="radio" class="fe-radio" name="s" value="all"> <span>All at once <span class="fe-faint">· downtime expected</span></span></label>
+      </fieldset>
+      <p class="fe-help" id="s-out" style="align-self:end">Selected: <span class="fe-mono">rolling</span></p>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>States</h2>
+    <div class="demo-stage">
+      <label class="fe-choice"><input type="checkbox" class="fe-check"> Unchecked</label>
+      <label class="fe-choice"><input type="checkbox" class="fe-check" checked> Checked</label>
+      <label class="fe-choice"><input type="checkbox" class="fe-check" id="ind"> Indeterminate</label>
+      <label class="fe-choice" data-tip="Requires admin role"><input type="checkbox" class="fe-check" disabled> Disabled</label>
+      <label class="fe-choice"><input type="checkbox" class="fe-check" checked disabled> Disabled on</label>
+      <label class="fe-choice"><input type="radio" class="fe-radio" name="x"> Radio</label>
+      <label class="fe-choice"><input type="radio" class="fe-radio" name="x" checked> Radio on</label>
+      <label class="fe-choice"><input type="radio" class="fe-radio" disabled> Disabled</label>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  document.getElementById("ind").indeterminate = true;
+  var all = document.getElementById("all"), boxes = [].slice.call(document.querySelectorAll('input[name="r"]'));
+  var sizes = { "hn-dc1": 14, "sg-core": 12, "hn-edge": 11, "fra-02": 11 }, btn = document.getElementById("deploy");
+  function sync() {
+    var on = boxes.filter(function (b) { return b.checked; }), n = on.reduce(function (s, b) { return s + sizes[b.value]; }, 0);
+    all.checked = on.length === boxes.length; all.indeterminate = on.length > 0 && on.length < boxes.length;
+    document.getElementById("count").textContent = on.length + " / " + boxes.length;
+    btn.disabled = !on.length;
+    btn.textContent = on.length ? "Deploy v2.14.0 to " + n + " nodes" : "Select a region";
+  }
+  all.addEventListener("change", function () { boxes.forEach(function (b) { b.checked = all.checked; }); sync(); });
+  boxes.forEach(function (b) { b.addEventListener("change", sync); });
+  sync();
+  btn.addEventListener("click", function () { Ferrite.toast({ level: "info", title: "Deploy queued", body: btn.textContent.replace("Deploy ", "") }); });
+  document.getElementById("strategy").addEventListener("change", function (e) {
+    document.getElementById("s-out").innerHTML = 'Selected: <span class="fe-mono">' + e.target.value + "</span>";
+  });
+})();
+</script>
+</body>
+</html>

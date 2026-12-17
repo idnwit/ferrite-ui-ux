@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Overlays</span>
+  <span class="demo-bar__title">Tooltip</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Preview</h2>
+    <p>How the bubble looks. The real tooltip is pure CSS on <code class="fe-inline-code">[data-tip]</code>, shown after 300 ms of hover or immediately on keyboard focus.</p>
+    <div class="demo-stage">
+      <div style="display:grid;justify-items:center;gap:6px"><span class="fe-tip-static">Refresh · R</span><button class="fe-btn" aria-label="Refresh" tabindex="-1">↻</button></div>
+      <div style="display:grid;justify-items:center;gap:6px"><span class="fe-tip-static">Requires admin role</span><button class="fe-btn fe-btn--primary" disabled>Delete cluster</button></div>
+      <div style="display:grid;justify-items:center;gap:6px"><span class="fe-tip-static fe-num">sha256:9f2c4e1ab07d33e5c1f0</span><span class="fe-num">sha256:9f2c…</span></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Icon-only buttons — hover or Tab to them</h2>
+    <p>Every icon-only button has a tooltip with its name and shortcut, plus <code class="fe-inline-code">aria-label</code>.</p>
+    <div class="demo-stage">
+      <div class="fe-btn-group">
+        <button class="fe-btn fe-btn--sm" aria-label="Refresh" data-tip="Refresh · R">↻</button>
+        <button class="fe-btn fe-btn--sm" aria-label="Copy ID" data-tip="Copy ID" data-fe-copy="node-002">⧉</button>
+        <button class="fe-btn fe-btn--sm" aria-label="Open in new tab" data-tip="Open in new tab">↗</button>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Disabled with a reason</h2>
+    <p>A disabled control cannot receive hover or focus in every browser, so put <code class="fe-inline-code">data-tip</code> on a focusable wrapper.</p>
+    <div class="demo-stage">
+      <span data-tip="Requires admin role" tabindex="0"><button class="fe-btn fe-btn--primary" disabled>Delete cluster</button></span>
+      <span data-tip="Node is already drained" tabindex="0"><button class="fe-btn" disabled>Drain node</button></span>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Truncated values</h2>
+    <p>Long IDs, hashes and paths are truncated with an ellipsis. The tooltip carries the full value; a copy button sits next to anything the user may paste elsewhere.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-table-wrap" style="width:100%">
+        <table class="fe-table">
+          <thead><tr><th>Image</th><th>Digest</th><th>Path</th></tr></thead>
+          <tbody>
+            <tr><td>ingress-gw</td><td><span class="fe-num fe-truncate" style="max-width:140px" tabindex="0" data-tip="sha256:9f2c4e1ab07d33e5c1f0a6b8">sha256:9f2c4e1ab07d33e5c1f0a6b8</span> <button class="fe-btn fe-btn--sm fe-btn--ghost" data-fe-copy="sha256:9f2c4e1ab07d33e5c1f0a6b8">Copy</button></td><td><span class="fe-num fe-truncate" style="max-width:220px" tabindex="0" data-tip="/var/lib/ferrite/volumes/prod-hn-01/data">/var/lib/ferrite/volumes/prod-hn-01/data</span></td></tr>
+            <tr><td>scheduler</td><td><span class="fe-num fe-truncate" style="max-width:140px" tabindex="0" data-tip="sha256:41ad0e9937bc2f8e7a60d145">sha256:41ad0e9937bc2f8e7a60d145</span> <button class="fe-btn fe-btn--sm fe-btn--ghost" data-fe-copy="sha256:41ad0e9937bc2f8e7a60d145">Copy</button></td><td><span class="fe-num fe-truncate" style="max-width:220px" tabindex="0" data-tip="/etc/ferrite/scheduler.toml">/etc/ferrite/scheduler.toml</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Below the anchor</h2>
+    <p>Use <code class="fe-inline-code">data-tip-pos="bottom"</code> near the top edge of the viewport.</p>
+    <div class="demo-stage">
+      <button class="fe-btn fe-btn--sm" data-tip="Shown below" data-tip-pos="bottom">Hover me</button>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+
+</body>
+</html>

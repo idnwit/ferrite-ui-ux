@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Visualization</span>
+  <span class="demo-bar__title">Spark</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Sparklines in a table — live</h2>
+    <p>Each sparkline is 80×20 with no axes. The exact value lives in the column next to it. The end dot turns warn/err when the current value crosses a threshold, and the status word says so too. New samples arrive every 2 s.</p>
+    <div class="demo-stage">
+
+      <div style="width:100%;max-width:640px;display:grid;gap:var(--space-3)">
+        <div style="display:flex;gap:var(--space-2);align-items:center"><button class="fe-btn fe-btn--sm" id="pause" aria-pressed="false">Pause</button><span class="fe-label-text" id="sm">live · 2 s</span></div>
+        <div class="fe-table-wrap"><table class="fe-table"><thead><tr><th>Interface</th><th class="num">Now</th><th>Last 1h</th><th>Status</th></tr></thead><tbody id="stb"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Inside a stat</h2>
+    <p>A spark under a stat value shows direction; the delta line states the number.</p>
+    <div class="demo-stage">
+
+      <div class="fe-stats" style="width:100%;max-width:640px">
+        <div class="fe-stat"><span class="fe-stat__label">Requests</span><span class="fe-stat__value">42.1<span class="fe-stat__unit">k/s</span></span><svg class="fe-spark" viewBox="0 0 80 20" aria-hidden="true" id="st1"></svg><span class="fe-stat__delta" data-trend="good">+4.2% vs 1h ago</span></div>
+        <div class="fe-stat"><span class="fe-stat__label">p99</span><span class="fe-stat__value">7.20<span class="fe-stat__unit">ms</span></span><svg class="fe-spark" data-level="warn" viewBox="0 0 80 20" aria-hidden="true" id="st2"></svg><span class="fe-stat__delta" data-trend="bad">+2.1 ms vs 1h ago</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+function spark(svg, d) { var mn = Math.min.apply(0, d), mx = Math.max.apply(0, d), r = mx - mn || 1; var p = d.map(function (v, i) { return (2 + 76 * i / (d.length - 1)).toFixed(1) + "," + (18 - 16 * (v - mn) / r).toFixed(1); }); svg.innerHTML = '<polyline points="' + p.join(" ") + '"/><circle cx="78" cy="' + p[p.length - 1].split(",")[1] + '" r="2.5"/>'; }
+var rows = [
+  { n: "eth0 rx", base: 18, amp: 3, unit: "Gbps", warn: 22, err: 24 },
+  { n: "eth1 rx", base: 21, amp: 3, unit: "Gbps", warn: 22, err: 24 },
+  { n: "eth0 tx", base: 9, amp: 2, unit: "Gbps", warn: 22, err: 24 },
+  { n: "bond0 drops", base: 300, amp: 120, unit: "pps", warn: 100, err: 400 }
+];
+var tb = document.getElementById("stb");
+rows.forEach(function (r) { r.d = FeMock.series(24, r.base, r.amp); var tr = document.createElement("tr"); tr.innerHTML = '<td>' + r.n + '</td><td class="num"></td><td><svg class="fe-spark" viewBox="0 0 80 20" aria-hidden="true"></svg></td><td></td>'; r.tr = tr; tb.appendChild(tr); paint(r); });
+function paint(r) { var v = r.d[r.d.length - 1], lv = v >= r.err ? "err" : v >= r.warn ? "warn" : "ok"; var svg = r.tr.querySelector("svg"); if (lv === "ok") svg.removeAttribute("data-level"); else svg.setAttribute("data-level", lv); spark(svg, r.d); r.tr.cells[1].textContent = (r.unit === "pps" ? Math.round(v) : v.toFixed(1)) + " " + r.unit; r.tr.cells[3].innerHTML = '<span class="fe-status fe-status--' + lv + '"><span class="fe-dot"></span>' + { ok: "Normal", warn: "Near limit", err: "Over limit" }[lv] + "</span>"; }
+var live = true;
+setInterval(function () { if (!live) return; rows.forEach(function (r) { var nv = Math.max(0, r.d[r.d.length - 1] + (FeMock.rnd() - .5) * r.amp); r.d.push(+nv.toFixed(2)); r.d.shift(); paint(r); }); }, 2000);
+var pb = document.getElementById("pause"); pb.onclick = function () { live = !live; pb.textContent = live ? "Pause" : "Resume"; pb.setAttribute("aria-pressed", String(!live)); document.getElementById("sm").textContent = live ? "live · 2 s" : "paused"; };
+spark(document.getElementById("st1"), FeMock.series(24, 40, 4)); spark(document.getElementById("st2"), FeMock.series(24, 5, 1.2));
+</script>
+</body>
+</html>

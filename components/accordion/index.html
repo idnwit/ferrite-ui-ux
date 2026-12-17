@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Accordion</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Native details</h2>
+    <p>Built on &lt;details&gt;/&lt;summary&gt;: keyboard and screen readers work without script. Summary shows a count or state so users can decide whether to open.</p>
+    <div class="demo-stage">
+      <div class="fe-accordion" style="width:640px">
+        <details open><summary>Health checks <span class="fe-spacer"></span><span class="fe-status fe-status--err"><span class="fe-dot"></span>1 failing</span></summary><div class="fe-accordion__body"><dl class="fe-kv"><dt>tcp :7400</dt><dd class="mono">timeout after 5 s · 3/3 failed</dd><dt>http /healthz</dt><dd class="mono">200 · 14 ms</dd></dl></div></details>
+        <details><summary>Environment <span class="fe-spacer"></span><span class="fe-accordion__meta">12 vars</span></summary><div class="fe-accordion__body"><pre class="fe-code">LOG_LEVEL=info
+MAX_CONNS=256
+REGION=sg-core</pre></div></details>
+        <details><summary>Labels <span class="fe-spacer"></span><span class="fe-accordion__meta">3</span></summary><div class="fe-accordion__body"><span class="fe-badge">tier=core</span> <span class="fe-badge">gpu=a100</span> <span class="fe-badge">zone=b</span></div></details>
+        <details><summary>Advanced <span class="fe-spacer"></span><span class="fe-accordion__meta">rarely changed</span></summary><div class="fe-accordion__body">Kernel parameters and cgroup limits. Changes restart the node agent.</div></details>
+      </div>
+      <div class="fe-btn-group"><button class="fe-btn fe-btn--sm" id="ac-all">Expand all</button><button class="fe-btn fe-btn--sm" id="ac-none">Collapse all</button></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Exclusive group</h2>
+    <p>Use the name attribute so only one section stays open (settings wizards). Default is independent.</p>
+    <div class="demo-stage">
+      <div class="fe-accordion" style="width:640px"><details name="g" open><summary>Network</summary><div class="fe-accordion__body">MTU 9000 · 2 × 100 GbE bonded.</div></details><details name="g"><summary>Storage</summary><div class="fe-accordion__body">4 × 3.84 TB NVMe · raid10.</div></details><details name="g"><summary>Scheduling</summary><div class="fe-accordion__body">Taints: dedicated=ingest:NoSchedule.</div></details></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+document.getElementById("ac-all").onclick = function () { document.querySelectorAll(".fe-accordion details:not([name])").forEach(function (d) { d.open = true; }); };
+document.getElementById("ac-none").onclick = function () { document.querySelectorAll(".fe-accordion details:not([name])").forEach(function (d) { d.open = false; }); };
+</script>
+</body>
+</html>

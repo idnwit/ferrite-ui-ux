@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Settings</span>
+  <span class="demo-bar__title">Settings</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#">Overview</a>
+    <a class="fe-nav__item" href="#">Nodes <span class="fe-count">48</span></a>
+    <a class="fe-nav__item" href="#">Deployments <span class="fe-count">7</span></a>
+    <div class="fe-nav__section">Admin</div>
+    <a class="fe-nav__item" href="#">Members <span class="fe-count">14</span></a>
+    <a class="fe-nav__item" href="#" aria-current="page">Settings</a>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-pagehead">
+      <div>
+        <div class="fe-pagehead__crumb">prod-apse1 / settings</div>
+        <h1 class="fe-pagehead__title">Cluster settings</h1>
+      </div>
+    </div>
+
+    <div class="fe-settings">
+      <nav class="fe-subnav" aria-label="Settings sections" id="subnav">
+        <a href="#general" aria-current="true">General</a>
+        <a href="#health">Health checks</a>
+        <a href="#notify">Notifications</a>
+        <a href="#access">Access</a>
+        <a href="#danger" data-variant="danger">Danger zone</a>
+      </nav>
+
+      <form class="fe-stack" id="form" style="gap:20px" novalidate>
+        <section class="fe-panel">
+          <div class="fe-section" id="general">
+            <div><h2 class="fe-section__title">General</h2><p class="fe-section__desc">Name and placement. The ID never changes.</p></div>
+            <div class="fe-section__fields">
+              <div class="fe-field"><label for="name">Display name</label><input class="fe-input" id="name" name="name" value="prod-apse1" required><span class="fe-help" id="name-help">Lowercase, digits and dashes. 3–32 characters.</span></div>
+              <div class="fe-field"><label>Cluster ID</label><div class="fe-row"><code class="fe-inline-code">cl_7f3a9e21c04b</code><button type="button" class="fe-copy" data-fe-copy="cl_7f3a9e21c04b">copy</button></div></div>
+              <div class="fe-field"><label for="region">Region</label><select class="fe-select" id="region" name="region"><option>ap-southeast-1</option><option>ap-northeast-1</option><option>eu-central-1</option></select><span class="fe-help">Changing region requires a full migration.</span></div>
+              <div class="fe-field"><label for="desc">Description</label><textarea class="fe-textarea" id="desc" name="desc" style="font-family:var(--font-sans)">Primary production cluster for APAC traffic.</textarea></div>
+            </div>
+          </div>
+          <div class="fe-section" id="health">
+            <div><h2 class="fe-section__title">Health checks</h2><p class="fe-section__desc">A node is marked unreachable after N consecutive failures.</p></div>
+            <div class="fe-section__fields">
+              <div class="fe-grid fe-grid--2" style="gap:16px">
+                <div class="fe-field"><label for="iv">Interval</label><div class="fe-input-group"><span class="fe-addon">s</span><input class="fe-input fe-input--mono" id="iv" name="iv" type="number" value="5" min="1" max="60"></div></div>
+                <div class="fe-field"><label for="fl">Failure threshold</label><input class="fe-input fe-input--mono" id="fl" name="fl" type="number" value="3" min="1" max="10"></div>
+              </div>
+              <label class="fe-switch"><input type="checkbox" name="autodrain" checked>Drain unreachable nodes automatically</label>
+            </div>
+          </div>
+          <div class="fe-section" id="notify">
+            <div><h2 class="fe-section__title">Notifications</h2><p class="fe-section__desc">Where alerts are sent. Critical alerts always page on-call.</p></div>
+            <div class="fe-section__fields">
+              <fieldset class="fe-choice-group"><legend>Send warnings to</legend>
+                <label class="fe-choice"><input type="radio" class="fe-radio" name="warn" value="slack" checked>Slack #ops-alerts</label>
+                <label class="fe-choice"><input type="radio" class="fe-radio" name="warn" value="email">Email digest · hourly</label>
+                <label class="fe-choice"><input type="radio" class="fe-radio" name="warn" value="none">Do not send</label>
+              </fieldset>
+              <div class="fe-field"><label for="hook">Webhook URL</label><input class="fe-input fe-input--mono" id="hook" name="hook" placeholder="https://"><span class="fe-help">Optional. POST with JSON body on every state change.</span></div>
+            </div>
+          </div>
+          <div class="fe-section" id="access">
+            <div><h2 class="fe-section__title">Access</h2><p class="fe-section__desc">Who can change this cluster.</p></div>
+            <div class="fe-section__fields">
+              <label class="fe-choice"><input type="checkbox" class="fe-check" name="sso" checked>Require SSO for console sign-in</label>
+              <label class="fe-choice"><input type="checkbox" class="fe-check" name="mfa" checked>Require MFA for destructive actions</label>
+              <label class="fe-choice"><input type="checkbox" class="fe-check" name="tokens">Allow personal API tokens</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="fe-panel fe-danger" id="danger">
+          <header class="fe-panel__head"><h2 class="fe-panel__title" style="color:var(--err)">Danger zone</h2></header>
+          <div class="fe-danger__row"><div><b style="font-weight:500">Transfer ownership</b><div class="fe-muted" style="font-size:13px">Move this cluster to another organization.</div></div><button type="button" class="fe-btn" data-fe-toast='{"level":"info","title":"Transfer requires org admin"}'>Transfer</button></div>
+          <div class="fe-danger__row"><div><b style="font-weight:500">Delete cluster</b><div class="fe-muted" style="font-size:13px">Deletes 48 nodes, 112 volumes and all snapshots. Cannot be undone.</div></div><button type="button" class="fe-btn fe-btn--danger" data-fe-open="#del">Delete cluster</button></div>
+        </section>
+
+        <div class="fe-savebar fe-savebar--float" id="savebar" hidden role="region" aria-label="Unsaved changes">
+          <span class="fe-savebar__msg"><b id="dirtyN">1 unsaved change</b> · leaving this page discards it</span>
+          <span class="fe-spacer"></span>
+          <button type="button" class="fe-btn fe-btn--ghost" id="discard">Discard</button>
+          <button type="submit" class="fe-btn fe-btn--primary" id="save">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<dialog class="fe-dialog" id="del" aria-labelledby="del-t">
+  <form method="dialog">
+    <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="del-t">Delete prod-apse1?</h2><button type="button" class="fe-close" data-fe-close aria-label="Close">×</button></div>
+    <div class="fe-dialog__body">
+      <div class="fe-alert fe-alert--err"><span class="fe-alert__tag">err</span><div><div class="fe-alert__title">This cannot be undone</div><div class="fe-alert__body">48 nodes, 112 volumes and 31 snapshots will be destroyed. Traffic to this cluster stops immediately.</div></div><span></span></div>
+      <div class="fe-field"><label for="cf">Type <b class="fe-mono">prod-apse1</b> to confirm</label><input class="fe-input fe-input--mono" id="cf" data-fe-confirm="prod-apse1" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="fe-dialog__foot"><button type="button" class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--danger" data-fe-confirm-target disabled id="delGo">Delete cluster</button></div>
+  </form>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, form = $("form");
+  function snap() { var o = {}; [].forEach.call(form.elements, function (el) { if (!el.name) return; if (el.type === "checkbox") o[el.name] = el.checked; else if (el.type === "radio") { if (el.checked) o[el.name] = el.value; } else o[el.name] = el.value; }); return o; }
+  var base = snap();
+  function diff() { var cur = snap(), n = 0; for (var k in base) if (base[k] !== cur[k]) n++; return n; }
+  function update() {
+    var n = diff(); $("savebar").hidden = n === 0;
+    $("dirtyN").textContent = n + " unsaved change" + (n === 1 ? "" : "s");
+  }
+  form.addEventListener("input", update); form.addEventListener("change", update);
+  function validate() {
+    var el = $("name"), ok = /^[a-z0-9-]{3,32}$/.test(el.value);
+    el.setAttribute("aria-invalid", String(!ok)); $("name-help").className = "fe-help" + (ok ? "" : " fe-help--err");
+    $("name-help").textContent = ok ? "Lowercase, digits and dashes. 3–32 characters." : "Use 3–32 lowercase letters, digits or dashes. Got \"" + el.value + "\".";
+    if (!ok) el.focus(); return ok;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!validate()) return;
+    var b = $("save"); b.setAttribute("aria-busy", "true");
+    setTimeout(function () { b.removeAttribute("aria-busy"); var n = diff(); base = snap(); update(); Ferrite.toast({ level: "ok", title: "Saved " + n + " change" + (n === 1 ? "" : "s"), body: "prod-apse1 · rev 15" }); }, 900);
+  });
+  $("discard").addEventListener("click", function () { form.reset(); $("name").setAttribute("aria-invalid", "false"); $("name-help").className = "fe-help"; update(); Ferrite.toast({ level: "info", title: "Changes discarded" }); });
+  window.addEventListener("beforeunload", function (e) { if (diff()) { e.preventDefault(); e.returnValue = ""; } });
+  /* scrollspy for the section nav */
+  var links = [].slice.call(document.querySelectorAll("#subnav a"));
+  var obs = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); }); }); }, { rootMargin: "-10% 0px -70% 0px" });
+  links.forEach(function (a) { obs.observe(document.querySelector(a.getAttribute("href"))); });
+  $("delGo").addEventListener("click", function () { Ferrite.toast({ level: "err", title: "prod-apse1 scheduled for deletion", body: "Final in 24 h. Cancel from the audit log." }); });
+  if (new URLSearchParams(location.search).has("shot")) { $("name").value = "prod-apse1-main"; $("fl").value = "5"; update(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrite — fleet</title>
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/ferrite.css">
+<style>
+.fl-head { display:flex; align-items:flex-end; justify-content:space-between; gap:var(--space-4); flex-wrap:wrap; }
+.fl-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:var(--space-4); }
+.fl-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; display:grid; grid-template-rows:auto 1fr; }
+.fl-card[hidden] { display:none; }
+.fl-thumb { display:block; aspect-ratio:16/10; overflow:hidden; background:var(--bg); border-bottom:1px solid var(--line); }
+.fl-thumb img { width:100%; height:100%; object-fit:cover; object-position:top left; display:block; }
+.fl-thumb:hover img { opacity:.85; }
+.fl-meta { padding:var(--space-3) var(--space-4); display:grid; gap:var(--space-2); align-content:start; }
+.fl-row { display:flex; justify-content:space-between; gap:var(--space-2); align-items:center; }
+.fl-meta h3 { margin:0; font-size:14px; line-height:20px; font-weight:600; }
+.fl-meta p { margin:0; font-size:12px; line-height:16px; color:var(--ink-muted); }
+.fl-links { display:flex; gap:var(--space-3); font:400 12px/16px var(--font-mono); }
+.fl-docs { display:flex; gap:var(--space-4); font-size:13px; }
+.fl-section > h2 { margin:0 0 var(--space-3); }
+</style></head>
+<body class="fe-root">
+<main class="fe-main" style="max-width:1600px;margin:0 auto">
+  <div class="fl-head">
+    <div><div class="fe-pagehead__crumb">design system / fleet</div>
+      <h1 class="fe-pagehead__title"><span class="fe-mark" style="width:10px;height:10px;background:var(--accent);border-radius:var(--radius-sm);display:inline-block"></span>ferrite</h1>
+      <div class="fl-docs" style="margin-top:var(--space-2)"><a href="README.md">README</a><a href="docs/principles.md">Principles</a><a href="docs/design-system.md">How it works</a><a href="docs/tokens.md">Tokens</a><a href="docs/components.md">Index</a><a href="tokens/tokens.json">tokens.json</a></div></div>
+    <div class="fe-toolbar">
+      <span class="fe-muted fe-num" id="count" style="font-size:12px">45 components · 13 layouts</span>
+      <div class="fe-search"><input class="fe-input" id="q" type="search" placeholder="Filter" aria-label="Filter components"><kbd class="fe-kbd">/</kbd></div>
+      <button class="fe-btn" data-fe-theme-toggle>Light theme</button>
+    </div>
+  </div>
+  <div class="fe-seg" id="cats" role="group" aria-label="Category"><button aria-pressed="true" value="">All</button><button aria-pressed="false" value="Data display">Data display</button><button aria-pressed="false" value="Feedback">Feedback</button><button aria-pressed="false" value="Visualization">Visualization</button><button aria-pressed="false" value="Navigation">Navigation</button><button aria-pressed="false" value="Actions">Actions</button><button aria-pressed="false" value="Inputs">Inputs</button><button aria-pressed="false" value="Overlays">Overlays</button><button aria-pressed="false" value="Structure">Structure</button><button aria-pressed="false" value="Layout">Layout</button></div>
+  <section class="fl-section"><h2 class="fe-label-text">Components</h2><div class="fl-grid"><article class="fl-card" data-kind="components" data-cat="Data display" data-q="accordion collapsible sections built on native details/summary for secondary detail. data display">
+  <a class="fl-thumb" href="components/accordion/index.html" aria-label="Open Accordion"><img loading="lazy" alt="" data-dark="components/accordion/index.dark.png" data-light="components/accordion/index.light.png" src="components/accordion/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Accordion</h3><span class="fe-badge">Data display</span></div>
+  <p>Collapsible sections built on native details/summary for secondary detail.</p>
+  <div class="fl-links"><a href="components/accordion/index.html">Live</a><a href="components/accordion/index.md">index.md</a><a href="components/accordion/index.dark.png">dark.png</a><a href="components/accordion/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Feedback" data-q="alert inline banner inside the page or panel it concerns, for conditions that persist until something changes. feedback">
+  <a class="fl-thumb" href="components/alert/index.html" aria-label="Open Alert"><img loading="lazy" alt="" data-dark="components/alert/index.dark.png" data-light="components/alert/index.light.png" src="components/alert/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Alert</h3><span class="fe-badge">Feedback</span></div>
+  <p>Inline banner inside the page or panel it concerns, for conditions that persist until something changes.</p>
+  <div class="fl-links"><a href="components/alert/index.html">Live</a><a href="components/alert/index.md">index.md</a><a href="components/alert/index.dark.png">dark.png</a><a href="components/alert/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="badge compact categorical labels and status dots. color always paired with a word. data display">
+  <a class="fl-thumb" href="components/badge/index.html" aria-label="Open Badge"><img loading="lazy" alt="" data-dark="components/badge/index.dark.png" data-light="components/badge/index.light.png" src="components/badge/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Badge</h3><span class="fe-badge">Data display</span></div>
+  <p>Compact categorical labels and status dots. Color always paired with a word.</p>
+  <div class="fl-links"><a href="components/badge/index.html">Live</a><a href="components/badge/index.md">index.md</a><a href="components/badge/index.dark.png">dark.png</a><a href="components/badge/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="bars column chart for distributions: latency or ttft histograms, batch sizes, request sizes. columns are at most 24px wide with a 4px top radius and 2px gaps. visualization">
+  <a class="fl-thumb" href="components/bars/index.html" aria-label="Open Bars"><img loading="lazy" alt="" data-dark="components/bars/index.dark.png" data-light="components/bars/index.light.png" src="components/bars/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Bars</h3><span class="fe-badge">Visualization</span></div>
+  <p>Column chart for distributions: latency or TTFT histograms, batch sizes, request sizes. Columns are at most 24px wide with a 4px top radius and 2px gaps.</p>
+  <div class="fl-links"><a href="components/bars/index.html">Live</a><a href="components/bars/index.md">index.md</a><a href="components/bars/index.dark.png">dark.png</a><a href="components/bars/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Navigation" data-q="breadcrumb the path from the root resource to the current page, in mono 12px above the page title. navigation">
+  <a class="fl-thumb" href="components/breadcrumb/index.html" aria-label="Open Breadcrumb"><img loading="lazy" alt="" data-dark="components/breadcrumb/index.dark.png" data-light="components/breadcrumb/index.light.png" src="components/breadcrumb/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Breadcrumb</h3><span class="fe-badge">Navigation</span></div>
+  <p>The path from the root resource to the current page, in mono 12px above the page title.</p>
+  <div class="fl-links"><a href="components/breadcrumb/index.html">Live</a><a href="components/breadcrumb/index.md">index.md</a><a href="components/breadcrumb/index.dark.png">dark.png</a><a href="components/breadcrumb/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Actions" data-q="button triggers an action. each region gets at most one fe-btn--primary. all other buttons are secondary or ghost. actions">
+  <a class="fl-thumb" href="components/button/index.html" aria-label="Open Button"><img loading="lazy" alt="" data-dark="components/button/index.dark.png" data-light="components/button/index.light.png" src="components/button/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Button</h3><span class="fe-badge">Actions</span></div>
+  <p>Triggers an action. Each region gets at most one fe-btn--primary. All other buttons are secondary or ghost.</p>
+  <div class="fl-links"><a href="components/button/index.html">Live</a><a href="components/button/index.md">index.md</a><a href="components/button/index.dark.png">dark.png</a><a href="components/button/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="chart line chart rendered as svg markup with a css-only hover layer: a vertical crosshair and a tooltip that lists every series at that x. visualization">
+  <a class="fl-thumb" href="components/chart/index.html" aria-label="Open Chart"><img loading="lazy" alt="" data-dark="components/chart/index.dark.png" data-light="components/chart/index.light.png" src="components/chart/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Chart</h3><span class="fe-badge">Visualization</span></div>
+  <p>Line chart rendered as SVG markup with a CSS-only hover layer: a vertical crosshair and a tooltip that lists every series at that x.</p>
+  <div class="fl-links"><a href="components/chart/index.html">Live</a><a href="components/chart/index.md">index.md</a><a href="components/chart/index.dark.png">dark.png</a><a href="components/chart/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="checkbox &amp; radio checkboxes pick any number of items; radios pick exactly one of a few. both wrap in fe-choice labels inside a fe-choice-group fieldset. inputs">
+  <a class="fl-thumb" href="components/checkbox-radio/index.html" aria-label="Open Checkbox &amp; radio"><img loading="lazy" alt="" data-dark="components/checkbox-radio/index.dark.png" data-light="components/checkbox-radio/index.light.png" src="components/checkbox-radio/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Checkbox &amp; radio</h3><span class="fe-badge">Inputs</span></div>
+  <p>Checkboxes pick any number of items; radios pick exactly one of a few. Both wrap in fe-choice labels inside a fe-choice-group fieldset.</p>
+  <div class="fl-links"><a href="components/checkbox-radio/index.html">Live</a><a href="components/checkbox-radio/index.md">index.md</a><a href="components/checkbox-radio/index.dark.png">dark.png</a><a href="components/checkbox-radio/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="code code blocks with copy, inline code and keyboard keys. data display">
+  <a class="fl-thumb" href="components/code/index.html" aria-label="Open Code"><img loading="lazy" alt="" data-dark="components/code/index.dark.png" data-light="components/code/index.light.png" src="components/code/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Code</h3><span class="fe-badge">Data display</span></div>
+  <p>Code blocks with copy, inline code and keyboard keys.</p>
+  <div class="fl-links"><a href="components/code/index.html">Live</a><a href="components/code/index.md">index.md</a><a href="components/code/index.dark.png">dark.png</a><a href="components/code/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Overlays" data-q="command palette keyboard-first launcher on ⌘k / ctrl k: jump to pages, run actions, find resources by name. overlays">
+  <a class="fl-thumb" href="components/command-palette/index.html" aria-label="Open Command palette"><img loading="lazy" alt="" data-dark="components/command-palette/index.dark.png" data-light="components/command-palette/index.light.png" src="components/command-palette/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Command palette</h3><span class="fe-badge">Overlays</span></div>
+  <p>Keyboard-first launcher on ⌘K / Ctrl K: jump to pages, run actions, find resources by name.</p>
+  <div class="fl-links"><a href="components/command-palette/index.html">Live</a><a href="components/command-palette/index.md">index.md</a><a href="components/command-palette/index.dark.png">dark.png</a><a href="components/command-palette/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Overlays" data-q="dialog modal window on native &lt;dialog&gt; for a short form or a confirm step. it blocks the page until the user decides. overlays">
+  <a class="fl-thumb" href="components/dialog/index.html" aria-label="Open Dialog"><img loading="lazy" alt="" data-dark="components/dialog/index.dark.png" data-light="components/dialog/index.light.png" src="components/dialog/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Dialog</h3><span class="fe-badge">Overlays</span></div>
+  <p>Modal window on native &lt;dialog&gt; for a short form or a confirm step. It blocks the page until the user decides.</p>
+  <div class="fl-links"><a href="components/dialog/index.html">Live</a><a href="components/dialog/index.md">index.md</a><a href="components/dialog/index.dark.png">dark.png</a><a href="components/dialog/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="diff line diff of config or manifests, shown before applying a change. data display">
+  <a class="fl-thumb" href="components/diff/index.html" aria-label="Open Diff"><img loading="lazy" alt="" data-dark="components/diff/index.dark.png" data-light="components/diff/index.light.png" src="components/diff/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Diff</h3><span class="fe-badge">Data display</span></div>
+  <p>Line diff of config or manifests, shown before applying a change.</p>
+  <div class="fl-links"><a href="components/diff/index.html">Live</a><a href="components/diff/index.md">index.md</a><a href="components/diff/index.dark.png">dark.png</a><a href="components/diff/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Overlays" data-q="drawer side sheet that slides over the right edge to show detail for one resource while the list stays visible. overlays">
+  <a class="fl-thumb" href="components/drawer/index.html" aria-label="Open Drawer"><img loading="lazy" alt="" data-dark="components/drawer/index.dark.png" data-light="components/drawer/index.light.png" src="components/drawer/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Drawer</h3><span class="fe-badge">Overlays</span></div>
+  <p>Side sheet that slides over the right edge to show detail for one resource while the list stays visible.</p>
+  <div class="fl-links"><a href="components/drawer/index.html">Live</a><a href="components/drawer/index.md">index.md</a><a href="components/drawer/index.dark.png">dark.png</a><a href="components/drawer/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Overlays" data-q="dropdown menu menu of actions attached to a trigger: row actions (⋯) and toolbar overflow. overlays">
+  <a class="fl-thumb" href="components/dropdown/index.html" aria-label="Open Dropdown menu"><img loading="lazy" alt="" data-dark="components/dropdown/index.dark.png" data-light="components/dropdown/index.light.png" src="components/dropdown/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Dropdown menu</h3><span class="fe-badge">Overlays</span></div>
+  <p>Menu of actions attached to a trigger: row actions (⋯) and toolbar overflow.</p>
+  <div class="fl-links"><a href="components/dropdown/index.html">Live</a><a href="components/dropdown/index.md">index.md</a><a href="components/dropdown/index.dark.png">dark.png</a><a href="components/dropdown/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Feedback" data-q="empty state what a region shows when it has nothing to list, and why: first run, no results, error, or no permission. feedback">
+  <a class="fl-thumb" href="components/empty-state/index.html" aria-label="Open Empty state"><img loading="lazy" alt="" data-dark="components/empty-state/index.dark.png" data-light="components/empty-state/index.light.png" src="components/empty-state/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Empty state</h3><span class="fe-badge">Feedback</span></div>
+  <p>What a region shows when it has nothing to list, and why: first run, no results, error, or no permission.</p>
+  <div class="fl-links"><a href="components/empty-state/index.html">Live</a><a href="components/empty-state/index.md">index.md</a><a href="components/empty-state/index.dark.png">dark.png</a><a href="components/empty-state/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="field a labelled input: fe-field wraps a &lt;label&gt;, one control (fe-input, fe-select, fe-textarea) and a fe-help line. inputs">
+  <a class="fl-thumb" href="components/field/index.html" aria-label="Open Field"><img loading="lazy" alt="" data-dark="components/field/index.dark.png" data-light="components/field/index.light.png" src="components/field/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Field</h3><span class="fe-badge">Inputs</span></div>
+  <p>A labelled input: fe-field wraps a &lt;label&gt;, one control (fe-input, fe-select, fe-textarea) and a fe-help line.</p>
+  <div class="fl-links"><a href="components/field/index.html">Live</a><a href="components/field/index.md">index.md</a><a href="components/field/index.dark.png">dark.png</a><a href="components/field/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="form layout a settings section: a label column (name + consequence) beside a control column, with a sticky save bar that appears only when something changed. inputs">
+  <a class="fl-thumb" href="components/form-layout/index.html" aria-label="Open Form layout"><img loading="lazy" alt="" data-dark="components/form-layout/index.dark.png" data-light="components/form-layout/index.light.png" src="components/form-layout/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Form layout</h3><span class="fe-badge">Inputs</span></div>
+  <p>A settings section: a label column (name + consequence) beside a control column, with a sticky save bar that appears only when something changed.</p>
+  <div class="fl-links"><a href="components/form-layout/index.html">Live</a><a href="components/form-layout/index.md">index.md</a><a href="components/form-layout/index.dark.png">dark.png</a><a href="components/form-layout/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="gpu tile summary tile for one gpu: index, model, big util %, util bar, and three facts (memory, temperature, power). visualization">
+  <a class="fl-thumb" href="components/gpu-tile/index.html" aria-label="Open GPU tile"><img loading="lazy" alt="" data-dark="components/gpu-tile/index.dark.png" data-light="components/gpu-tile/index.light.png" src="components/gpu-tile/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>GPU tile</h3><span class="fe-badge">Visualization</span></div>
+  <p>Summary tile for one GPU: index, model, big util %, util bar, and three facts (memory, temperature, power).</p>
+  <div class="fl-links"><a href="components/gpu-tile/index.html">Live</a><a href="components/gpu-tile/index.md">index.md</a><a href="components/gpu-tile/index.dark.png">dark.png</a><a href="components/gpu-tile/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="hash long identifiers (digests, peer ids, cids, addresses) truncated in the middle with copy. data display">
+  <a class="fl-thumb" href="components/hash/index.html" aria-label="Open Hash"><img loading="lazy" alt="" data-dark="components/hash/index.dark.png" data-light="components/hash/index.light.png" src="components/hash/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Hash</h3><span class="fe-badge">Data display</span></div>
+  <p>Long identifiers (digests, peer IDs, CIDs, addresses) truncated in the middle with copy.</p>
+  <div class="fl-links"><a href="components/hash/index.html">Live</a><a href="components/hash/index.md">index.md</a><a href="components/hash/index.dark.png">dark.png</a><a href="components/hash/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="heatgrid a grid of shaded cells for two-dimensional data: gpu × node, port × switch, k-bucket × time. uses a single-hue sequential scale --heat-0 → --heat-4. visualization">
+  <a class="fl-thumb" href="components/heatgrid/index.html" aria-label="Open Heatgrid"><img loading="lazy" alt="" data-dark="components/heatgrid/index.dark.png" data-light="components/heatgrid/index.light.png" src="components/heatgrid/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Heatgrid</h3><span class="fe-badge">Visualization</span></div>
+  <p>A grid of shaded cells for two-dimensional data: GPU × node, port × switch, k-bucket × time. Uses a single-hue sequential scale --heat-0 → --heat-4.</p>
+  <div class="fl-links"><a href="components/heatgrid/index.html">Live</a><a href="components/heatgrid/index.md">index.md</a><a href="components/heatgrid/index.dark.png">dark.png</a><a href="components/heatgrid/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="key-value properties of one resource as a definition list: muted keys, precise values. data display">
+  <a class="fl-thumb" href="components/key-value/index.html" aria-label="Open Key-value"><img loading="lazy" alt="" data-dark="components/key-value/index.dark.png" data-light="components/key-value/index.light.png" src="components/key-value/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Key-value</h3><span class="fe-badge">Data display</span></div>
+  <p>Properties of one resource as a definition list: muted keys, precise values.</p>
+  <div class="fl-links"><a href="components/key-value/index.html">Live</a><a href="components/key-value/index.md">index.md</a><a href="components/key-value/index.dark.png">dark.png</a><a href="components/key-value/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="log a live tail of log lines with pause, level filter, follow-scroll and wrap. data display">
+  <a class="fl-thumb" href="components/log/index.html" aria-label="Open Log"><img loading="lazy" alt="" data-dark="components/log/index.dark.png" data-light="components/log/index.light.png" src="components/log/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Log</h3><span class="fe-badge">Data display</span></div>
+  <p>A live tail of log lines with pause, level filter, follow-scroll and wrap.</p>
+  <div class="fl-links"><a href="components/log/index.html">Live</a><a href="components/log/index.md">index.md</a><a href="components/log/index.dark.png">dark.png</a><a href="components/log/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="meter a bar for a bounded quantity (used / capacity) colored by threshold. data display">
+  <a class="fl-thumb" href="components/meter/index.html" aria-label="Open Meter"><img loading="lazy" alt="" data-dark="components/meter/index.dark.png" data-light="components/meter/index.light.png" src="components/meter/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Meter</h3><span class="fe-badge">Data display</span></div>
+  <p>A bar for a bounded quantity (used / capacity) colored by threshold.</p>
+  <div class="fl-links"><a href="components/meter/index.html">Live</a><a href="components/meter/index.md">index.md</a><a href="components/meter/index.dark.png">dark.png</a><a href="components/meter/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Navigation" data-q="nav primary sidebar navigation: product mark, grouped page links with counts, and the current page highlighted. navigation">
+  <a class="fl-thumb" href="components/nav/index.html" aria-label="Open Nav"><img loading="lazy" alt="" data-dark="components/nav/index.dark.png" data-light="components/nav/index.light.png" src="components/nav/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Nav</h3><span class="fe-badge">Navigation</span></div>
+  <p>Primary sidebar navigation: product mark, grouped page links with counts, and the current page highlighted.</p>
+  <div class="fl-links"><a href="components/nav/index.html">Live</a><a href="components/nav/index.md">index.md</a><a href="components/nav/index.dark.png">dark.png</a><a href="components/nav/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="pagination splits long result sets into pages and states exactly which slice is on screen. data display">
+  <a class="fl-thumb" href="components/pagination/index.html" aria-label="Open Pagination"><img loading="lazy" alt="" data-dark="components/pagination/index.dark.png" data-light="components/pagination/index.light.png" src="components/pagination/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Pagination</h3><span class="fe-badge">Data display</span></div>
+  <p>Splits long result sets into pages and states exactly which slice is on screen.</p>
+  <div class="fl-links"><a href="components/pagination/index.html">Live</a><a href="components/pagination/index.md">index.md</a><a href="components/pagination/index.dark.png">dark.png</a><a href="components/pagination/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Structure" data-q="panel a bordered content block on --surface: optional head (title, freshness meta, actions), body, and foot. no shadow. structure">
+  <a class="fl-thumb" href="components/panel/index.html" aria-label="Open Panel"><img loading="lazy" alt="" data-dark="components/panel/index.dark.png" data-light="components/panel/index.light.png" src="components/panel/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Panel</h3><span class="fe-badge">Structure</span></div>
+  <p>A bordered content block on --surface: optional head (title, freshness meta, actions), body, and foot. No shadow.</p>
+  <div class="fl-links"><a href="components/panel/index.html">Live</a><a href="components/panel/index.md">index.md</a><a href="components/panel/index.dark.png">dark.png</a><a href="components/panel/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="pipeline the stages of one job (training run, deploy, data pipeline) as a connected strip, each with its state and a short meta line. visualization">
+  <a class="fl-thumb" href="components/pipeline/index.html" aria-label="Open Pipeline"><img loading="lazy" alt="" data-dark="components/pipeline/index.dark.png" data-light="components/pipeline/index.light.png" src="components/pipeline/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Pipeline</h3><span class="fe-badge">Visualization</span></div>
+  <p>The stages of one job (training run, deploy, data pipeline) as a connected strip, each with its state and a short meta line.</p>
+  <div class="fl-links"><a href="components/pipeline/index.html">Live</a><a href="components/pipeline/index.md">index.md</a><a href="components/pipeline/index.dark.png">dark.png</a><a href="components/pipeline/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Overlays" data-q="popover non-modal panel anchored to a trigger, for a small filter form or a peek at details. overlays">
+  <a class="fl-thumb" href="components/popover/index.html" aria-label="Open Popover"><img loading="lazy" alt="" data-dark="components/popover/index.dark.png" data-light="components/popover/index.light.png" src="components/popover/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Popover</h3><span class="fe-badge">Overlays</span></div>
+  <p>Non-modal panel anchored to a trigger, for a small filter form or a peek at details.</p>
+  <div class="fl-links"><a href="components/popover/index.html">Live</a><a href="components/popover/index.md">index.md</a><a href="components/popover/index.dark.png">dark.png</a><a href="components/popover/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="ports front-panel grid of a switch or nic: one cell per port with number and speed, state through data-state. visualization">
+  <a class="fl-thumb" href="components/ports/index.html" aria-label="Open Ports"><img loading="lazy" alt="" data-dark="components/ports/index.dark.png" data-light="components/ports/index.light.png" src="components/ports/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Ports</h3><span class="fe-badge">Visualization</span></div>
+  <p>Front-panel grid of a switch or NIC: one cell per port with number and speed, state through data-state.</p>
+  <div class="fl-links"><a href="components/ports/index.html">Live</a><a href="components/ports/index.md">index.md</a><a href="components/ports/index.dark.png">dark.png</a><a href="components/ports/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Feedback" data-q="progress thin bar for an operation with measurable progress (upload, rollout) or an unknown-length task. feedback">
+  <a class="fl-thumb" href="components/progress/index.html" aria-label="Open Progress"><img loading="lazy" alt="" data-dark="components/progress/index.dark.png" data-light="components/progress/index.light.png" src="components/progress/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Progress</h3><span class="fe-badge">Feedback</span></div>
+  <p>Thin bar for an operation with measurable progress (upload, rollout) or an unknown-length task.</p>
+  <div class="fl-links"><a href="components/progress/index.html">Live</a><a href="components/progress/index.md">index.md</a><a href="components/progress/index.dark.png">dark.png</a><a href="components/progress/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="search &amp; filter a filter bar above a list: a search box with a keyboard hint, an &quot;add filter&quot; menu, removable filter chips, and a live result count. inputs">
+  <a class="fl-thumb" href="components/search-filter/index.html" aria-label="Open Search &amp; filter"><img loading="lazy" alt="" data-dark="components/search-filter/index.dark.png" data-light="components/search-filter/index.light.png" src="components/search-filter/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Search &amp; filter</h3><span class="fe-badge">Inputs</span></div>
+  <p>A filter bar above a list: a search box with a keyboard hint, an &quot;Add filter&quot; menu, removable filter chips, and a live result count.</p>
+  <div class="fl-links"><a href="components/search-filter/index.html">Live</a><a href="components/search-filter/index.md">index.md</a><a href="components/search-filter/index.dark.png">dark.png</a><a href="components/search-filter/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="segmented a row of 2–5 mutually exclusive buttons that changes how the current view is shown: time range, view mode, unit. inputs">
+  <a class="fl-thumb" href="components/segmented/index.html" aria-label="Open Segmented"><img loading="lazy" alt="" data-dark="components/segmented/index.dark.png" data-light="components/segmented/index.light.png" src="components/segmented/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Segmented</h3><span class="fe-badge">Inputs</span></div>
+  <p>A row of 2–5 mutually exclusive buttons that changes how the current view is shown: time range, view mode, unit.</p>
+  <div class="fl-links"><a href="components/segmented/index.html">Live</a><a href="components/segmented/index.md">index.md</a><a href="components/segmented/index.dark.png">dark.png</a><a href="components/segmented/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Feedback" data-q="skeleton grey placeholder blocks in the shape of the content that is loading. feedback">
+  <a class="fl-thumb" href="components/skeleton/index.html" aria-label="Open Skeleton"><img loading="lazy" alt="" data-dark="components/skeleton/index.dark.png" data-light="components/skeleton/index.light.png" src="components/skeleton/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Skeleton</h3><span class="fe-badge">Feedback</span></div>
+  <p>Grey placeholder blocks in the shape of the content that is loading.</p>
+  <div class="fl-links"><a href="components/skeleton/index.html">Live</a><a href="components/skeleton/index.md">index.md</a><a href="components/skeleton/index.dark.png">dark.png</a><a href="components/skeleton/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="spark an 80×20 inline trend line for table cells and stats: a 1.5px ink-faint line with a dot at the current value. visualization">
+  <a class="fl-thumb" href="components/spark/index.html" aria-label="Open Spark"><img loading="lazy" alt="" data-dark="components/spark/index.dark.png" data-light="components/spark/index.light.png" src="components/spark/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Spark</h3><span class="fe-badge">Visualization</span></div>
+  <p>An 80×20 inline trend line for table cells and stats: a 1.5px ink-faint line with a dot at the current value.</p>
+  <div class="fl-links"><a href="components/spark/index.html">Live</a><a href="components/spark/index.md">index.md</a><a href="components/spark/index.dark.png">dark.png</a><a href="components/spark/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Feedback" data-q="spinner small rotating ring that says “working” for a specific element. feedback">
+  <a class="fl-thumb" href="components/spinner/index.html" aria-label="Open Spinner"><img loading="lazy" alt="" data-dark="components/spinner/index.dark.png" data-light="components/spinner/index.light.png" src="components/spinner/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Spinner</h3><span class="fe-badge">Feedback</span></div>
+  <p>Small rotating ring that says “working” for a specific element.</p>
+  <div class="fl-links"><a href="components/spinner/index.html">Live</a><a href="components/spinner/index.md">index.md</a><a href="components/spinner/index.dark.png">dark.png</a><a href="components/spinner/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="stat a strip of headline numbers with unit and delta. the first thing an operator reads on a dashboard. data display">
+  <a class="fl-thumb" href="components/stat/index.html" aria-label="Open Stat"><img loading="lazy" alt="" data-dark="components/stat/index.dark.png" data-light="components/stat/index.light.png" src="components/stat/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Stat</h3><span class="fe-badge">Data display</span></div>
+  <p>A strip of headline numbers with unit and delta. The first thing an operator reads on a dashboard.</p>
+  <div class="fl-links"><a href="components/stat/index.html">Live</a><a href="components/stat/index.md">index.md</a><a href="components/stat/index.dark.png">dark.png</a><a href="components/stat/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="steps a numbered progress bar for a multi-step task (wizard), with back / next in the footer. inputs">
+  <a class="fl-thumb" href="components/steps/index.html" aria-label="Open Steps"><img loading="lazy" alt="" data-dark="components/steps/index.dark.png" data-light="components/steps/index.light.png" src="components/steps/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Steps</h3><span class="fe-badge">Inputs</span></div>
+  <p>A numbered progress bar for a multi-step task (wizard), with Back / Next in the footer.</p>
+  <div class="fl-links"><a href="components/steps/index.html">Live</a><a href="components/steps/index.md">index.md</a><a href="components/steps/index.dark.png">dark.png</a><a href="components/steps/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Inputs" data-q="switch an on/off control that applies immediately. no save button. inputs">
+  <a class="fl-thumb" href="components/switch/index.html" aria-label="Open Switch"><img loading="lazy" alt="" data-dark="components/switch/index.dark.png" data-light="components/switch/index.light.png" src="components/switch/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Switch</h3><span class="fe-badge">Inputs</span></div>
+  <p>An on/off control that applies immediately. No Save button.</p>
+  <div class="fl-links"><a href="components/switch/index.html">Live</a><a href="components/switch/index.md">index.md</a><a href="components/switch/index.dark.png">dark.png</a><a href="components/switch/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="table the primary surface for fleets of resources: nodes, jobs, keys. dense, sortable, selectable, scannable. data display">
+  <a class="fl-thumb" href="components/table/index.html" aria-label="Open Table"><img loading="lazy" alt="" data-dark="components/table/index.dark.png" data-light="components/table/index.light.png" src="components/table/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Table</h3><span class="fe-badge">Data display</span></div>
+  <p>The primary surface for fleets of resources: nodes, jobs, keys. Dense, sortable, selectable, scannable.</p>
+  <div class="fl-links"><a href="components/table/index.html">Live</a><a href="components/table/index.md">index.md</a><a href="components/table/index.dark.png">dark.png</a><a href="components/table/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Navigation" data-q="tabs switch between views of one resource (overview, events, logs, config) with a 2px accent underline on the selected tab. navigation">
+  <a class="fl-thumb" href="components/tabs/index.html" aria-label="Open Tabs"><img loading="lazy" alt="" data-dark="components/tabs/index.dark.png" data-light="components/tabs/index.light.png" src="components/tabs/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Tabs</h3><span class="fe-badge">Navigation</span></div>
+  <p>Switch between views of one resource (Overview, Events, Logs, Config) with a 2px accent underline on the selected tab.</p>
+  <div class="fl-links"><a href="components/tabs/index.html">Live</a><a href="components/tabs/index.md">index.md</a><a href="components/tabs/index.dark.png">dark.png</a><a href="components/tabs/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Data display" data-q="timeline a vertical, newest-first list of events or audit entries with level and time. data display">
+  <a class="fl-thumb" href="components/timeline/index.html" aria-label="Open Timeline"><img loading="lazy" alt="" data-dark="components/timeline/index.dark.png" data-light="components/timeline/index.light.png" src="components/timeline/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Timeline</h3><span class="fe-badge">Data display</span></div>
+  <p>A vertical, newest-first list of events or audit entries with level and time.</p>
+  <div class="fl-links"><a href="components/timeline/index.html">Live</a><a href="components/timeline/index.md">index.md</a><a href="components/timeline/index.dark.png">dark.png</a><a href="components/timeline/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Feedback" data-q="toast short, non-blocking message in the bottom-right corner that reports the outcome of an action. feedback">
+  <a class="fl-thumb" href="components/toast/index.html" aria-label="Open Toast"><img loading="lazy" alt="" data-dark="components/toast/index.dark.png" data-light="components/toast/index.light.png" src="components/toast/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Toast</h3><span class="fe-badge">Feedback</span></div>
+  <p>Short, non-blocking message in the bottom-right corner that reports the outcome of an action.</p>
+  <div class="fl-links"><a href="components/toast/index.html">Live</a><a href="components/toast/index.md">index.md</a><a href="components/toast/index.dark.png">dark.png</a><a href="components/toast/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Overlays" data-q="tooltip css-only hint shown on hover or focus via the data-tip attribute: names icon buttons, explains disabled controls, reveals truncated values. overlays">
+  <a class="fl-thumb" href="components/tooltip/index.html" aria-label="Open Tooltip"><img loading="lazy" alt="" data-dark="components/tooltip/index.dark.png" data-light="components/tooltip/index.light.png" src="components/tooltip/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Tooltip</h3><span class="fe-badge">Overlays</span></div>
+  <p>CSS-only hint shown on hover or focus via the data-tip attribute: names icon buttons, explains disabled controls, reveals truncated values.</p>
+  <div class="fl-links"><a href="components/tooltip/index.html">Live</a><a href="components/tooltip/index.md">index.md</a><a href="components/tooltip/index.dark.png">dark.png</a><a href="components/tooltip/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="topology node–link graph rendered as svg: spine–leaf fabrics, small peer meshes, service graphs. link and node state via data-state; hover via the native svg &lt;title&gt;. visualization">
+  <a class="fl-thumb" href="components/topology/index.html" aria-label="Open Topology"><img loading="lazy" alt="" data-dark="components/topology/index.dark.png" data-light="components/topology/index.light.png" src="components/topology/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Topology</h3><span class="fe-badge">Visualization</span></div>
+  <p>Node–link graph rendered as SVG: spine–leaf fabrics, small peer meshes, service graphs. Link and node state via data-state; hover via the native SVG &lt;title&gt;.</p>
+  <div class="fl-links"><a href="components/topology/index.html">Live</a><a href="components/topology/index.md">index.md</a><a href="components/topology/index.dark.png">dark.png</a><a href="components/topology/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="components" data-cat="Visualization" data-q="waterfall a single request&#x27;s trace as spans on a shared time axis, so you can see where the time went: queue, prefill, decode, network. visualization">
+  <a class="fl-thumb" href="components/waterfall/index.html" aria-label="Open Waterfall"><img loading="lazy" alt="" data-dark="components/waterfall/index.dark.png" data-light="components/waterfall/index.light.png" src="components/waterfall/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Waterfall</h3><span class="fe-badge">Visualization</span></div>
+  <p>A single request&#x27;s trace as spans on a shared time axis, so you can see where the time went: queue, prefill, decode, network.</p>
+  <div class="fl-links"><a href="components/waterfall/index.html">Live</a><a href="components/waterfall/index.md">index.md</a><a href="components/waterfall/index.dark.png">dark.png</a><a href="components/waterfall/index.light.png">light.png</a></div></div>
+</article></div></section>
+  <section class="fl-section"><h2 class="fe-label-text">Layouts</h2><div class="fl-grid"><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="app shell the frame every console page lives in: sidebar nav, sticky top bar with the command palette, page head, then content. build every other layout inside it. layout">
+  <a class="fl-thumb" href="layouts/app-shell/index.html" aria-label="Open App shell"><img loading="lazy" alt="" data-dark="layouts/app-shell/index.dark.png" data-light="layouts/app-shell/index.light.png" src="layouts/app-shell/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>App shell</h3><span class="fe-badge">Layout</span></div>
+  <p>The frame every console page lives in: sidebar nav, sticky top bar with the command palette, page head, then content. Build every other layout inside it.</p>
+  <div class="fl-links"><a href="layouts/app-shell/index.html">Live</a><a href="layouts/app-shell/index.md">index.md</a><a href="layouts/app-shell/index.dark.png">dark.png</a><a href="layouts/app-shell/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="create wizard a multi-step create flow with per-step validation, a review step that summarizes every choice, a cost estimate and a manifest diff before anything is created. layout">
+  <a class="fl-thumb" href="layouts/create-wizard/index.html" aria-label="Open Create wizard"><img loading="lazy" alt="" data-dark="layouts/create-wizard/index.dark.png" data-light="layouts/create-wizard/index.light.png" src="layouts/create-wizard/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Create wizard</h3><span class="fe-badge">Layout</span></div>
+  <p>A multi-step create flow with per-step validation, a review step that summarizes every choice, a cost estimate and a manifest diff before anything is created.</p>
+  <div class="fl-links"><a href="layouts/create-wizard/index.html">Live</a><a href="layouts/create-wizard/index.md">index.md</a><a href="layouts/create-wizard/index.dark.png">dark.png</a><a href="layouts/create-wizard/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="dashboard an overview page that answers &quot;is everything ok, and if not, where?&quot; in one screen: stat strip, trend chart, firing alerts, distribution, capacity, recent deploys and a top-n table. layout">
+  <a class="fl-thumb" href="layouts/dashboard/index.html" aria-label="Open Dashboard"><img loading="lazy" alt="" data-dark="layouts/dashboard/index.dark.png" data-light="layouts/dashboard/index.light.png" src="layouts/dashboard/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Dashboard</h3><span class="fe-badge">Layout</span></div>
+  <p>An overview page that answers &quot;is everything ok, and if not, where?&quot; in one screen: stat strip, trend chart, firing alerts, distribution, capacity, recent deploys and a top-N table.</p>
+  <div class="fl-links"><a href="layouts/dashboard/index.html">Live</a><a href="layouts/dashboard/index.md">index.md</a><a href="layouts/dashboard/index.dark.png">dark.png</a><a href="layouts/dashboard/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="detail page everything about one resource: identity and status in the header, actions on the right, and tabbed sections for overview, metrics, logs, events and config. layout">
+  <a class="fl-thumb" href="layouts/detail-page/index.html" aria-label="Open Detail page"><img loading="lazy" alt="" data-dark="layouts/detail-page/index.dark.png" data-light="layouts/detail-page/index.light.png" src="layouts/detail-page/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Detail page</h3><span class="fe-badge">Layout</span></div>
+  <p>Everything about one resource: identity and status in the header, actions on the right, and tabbed sections for overview, metrics, logs, events and config.</p>
+  <div class="fl-links"><a href="layouts/detail-page/index.html">Live</a><a href="layouts/detail-page/index.md">index.md</a><a href="layouts/detail-page/index.dark.png">dark.png</a><a href="layouts/detail-page/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="inference endpoint domain page for a model-serving endpoint: request and token rates, ttft, queue depth, per-model throughput, latency histogram with slo marker, a request trace waterfall and replicas. ported from _source/components/pageinference. layout">
+  <a class="fl-thumb" href="layouts/inference/index.html" aria-label="Open Inference endpoint"><img loading="lazy" alt="" data-dark="layouts/inference/index.dark.png" data-light="layouts/inference/index.light.png" src="layouts/inference/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Inference endpoint</h3><span class="fe-badge">Layout</span></div>
+  <p>Domain page for a model-serving endpoint: request and token rates, TTFT, queue depth, per-model throughput, latency histogram with SLO marker, a request trace waterfall and replicas. Ported from _source/components/PageInference.</p>
+  <div class="fl-links"><a href="layouts/inference/index.html">Live</a><a href="layouts/inference/index.md">index.md</a><a href="layouts/inference/index.dark.png">dark.png</a><a href="layouts/inference/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="list page a filterable, sortable, selectable table of one resource type, with pagination, bulk actions and a side drawer for quick inspection. layout">
+  <a class="fl-thumb" href="layouts/list-page/index.html" aria-label="Open List page"><img loading="lazy" alt="" data-dark="layouts/list-page/index.dark.png" data-light="layouts/list-page/index.light.png" src="layouts/list-page/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>List page</h3><span class="fe-badge">Layout</span></div>
+  <p>A filterable, sortable, selectable table of one resource type, with pagination, bulk actions and a side drawer for quick inspection.</p>
+  <div class="fl-links"><a href="layouts/list-page/index.html">Live</a><a href="layouts/list-page/index.md">index.md</a><a href="layouts/list-page/index.dark.png">dark.png</a><a href="layouts/list-page/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="login standalone sign-in page: sso first, email + password second, inline errors, no app shell. layout">
+  <a class="fl-thumb" href="layouts/login/index.html" aria-label="Open Login"><img loading="lazy" alt="" data-dark="layouts/login/index.dark.png" data-light="layouts/login/index.light.png" src="layouts/login/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Login</h3><span class="fe-badge">Layout</span></div>
+  <p>Standalone sign-in page: SSO first, email + password second, inline errors, no app shell.</p>
+  <div class="fl-links"><a href="layouts/login/index.html">Live</a><a href="layouts/login/index.md">index.md</a><a href="layouts/login/index.dark.png">dark.png</a><a href="layouts/login/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="logs explorer query bar, time range, level filters, a volume histogram and a live log stream with a line-detail side panel. layout">
+  <a class="fl-thumb" href="layouts/logs-explorer/index.html" aria-label="Open Logs explorer"><img loading="lazy" alt="" data-dark="layouts/logs-explorer/index.dark.png" data-light="layouts/logs-explorer/index.light.png" src="layouts/logs-explorer/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Logs explorer</h3><span class="fe-badge">Layout</span></div>
+  <p>Query bar, time range, level filters, a volume histogram and a live log stream with a line-detail side panel.</p>
+  <div class="fl-links"><a href="layouts/logs-explorer/index.html">Live</a><a href="layouts/logs-explorer/index.md">index.md</a><a href="layouts/logs-explorer/index.dark.png">dark.png</a><a href="layouts/logs-explorer/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="network fabric domain page for a datacenter fabric: throughput and drops, spine-leaf topology, a switch port grid and bgp neighbors. ported from _source/components/pagenetwork. layout">
+  <a class="fl-thumb" href="layouts/network/index.html" aria-label="Open Network fabric"><img loading="lazy" alt="" data-dark="layouts/network/index.dark.png" data-light="layouts/network/index.light.png" src="layouts/network/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Network fabric</h3><span class="fe-badge">Layout</span></div>
+  <p>Domain page for a datacenter fabric: throughput and drops, spine-leaf topology, a switch port grid and BGP neighbors. Ported from _source/components/PageNetwork.</p>
+  <div class="fl-links"><a href="layouts/network/index.html">Live</a><a href="layouts/network/index.md">index.md</a><a href="layouts/network/index.dark.png">dark.png</a><a href="layouts/network/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="p2p swarm domain page for a libp2p node: identity, peer counts and bandwidth, gossip mesh, kademlia k-bucket fill and a peer table. ported from _source/components/pagep2p. layout">
+  <a class="fl-thumb" href="layouts/p2p/index.html" aria-label="Open P2P swarm"><img loading="lazy" alt="" data-dark="layouts/p2p/index.dark.png" data-light="layouts/p2p/index.light.png" src="layouts/p2p/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>P2P swarm</h3><span class="fe-badge">Layout</span></div>
+  <p>Domain page for a libp2p node: identity, peer counts and bandwidth, gossip mesh, Kademlia k-bucket fill and a peer table. Ported from _source/components/PageP2P.</p>
+  <div class="fl-links"><a href="layouts/p2p/index.html">Live</a><a href="layouts/p2p/index.md">index.md</a><a href="layouts/p2p/index.dark.png">dark.png</a><a href="layouts/p2p/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="settings a long form split into titled sections with a sticky section nav, a save bar that appears only when something changed, and a separated danger zone with type-to-confirm delete. layout">
+  <a class="fl-thumb" href="layouts/settings/index.html" aria-label="Open Settings"><img loading="lazy" alt="" data-dark="layouts/settings/index.dark.png" data-light="layouts/settings/index.light.png" src="layouts/settings/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Settings</h3><span class="fe-badge">Layout</span></div>
+  <p>A long form split into titled sections with a sticky section nav, a save bar that appears only when something changed, and a separated danger zone with type-to-confirm delete.</p>
+  <div class="fl-links"><a href="layouts/settings/index.html">Live</a><a href="layouts/settings/index.md">index.md</a><a href="layouts/settings/index.dark.png">dark.png</a><a href="layouts/settings/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="page states one page showing the six states every data page must design for: ready, loading, empty, error, 403 and 404. switch between them with the segmented control. layout">
+  <a class="fl-thumb" href="layouts/states/index.html" aria-label="Open Page states"><img loading="lazy" alt="" data-dark="layouts/states/index.dark.png" data-light="layouts/states/index.light.png" src="layouts/states/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Page states</h3><span class="fe-badge">Layout</span></div>
+  <p>One page showing the six states every data page must design for: ready, loading, empty, error, 403 and 404. Switch between them with the segmented control.</p>
+  <div class="fl-links"><a href="layouts/states/index.html">Live</a><a href="layouts/states/index.md">index.md</a><a href="layouts/states/index.dark.png">dark.png</a><a href="layouts/states/index.light.png">light.png</a></div></div>
+</article><article class="fl-card" data-kind="layouts" data-cat="Layout" data-q="training run domain page for a distributed training run: pipeline stages, step/loss/throughput/mfu/eta, loss curves, a gpu utilization heat grid, per-gpu tiles and the run log. ported from _source/components/pagetraining. layout">
+  <a class="fl-thumb" href="layouts/training/index.html" aria-label="Open Training run"><img loading="lazy" alt="" data-dark="layouts/training/index.dark.png" data-light="layouts/training/index.light.png" src="layouts/training/index.dark.png"></a>
+  <div class="fl-meta"><div class="fl-row"><h3>Training run</h3><span class="fe-badge">Layout</span></div>
+  <p>Domain page for a distributed training run: pipeline stages, step/loss/throughput/MFU/ETA, loss curves, a GPU utilization heat grid, per-GPU tiles and the run log. Ported from _source/components/PageTraining.</p>
+  <div class="fl-links"><a href="layouts/training/index.html">Live</a><a href="layouts/training/index.md">index.md</a><a href="layouts/training/index.dark.png">dark.png</a><a href="layouts/training/index.light.png">light.png</a></div></div>
+</article></div></section>
+  <p class="fe-empty__body" id="none" hidden>No match. Clear the filter.</p>
+</main>
+<script src="assets/js/ferrite.js"></script>
+<script>
+(function(){
+  var q=document.getElementById("q"), cat="";
+  function apply(){ var v=q.value.trim().toLowerCase(), n=0;
+    document.querySelectorAll(".fl-card").forEach(function(c){ var ok=(!v||c.dataset.q.indexOf(v)>=0)&&(!cat||c.dataset.cat===cat); c.hidden=!ok; if(ok)n++; });
+    document.querySelectorAll(".fl-section").forEach(function(s){ s.hidden=!s.querySelector(".fl-card:not([hidden])"); });
+    document.getElementById("none").hidden=n>0; }
+  q.addEventListener("input",apply);
+  document.getElementById("cats").addEventListener("fe:change",function(e){ cat=e.target.querySelector('[aria-pressed="true"]').value; apply(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus();} });
+  function thumbs(t){ document.querySelectorAll(".fl-thumb img").forEach(function(i){ i.src=i.dataset[t]; }); }
+  document.addEventListener("fe:theme",function(e){ thumbs(e.detail); });
+  thumbs(document.documentElement.getAttribute("data-theme"));
+})();
+</script>
+</body></html>

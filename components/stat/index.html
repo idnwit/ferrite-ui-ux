@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stat — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Stat</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Live stat strip</h2>
+    <p>Values refresh every 2 s from mock data. Under prefers-reduced-motion auto-refresh starts paused; press Resume to opt in. Values never animate.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-toolbar"><button class="fe-btn fe-btn--sm" id="st-toggle" aria-pressed="false">Pause</button><span class="fe-log__state" id="st-age">updated 0 s ago</span></div>
+      <div class="fe-stats" id="stats">
+        <div class="fe-stat"><span class="fe-stat__label">Requests</span><span class="fe-stat__value"><span data-k="rps">12 480</span><span class="fe-stat__unit">req/s</span></span><span class="fe-stat__delta" data-trend="good" data-d="rps">+4.2% vs 1h</span></div>
+        <div class="fe-stat"><span class="fe-stat__label">p99 latency</span><span class="fe-stat__value"><span data-k="p99">4.81</span><span class="fe-stat__unit">ms</span></span><span class="fe-stat__delta" data-trend="bad" data-d="p99">+0.62 ms vs 1h</span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Error rate</span><span class="fe-stat__value"><span data-k="err">0.12</span><span class="fe-stat__unit">%</span></span><span class="fe-stat__delta" data-trend="good" data-d="err">−0.03 pp vs 1h</span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Nodes healthy</span><span class="fe-stat__value">41<span class="fe-stat__unit">/ 48</span></span><span class="fe-stat__delta">no change</span></div>
+        <div class="fe-stat"><span class="fe-stat__label">Egress</span><span class="fe-stat__value">—<span class="fe-stat__unit">Gbit/s</span></span><span class="fe-stat__delta">exporter offline</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Delta semantics</h2>
+    <p>Trend color follows meaning, not direction: latency going up is bad, errors going down is good. Neutral deltas stay muted.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-stats" style="width:100%"><div class="fe-stat"><span class="fe-stat__label">Throughput</span><span class="fe-stat__value">1.92<span class="fe-stat__unit">TB/day</span></span><span class="fe-stat__delta" data-trend="good">▲ 8.1%</span></div><div class="fe-stat"><span class="fe-stat__label">Queue depth</span><span class="fe-stat__value">2 304<span class="fe-stat__unit">jobs</span></span><span class="fe-stat__delta" data-trend="bad">▲ 31%</span></div><div class="fe-stat"><span class="fe-stat__label">Cost</span><span class="fe-stat__value">$418<span class="fe-stat__unit">/day</span></span><span class="fe-stat__delta">▼ 0.4%</span></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var v = { rps: 12480, p99: 4.81, err: 0.12 }, base = { rps: 11977, p99: 4.19, err: 0.15 }, paused = false, age = 0;
+var R = FeMock.rnd, F = FeMock.fmt;
+if (window.Ferrite && Ferrite.reducedMotion && Ferrite.reducedMotion()) { paused = true; var tb = document.getElementById("st-toggle"); tb.textContent = "Resume"; tb.setAttribute("aria-pressed", "true"); }
+function tick() {
+  if (paused) return; age = 0;
+  v.rps = Math.round(v.rps + (R() - 0.5) * 600); v.p99 = Math.max(1, +(v.p99 + (R() - 0.5) * 0.4).toFixed(2)); v.err = Math.max(0, +(v.err + (R() - 0.5) * 0.04).toFixed(2));
+  var q = function (k) { return document.querySelector('[data-k="' + k + '"]'); }, d = function (k) { return document.querySelector('[data-d="' + k + '"]'); };
+  q("rps").textContent = F(v.rps); q("p99").textContent = v.p99.toFixed(2); q("err").textContent = v.err.toFixed(2);
+  var pr = (v.rps / base.rps - 1) * 100; d("rps").textContent = (pr >= 0 ? "+" : "−") + Math.abs(pr).toFixed(1) + "% vs 1h"; d("rps").dataset.trend = pr >= 0 ? "good" : "bad";
+  var pl = v.p99 - base.p99; d("p99").textContent = (pl >= 0 ? "+" : "−") + Math.abs(pl).toFixed(2) + " ms vs 1h"; d("p99").dataset.trend = pl > 0 ? "bad" : "good";
+  var pe = v.err - base.err; d("err").textContent = (pe >= 0 ? "+" : "−") + Math.abs(pe).toFixed(2) + " pp vs 1h"; d("err").dataset.trend = pe > 0 ? "bad" : "good";
+}
+if (!document.documentElement.hasAttribute("data-shot")) {
+  setInterval(tick, 2000);
+  setInterval(function () { if (!paused) age++; document.getElementById("st-age").textContent = paused ? "paused" : "updated " + (age % 2) + " s ago"; }, 1000);
+}
+document.getElementById("st-toggle").onclick = function () { paused = !paused; this.textContent = paused ? "Resume" : "Pause"; this.setAttribute("aria-pressed", String(paused)); };
+</script>
+</body>
+</html>

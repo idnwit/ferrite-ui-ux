@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Inputs</span>
+  <span class="demo-bar__title">Steps</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Create-cluster wizard — try it</h2>
+    <p>Next validates the current step before moving on. Back never loses input. Done steps are clickable to jump back; future steps are not. The last step reviews everything before the one primary action.</p>
+    <div class="fe-panel" style="max-width:760px">
+      <div class="fe-panel__head"><h3 class="fe-panel__title">Create cluster</h3><span class="fe-spacer"></span><span class="fe-panel__meta" id="pos">step 1 of 4</span></div>
+      <div class="fe-panel__body fe-stack">
+        <ol class="fe-steps" id="steps">
+          <li aria-current="step">Basics</li>
+          <li>Nodes</li>
+          <li>Network</li>
+          <li>Review</li>
+        </ol>
+        <div data-step="0" class="fe-grid fe-grid--2">
+          <div class="fe-field"><label for="c-name">Cluster name</label><input id="c-name" class="fe-input fe-input--mono" value="prod-eu-2" spellcheck="false" aria-describedby="c-name-h"><span class="fe-help" id="c-name-h">Lowercase, a–z 0–9 and dashes.</span></div>
+          <div class="fe-field"><label for="c-region">Region</label><select id="c-region" class="fe-select"><option>hn-dc1</option><option>sg-core</option><option selected>fra-02</option></select><span class="fe-help">Cannot be changed later.</span></div>
+        </div>
+        <div data-step="1" class="fe-grid fe-grid--2" hidden>
+          <div class="fe-field"><label for="c-count">Node count</label><input id="c-count" class="fe-input fe-input--mono" value="12" inputmode="numeric" aria-describedby="c-count-h"><span class="fe-help" id="c-count-h">3–64. Odd numbers keep quorum.</span></div>
+          <div class="fe-field"><label for="c-type">Instance type</label><select id="c-type" class="fe-select"><option>c6.xlarge · 4 vCPU · 8 GiB</option><option selected>c6.2xlarge · 8 vCPU · 16 GiB</option></select></div>
+        </div>
+        <div data-step="2" class="fe-grid fe-grid--2" hidden>
+          <div class="fe-field"><label for="c-cidr">Pod CIDR</label><input id="c-cidr" class="fe-input fe-input--mono" value="10.42.0.0/16" spellcheck="false"><span class="fe-help">Must not overlap 10.0.0.0/14.</span></div>
+          <div class="fe-field"><label for="c-port">API port</label><input id="c-port" class="fe-input fe-input--mono" value="7400"></div>
+        </div>
+        <div data-step="3" hidden>
+          <dl class="fe-kv" id="review"></dl>
+        </div>
+      </div>
+      <div class="fe-panel__foot fe-row" style="justify-content:flex-end">
+        <span class="fe-help" style="margin-right:auto">Draft saved locally</span>
+        <button class="fe-btn" id="back" disabled>Back</button>
+        <button class="fe-btn fe-btn--primary" id="next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>States</h2>
+    <div class="demo-stage demo-stage--block">
+      <ol class="fe-steps"><li data-state="done">Upload</li><li data-state="done">Verify</li><li aria-current="step">Apply</li><li>Done</li></ol>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+(function () {
+  var cur = 0, steps = [].slice.call(document.querySelectorAll("#steps li")), panes = document.querySelectorAll("[data-step]");
+  var next = document.getElementById("next"), back = document.getElementById("back");
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function err(id, msg) {
+    var i = document.getElementById(id), h = document.getElementById(id + "-h");
+    h.dataset.help = h.dataset.help || h.textContent;
+    i.setAttribute("aria-invalid", msg ? "true" : "false"); h.textContent = msg || h.dataset.help; h.classList.toggle("fe-help--err", !!msg);
+    if (msg) i.focus(); return !msg;
+  }
+  var checks = [
+    function () { return err("c-name", /^[a-z0-9-]+$/.test(v("c-name")) ? "" : "Use lowercase a–z, 0–9 and dashes. Got \"" + v("c-name") + "\"."); },
+    function () { var n = +v("c-count"); return err("c-count", n >= 3 && n <= 64 ? "" : "Node count must be 3–64. Got " + (v("c-count") || "—") + "."); },
+    function () { return true; }, function () { return true; }
+  ];
+  function go(i) {
+    cur = i;
+    steps.forEach(function (li, k) {
+      li.removeAttribute("aria-current"); li.removeAttribute("data-state"); li.style.cursor = k < i ? "pointer" : "";
+      if (k < i) li.dataset.state = "done"; if (k === i) li.setAttribute("aria-current", "step");
+    });
+    panes.forEach(function (p, k) { p.hidden = k !== i; });
+    back.disabled = i === 0;
+    next.textContent = i === 3 ? "Create cluster" : "Next";
+    document.getElementById("pos").textContent = "step " + (i + 1) + " of 4";
+    if (i === 3) {
+      var rows = [["Name", v("c-name")], ["Region", v("c-region")], ["Nodes", v("c-count") + " × " + v("c-type").split(" · ")[0]], ["Pod CIDR", v("c-cidr")], ["API port", v("c-port")]];
+      document.getElementById("review").innerHTML = rows.map(function (r) { return "<dt>" + r[0] + '</dt><dd class="fe-mono">' + r[1] + "</dd>"; }).join("");
+    }
+  }
+  next.onclick = function () {
+    if (!checks[cur]()) return;
+    if (cur < 3) return go(cur + 1);
+    next.setAttribute("aria-busy", "true");
+    setTimeout(function () { next.removeAttribute("aria-busy"); Ferrite.toast({ level: "ok", title: v("c-name") + " provisioning", body: v("c-count") + " nodes in " + v("c-region") + " · about 6 min" }); go(0); }, 1200);
+  };
+  back.onclick = function () { if (cur > 0) go(cur - 1); };
+  document.getElementById("steps").addEventListener("click", function (e) { var k = steps.indexOf(e.target.closest("li")); if (k > -1 && k < cur) go(k); });
+})();
+</script>
+</body>
+</html>

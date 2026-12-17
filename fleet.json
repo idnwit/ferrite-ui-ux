@@ -1,0 +1,408 @@
+[
+  {
+    "kind": "components",
+    "slug": "accordion",
+    "title": "Accordion",
+    "summary": "Collapsible sections built on native details/summary for secondary detail.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "alert",
+    "title": "Alert",
+    "summary": "Inline banner inside the page or panel it concerns, for conditions that persist until something changes.",
+    "cat": "Feedback"
+  },
+  {
+    "kind": "components",
+    "slug": "badge",
+    "title": "Badge",
+    "summary": "Compact categorical labels and status dots. Color always paired with a word.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "bars",
+    "title": "Bars",
+    "summary": "Column chart for distributions: latency or TTFT histograms, batch sizes, request sizes. Columns are at most 24px wide with a 4px top radius and 2px gaps.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "breadcrumb",
+    "title": "Breadcrumb",
+    "summary": "The path from the root resource to the current page, in mono 12px above the page title.",
+    "cat": "Navigation"
+  },
+  {
+    "kind": "components",
+    "slug": "button",
+    "title": "Button",
+    "summary": "Triggers an action. Each region gets at most one fe-btn--primary. All other buttons are secondary or ghost.",
+    "cat": "Actions"
+  },
+  {
+    "kind": "components",
+    "slug": "chart",
+    "title": "Chart",
+    "summary": "Line chart rendered as SVG markup with a CSS-only hover layer: a vertical crosshair and a tooltip that lists every series at that x.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "checkbox-radio",
+    "title": "Checkbox & radio",
+    "summary": "Checkboxes pick any number of items; radios pick exactly one of a few. Both wrap in fe-choice labels inside a fe-choice-group fieldset.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "code",
+    "title": "Code",
+    "summary": "Code blocks with copy, inline code and keyboard keys.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "command-palette",
+    "title": "Command palette",
+    "summary": "Keyboard-first launcher on \u2318K / Ctrl K: jump to pages, run actions, find resources by name.",
+    "cat": "Overlays"
+  },
+  {
+    "kind": "components",
+    "slug": "dialog",
+    "title": "Dialog",
+    "summary": "Modal window on native <dialog> for a short form or a confirm step. It blocks the page until the user decides.",
+    "cat": "Overlays"
+  },
+  {
+    "kind": "components",
+    "slug": "diff",
+    "title": "Diff",
+    "summary": "Line diff of config or manifests, shown before applying a change.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "drawer",
+    "title": "Drawer",
+    "summary": "Side sheet that slides over the right edge to show detail for one resource while the list stays visible.",
+    "cat": "Overlays"
+  },
+  {
+    "kind": "components",
+    "slug": "dropdown",
+    "title": "Dropdown menu",
+    "summary": "Menu of actions attached to a trigger: row actions (\u22ef) and toolbar overflow.",
+    "cat": "Overlays"
+  },
+  {
+    "kind": "components",
+    "slug": "empty-state",
+    "title": "Empty state",
+    "summary": "What a region shows when it has nothing to list, and why: first run, no results, error, or no permission.",
+    "cat": "Feedback"
+  },
+  {
+    "kind": "components",
+    "slug": "field",
+    "title": "Field",
+    "summary": "A labelled input: fe-field wraps a <label>, one control (fe-input, fe-select, fe-textarea) and a fe-help line.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "form-layout",
+    "title": "Form layout",
+    "summary": "A settings section: a label column (name + consequence) beside a control column, with a sticky save bar that appears only when something changed.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "gpu-tile",
+    "title": "GPU tile",
+    "summary": "Summary tile for one GPU: index, model, big util %, util bar, and three facts (memory, temperature, power).",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "hash",
+    "title": "Hash",
+    "summary": "Long identifiers (digests, peer IDs, CIDs, addresses) truncated in the middle with copy.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "heatgrid",
+    "title": "Heatgrid",
+    "summary": "A grid of shaded cells for two-dimensional data: GPU \u00d7 node, port \u00d7 switch, k-bucket \u00d7 time. Uses a single-hue sequential scale --heat-0 \u2192 --heat-4.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "key-value",
+    "title": "Key-value",
+    "summary": "Properties of one resource as a definition list: muted keys, precise values.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "log",
+    "title": "Log",
+    "summary": "A live tail of log lines with pause, level filter, follow-scroll and wrap.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "meter",
+    "title": "Meter",
+    "summary": "A bar for a bounded quantity (used / capacity) colored by threshold.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "nav",
+    "title": "Nav",
+    "summary": "Primary sidebar navigation: product mark, grouped page links with counts, and the current page highlighted.",
+    "cat": "Navigation"
+  },
+  {
+    "kind": "components",
+    "slug": "pagination",
+    "title": "Pagination",
+    "summary": "Splits long result sets into pages and states exactly which slice is on screen.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "panel",
+    "title": "Panel",
+    "summary": "A bordered content block on --surface: optional head (title, freshness meta, actions), body, and foot. No shadow.",
+    "cat": "Structure"
+  },
+  {
+    "kind": "components",
+    "slug": "pipeline",
+    "title": "Pipeline",
+    "summary": "The stages of one job (training run, deploy, data pipeline) as a connected strip, each with its state and a short meta line.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "popover",
+    "title": "Popover",
+    "summary": "Non-modal panel anchored to a trigger, for a small filter form or a peek at details.",
+    "cat": "Overlays"
+  },
+  {
+    "kind": "components",
+    "slug": "ports",
+    "title": "Ports",
+    "summary": "Front-panel grid of a switch or NIC: one cell per port with number and speed, state through data-state.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "progress",
+    "title": "Progress",
+    "summary": "Thin bar for an operation with measurable progress (upload, rollout) or an unknown-length task.",
+    "cat": "Feedback"
+  },
+  {
+    "kind": "components",
+    "slug": "search-filter",
+    "title": "Search & filter",
+    "summary": "A filter bar above a list: a search box with a keyboard hint, an \"Add filter\" menu, removable filter chips, and a live result count.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "segmented",
+    "title": "Segmented",
+    "summary": "A row of 2\u20135 mutually exclusive buttons that changes how the current view is shown: time range, view mode, unit.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "skeleton",
+    "title": "Skeleton",
+    "summary": "Grey placeholder blocks in the shape of the content that is loading.",
+    "cat": "Feedback"
+  },
+  {
+    "kind": "components",
+    "slug": "spark",
+    "title": "Spark",
+    "summary": "An 80\u00d720 inline trend line for table cells and stats: a 1.5px ink-faint line with a dot at the current value.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "spinner",
+    "title": "Spinner",
+    "summary": "Small rotating ring that says \u201cworking\u201d for a specific element.",
+    "cat": "Feedback"
+  },
+  {
+    "kind": "components",
+    "slug": "stat",
+    "title": "Stat",
+    "summary": "A strip of headline numbers with unit and delta. The first thing an operator reads on a dashboard.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "steps",
+    "title": "Steps",
+    "summary": "A numbered progress bar for a multi-step task (wizard), with Back / Next in the footer.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "switch",
+    "title": "Switch",
+    "summary": "An on/off control that applies immediately. No Save button.",
+    "cat": "Inputs"
+  },
+  {
+    "kind": "components",
+    "slug": "table",
+    "title": "Table",
+    "summary": "The primary surface for fleets of resources: nodes, jobs, keys. Dense, sortable, selectable, scannable.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "tabs",
+    "title": "Tabs",
+    "summary": "Switch between views of one resource (Overview, Events, Logs, Config) with a 2px accent underline on the selected tab.",
+    "cat": "Navigation"
+  },
+  {
+    "kind": "components",
+    "slug": "timeline",
+    "title": "Timeline",
+    "summary": "A vertical, newest-first list of events or audit entries with level and time.",
+    "cat": "Data display"
+  },
+  {
+    "kind": "components",
+    "slug": "toast",
+    "title": "Toast",
+    "summary": "Short, non-blocking message in the bottom-right corner that reports the outcome of an action.",
+    "cat": "Feedback"
+  },
+  {
+    "kind": "components",
+    "slug": "tooltip",
+    "title": "Tooltip",
+    "summary": "CSS-only hint shown on hover or focus via the data-tip attribute: names icon buttons, explains disabled controls, reveals truncated values.",
+    "cat": "Overlays"
+  },
+  {
+    "kind": "components",
+    "slug": "topology",
+    "title": "Topology",
+    "summary": "Node\u2013link graph rendered as SVG: spine\u2013leaf fabrics, small peer meshes, service graphs. Link and node state via data-state; hover via the native SVG <title>.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "components",
+    "slug": "waterfall",
+    "title": "Waterfall",
+    "summary": "A single request's trace as spans on a shared time axis, so you can see where the time went: queue, prefill, decode, network.",
+    "cat": "Visualization"
+  },
+  {
+    "kind": "layouts",
+    "slug": "app-shell",
+    "title": "App shell",
+    "summary": "The frame every console page lives in: sidebar nav, sticky top bar with the command palette, page head, then content. Build every other layout inside it.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "create-wizard",
+    "title": "Create wizard",
+    "summary": "A multi-step create flow with per-step validation, a review step that summarizes every choice, a cost estimate and a manifest diff before anything is created.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "dashboard",
+    "title": "Dashboard",
+    "summary": "An overview page that answers \"is everything ok, and if not, where?\" in one screen: stat strip, trend chart, firing alerts, distribution, capacity, recent deploys and a top-N table.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "detail-page",
+    "title": "Detail page",
+    "summary": "Everything about one resource: identity and status in the header, actions on the right, and tabbed sections for overview, metrics, logs, events and config.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "inference",
+    "title": "Inference endpoint",
+    "summary": "Domain page for a model-serving endpoint: request and token rates, TTFT, queue depth, per-model throughput, latency histogram with SLO marker, a request trace waterfall and replicas. Ported from _source/components/PageInference.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "list-page",
+    "title": "List page",
+    "summary": "A filterable, sortable, selectable table of one resource type, with pagination, bulk actions and a side drawer for quick inspection.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "login",
+    "title": "Login",
+    "summary": "Standalone sign-in page: SSO first, email + password second, inline errors, no app shell.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "logs-explorer",
+    "title": "Logs explorer",
+    "summary": "Query bar, time range, level filters, a volume histogram and a live log stream with a line-detail side panel.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "network",
+    "title": "Network fabric",
+    "summary": "Domain page for a datacenter fabric: throughput and drops, spine-leaf topology, a switch port grid and BGP neighbors. Ported from _source/components/PageNetwork.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "p2p",
+    "title": "P2P swarm",
+    "summary": "Domain page for a libp2p node: identity, peer counts and bandwidth, gossip mesh, Kademlia k-bucket fill and a peer table. Ported from _source/components/PageP2P.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "settings",
+    "title": "Settings",
+    "summary": "A long form split into titled sections with a sticky section nav, a save bar that appears only when something changed, and a separated danger zone with type-to-confirm delete.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "states",
+    "title": "Page states",
+    "summary": "One page showing the six states every data page must design for: ready, loading, empty, error, 403 and 404. Switch between them with the segmented control.",
+    "cat": "Layout"
+  },
+  {
+    "kind": "layouts",
+    "slug": "training",
+    "title": "Training run",
+    "summary": "Domain page for a distributed training run: pipeline stages, step/loss/throughput/MFU/ETA, loss curves, a GPU utilization heat grid, per-GPU tiles and the run log. Ported from _source/components/PageTraining.",
+    "cat": "Layout"
+  }
+]

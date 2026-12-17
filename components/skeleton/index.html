@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Feedback</span>
+  <span class="demo-bar__title">Skeleton</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Loading table</h2>
+    <p>Skeleton rows match the real columns and row height, so nothing jumps when data arrives. This one stays loading for the reference PNG.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-table-wrap" style="width:100%" aria-busy="true"><table class="fe-table"><thead><tr><th>Node</th><th>Status</th><th style="text-align:right">CPU</th><th style="text-align:right">p99</th></tr></thead><tbody><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Resolves to data — try it</h2>
+    <p>Loads for 1.5 s, then swaps in place. Reload to replay. The panel header and column titles are real from the start; only the values are placeholders.</p>
+    <div class="demo-stage demo-stage--block">
+      <div style="display:grid;gap:var(--space-3);width:100%">
+        <div><button class="fe-btn fe-btn--sm" id="reload">Reload</button></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:var(--space-4)">
+          <div class="fe-panel"><div class="fe-panel__head"><h3 class="fe-panel__title">Nodes</h3><span class="fe-panel__meta" id="meta">loading…</span></div><div class="fe-panel__body--flush" id="tbl"></div></div>
+          <div class="fe-panel"><div class="fe-panel__head"><h3 class="fe-panel__title">Summary</h3></div><div class="fe-panel__body" id="sum"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var SK = '<tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr><tr><td><span class="fe-skel fe-skel--text"></span></td><td><span class="fe-skel" style="width:72px"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td><td><span class="fe-skel fe-skel--num" style="margin-left:auto"></span></td></tr>';
+  function load() {
+    var t = document.getElementById("tbl"), s = document.getElementById("sum");
+    document.getElementById("meta").textContent = "loading…"; t.setAttribute("aria-busy", "true");
+    t.innerHTML = '<table class="fe-table"><thead><tr><th>Node</th><th>Status</th><th style="text-align:right">CPU</th><th style="text-align:right">p99</th></tr></thead><tbody>' + SK + "</tbody></table>";
+    s.innerHTML = '<div style="display:grid;gap:var(--space-3)"><span class="fe-skel" style="width:40%"></span><span class="fe-skel" style="height:24px;width:60%"></span><span class="fe-skel fe-skel--text"></span><span class="fe-skel" style="width:80%"></span></div>';
+    setTimeout(function () {
+      var rows = FeMock.nodes.slice(0, 5).map(function (n) { return "<tr><td>" + n.name + '</td><td><span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + '</span></td><td class="fe-num" style="text-align:right">' + (n.cpu == null ? "—" : n.cpu + " %") + '</td><td class="fe-num" style="text-align:right">' + (n.p99 == null ? "—" : n.p99 + " ms") + "</td></tr>"; }).join("");
+      t.querySelector("tbody").innerHTML = rows; t.removeAttribute("aria-busy");
+      document.getElementById("meta").textContent = "5 of 48 · 14:02:11";
+      var ok = FeMock.nodes.filter(function (n) { return n.level === "ok"; }).length;
+      s.innerHTML = '<dl class="fe-kv"><dt>Healthy</dt><dd class="fe-num">' + ok + ' / 48</dd><dt>Version</dt><dd class="fe-num">v2.14.0</dd><dt>Region</dt><dd class="fe-num">4</dd></dl>';
+    }, 1500);
+  }
+  document.getElementById("reload").addEventListener("click", load); load();
+</script>
+</body>
+</html>

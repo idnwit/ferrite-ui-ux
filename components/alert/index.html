@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Feedback</span>
+  <span class="demo-bar__title">Alert</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Levels</h2>
+    <p>Inline banner inside the page or panel it is about. The mono tag repeats the level in words, so status never relies on color alone.</p>
+    <div class="demo-stage demo-stage--block">
+      <div style="display:grid;gap:var(--space-2);width:100%">
+        <div class="fe-alert fe-alert--err" role="alert"><span class="fe-alert__tag">err</span><div><div class="fe-alert__title">sg-core-07 failed health check</div><div class="fe-alert__body">3 consecutive failures since 14:02:11. Traffic moved to sg-core-08.</div></div><span></span></div>
+        <div class="fe-alert fe-alert--warn"><span class="fe-alert__tag">warn</span><div><div class="fe-alert__title">TLS certificate expires in 6 days</div></div><span></span></div>
+        <div class="fe-alert fe-alert--ok"><span class="fe-alert__tag">ok</span><div><div class="fe-alert__title">All 48 nodes on v2.14.0</div></div><span></span></div>
+        <div class="fe-alert fe-alert--info"><span class="fe-alert__tag">info</span><div><div class="fe-alert__title">Rolling deploy v2.14.0 · 12/48 nodes</div></div><span></span></div>
+        <div class="fe-alert"><span class="fe-alert__tag">note</span><div><div class="fe-alert__title">This setting only applies to new nodes.</div></div><span></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>With action — try it</h2>
+    <p>The action fixes the problem in place. Here, Renew shows busy, then the banner turns into an ok banner.</p>
+    <div class="demo-stage demo-stage--block">
+      <div id="cert" class="fe-alert fe-alert--warn" style="width:100%"><span class="fe-alert__tag">warn</span><div><div class="fe-alert__title">TLS certificate for api.ferrite.local expires in 6 days</div><div class="fe-alert__body">Issued by internal-ca · expires 2026-12-23 00:00 UTC</div></div><button class="fe-btn fe-btn--sm" id="renew">Renew now</button></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Dismissible</h2>
+    <p>Only informational banners are dismissible. Errors stay until the condition clears. Dismissal is remembered per user, not per page load.</p>
+    <div class="demo-stage demo-stage--block">
+      <div style="display:grid;gap:var(--space-2);width:100%" id="dismiss-host">
+        <div class="fe-alert fe-alert--info"><span class="fe-alert__tag">info</span><div><div class="fe-alert__title">Maintenance window Sat 02:00–04:00 UTC</div><div class="fe-alert__body">fra-02 nodes restart one at a time.</div></div><button class="fe-close" aria-label="Dismiss" data-dismiss>×</button></div>
+        <div class="fe-alert"><span class="fe-alert__tag">note</span><div><div class="fe-alert__title">New: per-node log retention in Settings → Logs.</div></div><button class="fe-close" aria-label="Dismiss" data-dismiss>×</button></div>
+      </div>
+      <div><button class="fe-btn fe-btn--sm fe-btn--ghost" id="restore">Restore banners</button></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Form-level error</h2>
+    <p>At the top of a form after a failed submit: say what failed and how many fields need attention.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="fe-alert fe-alert--err" role="alert" style="width:100%"><span class="fe-alert__tag">err</span><div><div class="fe-alert__title">Pool not created: 2 fields need attention</div><div class="fe-alert__body">cidr overlaps 10.2.0.0/16 · max_nodes must be ≤ 256</div></div><span></span></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var host = document.getElementById("dismiss-host"), saved = host.innerHTML;
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-dismiss]"); if (b) b.closest(".fe-alert").remove(); });
+  document.getElementById("restore").addEventListener("click", function () { host.innerHTML = saved; });
+  document.getElementById("renew").addEventListener("click", function () {
+    var b = this; b.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      var c = document.getElementById("cert"); c.className = "fe-alert fe-alert--ok";
+      c.innerHTML = '<span class="fe-alert__tag">ok</span><div><div class="fe-alert__title">Certificate renewed</div><div class="fe-alert__body">api.ferrite.local · valid until 2027-03-17 00:00 UTC</div></div><span></span>';
+    }, 1200);
+  });
+</script>
+</body>
+</html>

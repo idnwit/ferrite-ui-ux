@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Navigation</span>
+  <span class="demo-bar__title">Tabs</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Resource tabs — click or use ← →</h2>
+    <p>Tabs switch views of one resource. Each tab owns a panel through <code class="fe-inline-code">aria-controls</code>; only the selected tab is in the Tab order, arrow keys move between tabs. The URL hash follows the tab so the view can be shared.</p>
+    <div class="demo-stage">
+
+      <div style="width:100%;display:grid;gap:var(--space-4)">
+        <div class="fe-tabs" role="tablist" aria-label="Node hn-edge-02" id="t1">
+          <button class="fe-tab" role="tab" id="tab-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
+          <button class="fe-tab" role="tab" id="tab-events" aria-controls="p-events" aria-selected="false">Events <span class="fe-count">5</span></button>
+          <button class="fe-tab" role="tab" id="tab-logs" aria-controls="p-logs" aria-selected="false">Logs</button>
+          <button class="fe-tab" role="tab" id="tab-config" aria-controls="p-config" aria-selected="false">Config</button>
+          <button class="fe-tab" role="tab" id="tab-gpus" aria-controls="p-gpus" aria-selected="false">GPUs <span class="fe-count">8</span></button>
+        </div>
+        <div role="tabpanel" id="p-overview" aria-labelledby="tab-overview">
+          <dl class="fe-kv"><dt>Status</dt><dd><span class="fe-status fe-status--warn"><span class="fe-dot"></span>High load</span></dd><dt>Address</dt><dd class="mono">10.0.4.12</dd><dt>Version</dt><dd class="mono">v2.14.0</dd><dt>Uptime</dt><dd class="mono">41d 7h</dd><dt>p99 latency</dt><dd class="mono">7.20 ms</dd></dl>
+        </div>
+        <div role="tabpanel" id="p-events" aria-labelledby="tab-events" hidden>
+          <div class="fe-table-wrap"><table class="fe-table fe-table--compact"><thead><tr><th>Time</th><th>Event</th><th>Detail</th></tr></thead><tbody id="ev"></tbody></table></div>
+        </div>
+        <div role="tabpanel" id="p-logs" aria-labelledby="tab-logs" hidden>
+          <div id="logs-body"></div>
+        </div>
+        <div role="tabpanel" id="p-config" aria-labelledby="tab-config" hidden>
+          <pre class="fe-code"><span class="k">region</span> = <span class="s">"hn-edge"</span>
+<span class="k">max_conns</span> = <span class="n">4096</span>
+<span class="k">slo_p99_ms</span> = <span class="n">5.0</span>  <span class="c"># alert above this</span></pre>
+        </div>
+        <div role="tabpanel" id="p-gpus" aria-labelledby="tab-gpus" hidden>
+          <div class="fe-empty"><span class="fe-empty__glyph">no gpus</span><p class="fe-empty__title">This node has no GPUs attached</p><p class="fe-empty__body">GPU metrics appear here when a device is visible to NVML. Check the driver on hn-edge-02.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Lazy panels with loading state</h2>
+    <p>The Logs tab above fetches on first open: a skeleton shows for the request, then the content swaps in. Counts update when data changes, without moving the tab positions.</p>
+    <div class="demo-stage">
+
+      <div style="width:100%;display:grid;gap:var(--space-3)">
+        <div class="fe-tabs" role="tablist" aria-label="Job filters" id="t2">
+          <button class="fe-tab" role="tab" aria-selected="true">Running <span class="fe-count" id="c-run">12</span></button>
+          <button class="fe-tab" role="tab" aria-selected="false">Queued <span class="fe-count" id="c-q">31</span></button>
+          <button class="fe-tab" role="tab" aria-selected="false">Failed <span class="fe-count" id="c-f">2</span></button>
+        </div>
+        <div style="display:flex;gap:var(--space-2);align-items:center"><button class="fe-btn fe-btn--sm" id="tick">Simulate job finishing</button><span class="fe-label-text" id="t2sel">showing: running</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var ev = document.getElementById("ev");
+FeMock.events.forEach(function (e) { var tr = document.createElement("tr"); tr.innerHTML = '<td class="id"></td><td><span class="fe-status fe-status--' + e.level + '"><span class="fe-dot"></span></span></td><td class="id"></td>'; tr.cells[0].textContent = e.ts; tr.cells[1].firstChild.append(e.title); tr.cells[2].textContent = e.meta; ev.appendChild(tr); });
+var loaded = false;
+function onTab(id) {
+  history.replaceState(null, "", "#" + id.replace("tab-", ""));
+  if (id === "tab-logs" && !loaded) {
+    loaded = true; var b = document.getElementById("logs-body");
+    b.innerHTML = '<div style="display:grid;gap:8px"><span class="fe-skel fe-skel--text"></span><span class="fe-skel" style="width:80%"></span><span class="fe-skel" style="width:70%"></span></div>';
+    setTimeout(function () {
+      var h = '<pre class="fe-log" style="max-height:220px">';
+      for (var i = 0; i < 8; i++) { var l = FeMock.logLine(i * 3); h += '<div class="fe-log__line" data-level="' + l.level + '"><span class="fe-log__ts">' + l.ts + '</span><span class="fe-log__lvl">' + l.level + '</span><span class="fe-log__msg">' + l.msg + '</span></div>'; }
+      b.innerHTML = h + "</pre>";
+    }, 700);
+  }
+}
+document.getElementById("t1").addEventListener("click", function (e) { var t = e.target.closest('[role="tab"]'); if (t) onTab(t.id); });
+document.getElementById("t1").addEventListener("keydown", function (e) { setTimeout(function () { var t = document.querySelector('#t1 [aria-selected="true"]'); onTab(t.id); }); });
+var h = location.hash.slice(1); if (h && document.getElementById("tab-" + h)) document.getElementById("tab-" + h).click();
+document.getElementById("t2").addEventListener("fe:change", function (e) { document.getElementById("t2sel").textContent = "showing: " + e.detail.split(" ")[0].toLowerCase(); });
+document.getElementById("tick").addEventListener("click", function () {
+  var r = document.getElementById("c-run"), q = document.getElementById("c-q");
+  r.textContent = Math.max(0, +r.textContent - 1 + (+q.textContent > 0 ? 1 : 0)); q.textContent = Math.max(0, +q.textContent - 1);
+  Ferrite.toast({ level: "ok", title: "job-" + (4100 + Math.floor(FeMock.rnd() * 99)) + " finished", body: "queued job started on hn-dc1-03" });
+});
+</script>
+</body>
+</html>

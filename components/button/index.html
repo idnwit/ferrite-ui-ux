@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Actions</span>
+  <span class="demo-bar__title">Button</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Variants</h2>
+    <p>One primary per region. Secondary is the default. Ghost for low-emphasis row actions. Danger for destructive actions, always followed by a confirm step.</p>
+    <div class="demo-stage">
+      <button class="fe-btn fe-btn--primary">Deploy</button>
+      <button class="fe-btn">Restart</button>
+      <button class="fe-btn fe-btn--ghost">View logs</button>
+      <button class="fe-btn fe-btn--danger" data-fe-open="#confirm">Drain node</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Sizes</h2>
+    <p><code class="fe-inline-code">--sm</code> 24px inside table rows and dense toolbars, default 28px, <code class="fe-inline-code">--lg</code> 32px for standalone forms.</p>
+    <div class="demo-stage" style="align-items:center">
+      <button class="fe-btn fe-btn--sm">Small</button>
+      <button class="fe-btn">Default</button>
+      <button class="fe-btn fe-btn--lg fe-btn--primary">Large</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>States — try them</h2>
+    <p>Click "Restart" to see the busy state: label hides, spinner shows, repeat clicks are blocked, then a toast reports the outcome. Disabled buttons should carry a tooltip saying why.</p>
+    <div class="demo-stage" style="align-items:center">
+      <button class="fe-btn fe-btn--primary" data-fe-busy="1400" id="restart">Restart</button>
+      <button class="fe-btn" aria-busy="true">Saving</button>
+      <span data-tip="Requires admin role"><button class="fe-btn fe-btn--primary" disabled>Delete cluster</button></span>
+      <button class="fe-btn" style="outline:2px solid var(--focus);outline-offset:2px">Focus ring</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>Groups and toolbars</h2>
+    <div class="demo-stage" style="justify-content:space-between;width:100%">
+      <div class="fe-btn-group">
+        <button class="fe-btn fe-btn--sm">Export CSV</button>
+        <button class="fe-btn fe-btn--sm" aria-label="Refresh" data-tip="Refresh">↻</button>
+      </div>
+      <div class="fe-btn-group">
+        <button class="fe-btn">Cancel</button>
+        <button class="fe-btn fe-btn--primary">Save changes</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h2>In a table row</h2>
+    <div class="fe-table-wrap">
+      <table class="fe-table">
+        <thead><tr><th>Node</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>hn-edge-01 <span class="id">· 10.0.4.11</span></td><td><span class="fe-status fe-status--ok"><span class="fe-dot"></span>Healthy</span></td><td style="text-align:right"><button class="fe-btn fe-btn--sm fe-btn--ghost">Logs</button> <button class="fe-btn fe-btn--sm" data-fe-busy="900">Restart</button></td></tr>
+          <tr><td>sg-core-07 <span class="id">· 10.2.0.7</span></td><td><span class="fe-status fe-status--err"><span class="fe-dot"></span>Unreachable</span></td><td style="text-align:right"><button class="fe-btn fe-btn--sm fe-btn--ghost">Logs</button> <button class="fe-btn fe-btn--sm" data-fe-busy="900">Restart</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog class="fe-dialog" id="confirm" aria-labelledby="confirm-title">
+  <div class="fe-dialog__head"><h2 class="fe-dialog__title" id="confirm-title">Drain hn-edge-02?</h2><button class="fe-close" data-fe-close aria-label="Close">×</button></div>
+  <div class="fe-dialog__body"><div>Traffic moves to the other 47 nodes. <b>12 running jobs</b> will be rescheduled. The node stays drained until you uncordon it.</div></div>
+  <div class="fe-dialog__foot"><button class="fe-btn" data-fe-close>Cancel</button><button class="fe-btn fe-btn--danger" data-fe-close data-fe-toast='{"level":"ok","title":"hn-edge-02 drained","body":"12 jobs rescheduled in 3.1 s"}'>Drain node</button></div>
+</dialog>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+  document.getElementById("restart").addEventListener("fe:done", function () {
+    Ferrite.toast({ level: "ok", title: "hn-edge-01 restarted", body: "Back to healthy in 4.2 s" });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumb — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Navigation</span>
+  <span class="demo-bar__title">Breadcrumb</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Drill down — click a child, then a crumb</h2>
+    <p>A mock hierarchy cluster → region → node → GPU. Clicking a child appends a crumb; clicking any crumb goes back up. The last crumb is the current page and is not a link.</p>
+    <div class="demo-stage">
+
+      <div style="width:100%;display:grid;gap:var(--space-3)">
+        <nav aria-label="Breadcrumb"><ol class="fe-crumbs" id="crumbs"></ol></nav>
+        <h1 class="fe-pagehead__title" id="bt"></h1>
+        <div class="fe-table-wrap"><table class="fe-table fe-table--compact"><thead><tr><th id="kidh">Children</th><th>Status</th></tr></thead><tbody id="kids"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>In a page header</h2>
+    <p>Crumbs sit above the title in mono 12px. Long paths collapse the middle into “…”; the first and last two levels stay visible. Hover the ellipsis to see the full path.</p>
+    <div class="demo-stage">
+
+      <div class="fe-pagehead" style="width:100%">
+        <div>
+          <nav aria-label="Breadcrumb"><ol class="fe-crumbs"><li><a href="#">clusters</a></li><li><span data-tip="hn-dc1 / racks / r12 / hosts" tabindex="0">…</span></li><li><a href="#">hn-dc1-r12-07</a></li><li><span aria-current="page">gpu3</span></li></ol></nav>
+          <h1 class="fe-pagehead__title">gpu3 <span class="fe-status fe-status--err"><span class="fe-dot"></span>XID 79</span></h1>
+        </div>
+        <div class="fe-toolbar"><button class="fe-btn">Reset GPU</button><button class="fe-btn fe-btn--danger">Drain host</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var tree = { name: "clusters", kids: {
+  "hn-dc1": { kids: { "hn-dc1-01": { kids: { gpu0: {}, gpu1: {}, gpu2: {}, gpu3: { level: "err" } } }, "hn-dc1-02": { level: "warn", kids: { gpu0: {}, gpu1: {} } } } },
+  "sg-core": { kids: { "sg-core-07": { level: "err", kids: {} }, "sg-core-08": { kids: { gpu0: {} } } } },
+  "fra-02": { level: "off", kids: {} } } };
+var path = ["hn-dc1"];
+function nodeAt(p) { var n = tree; p.forEach(function (k) { n = n.kids[k]; }); return n; }
+var LV = { ok: "Healthy", warn: "High load", err: "Unreachable", off: "Drained" };
+function render() {
+  var ol = document.getElementById("crumbs"); ol.innerHTML = "";
+  ["clusters"].concat(path).forEach(function (k, i, a) {
+    var li = document.createElement("li"), last = i === a.length - 1;
+    var el = document.createElement(last ? "span" : "a"); el.textContent = k;
+    if (last) el.setAttribute("aria-current", "page"); else { el.href = "#"; el.onclick = function (e) { e.preventDefault(); path = path.slice(0, i); render(); }; }
+    li.appendChild(el); ol.appendChild(li);
+  });
+  var n = nodeAt(path), tb = document.getElementById("kids"); tb.innerHTML = "";
+  document.getElementById("bt").textContent = path.length ? path[path.length - 1] : "clusters";
+  document.getElementById("kidh").textContent = ["Region", "Node", "GPU", "—"][path.length] || "Child";
+  var ks = Object.keys(n.kids || {});
+  if (!ks.length) { tb.innerHTML = '<tr><td colspan="2" style="color:var(--ink-faint)">No children. This is a leaf resource.</td></tr>'; return; }
+  ks.forEach(function (k) {
+    var c = n.kids[k], lv = c.level || "ok", tr = document.createElement("tr");
+    tr.innerHTML = '<td><a href="#"></a></td><td><span class="fe-status fe-status--' + lv + '"><span class="fe-dot"></span>' + LV[lv] + "</span></td>";
+    var a = tr.querySelector("a"); a.textContent = k; a.onclick = function (e) { e.preventDefault(); path.push(k); render(); };
+    tb.appendChild(tr);
+  });
+}
+render();
+</script>
+</body>
+</html>

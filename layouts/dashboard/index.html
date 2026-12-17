@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Layout · Overview</span>
+  <span class="demo-bar__title">Dashboard</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<div class="fe-app">
+  <nav class="fe-nav" aria-label="Main">
+    <div class="fe-nav__brand"><span class="fe-mark"></span>ferrite</div>
+    <a class="fe-nav__item" href="#" aria-current="page">Overview</a>
+    <a class="fe-nav__item" href="#">Nodes <span class="fe-count">48</span></a>
+    <a class="fe-nav__item" href="#">Deployments <span class="fe-count">7</span></a>
+    <a class="fe-nav__item" href="#">Volumes <span class="fe-count">112</span></a>
+    <div class="fe-nav__section">Observe</div>
+    <a class="fe-nav__item" href="#">Logs</a>
+    <a class="fe-nav__item" href="#">Alerts <span class="fe-count" id="navalerts">3</span></a>
+  </nav>
+
+  <main class="fe-main">
+    <div class="fe-pagehead">
+      <div>
+        <div class="fe-pagehead__crumb">prod-apse1 / overview</div>
+        <h1 class="fe-pagehead__title">Overview</h1>
+      </div>
+      <div class="fe-toolbar">
+        <span class="fe-faint fe-num" style="font-size:12px" id="asof">as of 14:05:30</span>
+        <div class="fe-seg" role="group" aria-label="Time range" id="range"><button type="button" aria-pressed="false">15m</button><button type="button" aria-pressed="true">1h</button><button type="button" aria-pressed="false">6h</button><button type="button" aria-pressed="false">24h</button></div>
+        <label class="fe-switch"><input type="checkbox" id="auto" checked>Auto-refresh 10 s</label>
+      </div>
+    </div>
+
+    <div class="fe-stats">
+      <div class="fe-stat"><span class="fe-stat__label">Availability · 30d</span><span class="fe-stat__value">99.962<span class="fe-stat__unit">%</span></span><span class="fe-stat__delta">SLO 99.950 %</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">Requests</span><span class="fe-stat__value" data-live="12480">12 480<span class="fe-stat__unit">req/s</span></span><span class="fe-stat__delta" data-trend="good">+4.2% / 1h</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">P99 latency</span><span class="fe-stat__value">4.81<span class="fe-stat__unit">ms</span></span><span class="fe-stat__delta">±0.1 ms / 1h</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">Error budget left</span><span class="fe-stat__value">24<span class="fe-stat__unit">%</span></span><span class="fe-stat__delta" data-trend="bad">−18 pp / 7d</span></div>
+      <div class="fe-stat"><span class="fe-stat__label">Spend · month</span><span class="fe-stat__value">$18 240</span><span class="fe-stat__delta">forecast $26 900</span></div>
+    </div>
+
+    <div class="fe-grid fe-grid--2-1">
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Traffic</h2><span class="fe-panel__meta" id="meta1">1h · 2m buckets</span></header>
+        <div class="fe-panel__body"><div class="fe-chart" id="traffic"></div></div>
+      </section>
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Firing alerts</h2><span class="fe-badge fe-badge--err" id="firing">3 firing</span></header>
+        <div class="fe-panel__body--flush" id="alerts"></div>
+      </section>
+    </div>
+
+    <div class="fe-grid fe-grid--3">
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Latency distribution</h2><span class="fe-panel__meta">p99 &lt; 5 ms</span></header>
+        <div class="fe-panel__body"><div class="fe-bars" id="hist"></div></div>
+      </section>
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Capacity</h2><span class="fe-panel__meta">48 nodes</span></header>
+        <div class="fe-panel__body fe-stack">
+          <div class="fe-meter" data-level="warn"><div class="fe-meter__row"><span>CPU</span><span>78 % · 1 497 / 1 920 vCPU</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:78%"></div></div></div>
+          <div class="fe-meter" data-level="ok"><div class="fe-meter__row"><span>Memory</span><span>61 % · 937 / 1 536 GiB</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:61%"></div></div></div>
+          <div class="fe-meter" data-level="err"><div class="fe-meter__row"><span>Disk · sg-core</span><span>92 % · 11.0 / 12.0 TiB</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:92%"></div></div></div>
+          <div class="fe-meter" data-level="ok"><div class="fe-meter__row"><span>Network egress</span><span>34 % · 13.6 / 40 Gbps</span></div><div class="fe-meter__track"><div class="fe-meter__fill" style="--value:34%"></div></div></div>
+        </div>
+      </section>
+      <section class="fe-panel">
+        <header class="fe-panel__head"><h2 class="fe-panel__title">Deploys</h2><a class="fe-panel__meta" href="#">all deploys</a></header>
+        <div class="fe-panel__body"><ol class="fe-timeline">
+          <li class="fe-timeline__item"><span class="fe-timeline__ts">13:41</span><span class="fe-timeline__rail"><span class="fe-dot" style="color:var(--ok)"></span></span><div class="fe-timeline__body">v2.14.0 · api<div class="fe-timeline__meta">48/48 nodes · 9m 12s · giang</div></div></li>
+          <li class="fe-timeline__item"><span class="fe-timeline__ts">11:20</span><span class="fe-timeline__rail"><span class="fe-dot" style="color:var(--err)"></span></span><div class="fe-timeline__body">v2.14.0-rc2 · api<div class="fe-timeline__meta">rolled back at 6/48 · p99 regression</div></div></li>
+          <li class="fe-timeline__item"><span class="fe-timeline__ts">09:02</span><span class="fe-timeline__rail"><span class="fe-dot" style="color:var(--ok)"></span></span><div class="fe-timeline__body">v0.9.3 · ingest<div class="fe-timeline__meta">12/12 nodes · 2m 40s · ci</div></div></li>
+        </ol></div>
+      </section>
+    </div>
+
+    <section class="fe-panel">
+      <header class="fe-panel__head"><h2 class="fe-panel__title">Top nodes by CPU</h2>
+        <div class="fe-row"><div class="fe-seg" role="group" aria-label="Top N metric" id="topby"><button type="button" aria-pressed="true" value="cpu">cpu</button><button type="button" aria-pressed="false" value="mem">mem</button><button type="button" aria-pressed="false" value="p99">p99</button></div></div>
+      </header>
+      <table class="fe-table">
+        <thead><tr><th style="width:40px">#</th><th>Node</th><th>Status</th><th>Region</th><th class="num">CPU</th><th class="num">Mem</th><th class="num">P99</th><th>Trend · 1h</th></tr></thead>
+        <tbody id="top"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script src="../../assets/js/ferrite-charts.js"></script>
+<script>
+(function () {
+  var M = FeMock, L = FeLayout, nf = L.nf, $ = function (id) { return document.getElementById(id); };
+  var steps = { "15m": 0.5, "1h": 2, "6h": 12, "24h": 48 };
+  function labels(n, step) { var o = []; for (var i = 0; i < n; i++) { var t = 14 * 60 + 4 - (n - 1 - i) * step; t = (t + 1440) % 1440; o.push(String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.round(t % 60)).padStart(2, "0")); } return o; }
+  function draw(r) {
+    L.lineChart($("traffic"), { unit: "req/s", labels: labels(30, steps[r]), series: [{ name: "ingress", data: M.series(30, 12000, 900) }, { name: "egress", data: M.series(30, 8000, 700) }], limit: { value: 18000, label: "provisioned 18 000 req/s" } });
+    $("meta1").textContent = r + " · " + (steps[r] < 1 ? steps[r] * 60 + "s" : steps[r] + "m") + " buckets";
+  }
+  draw("1h");
+  $("range").addEventListener("fe:change", function (e) { draw(e.detail); });
+
+  var alerts = [
+    { lvl: "err", title: "sg-core-07 unreachable", meta: "since 14:02:11 · health check 3/3 failed" },
+    { lvl: "err", title: "Disk sg-core 92 % full", meta: "since 13:20:04 · fills in ~2d at current rate" },
+    { lvl: "warn", title: "hn-edge-02 p99 above SLO", meta: "since 13:58:40 · 7.20 ms > 5.00 ms" }
+  ];
+  function drawAlerts() {
+    $("alerts").innerHTML = alerts.length ? '<table class="fe-table"><tbody>' + alerts.map(function (a, i) {
+      return '<tr><td style="white-space:normal;padding-top:8px;padding-bottom:8px"><span class="fe-status fe-status--' + a.lvl + '"><span class="fe-dot"></span>' + (a.lvl === "err" ? "Critical" : "Warning") + '</span><div style="font-weight:500">' + a.title + '</div><div class="fe-faint" style="font-size:12px">' + a.meta + '</div></td><td class="fe-table__actions fe-table__actions--visible" style="vertical-align:top;padding-top:8px"><button class="fe-btn fe-btn--sm" data-ack="' + i + '">Ack</button></td></tr>';
+    }).join("") + "</tbody></table>" : '<div class="fe-empty"><span class="fe-empty__glyph">0 firing</span><p class="fe-empty__title">No alerts firing</p><p class="fe-empty__body">Last alert resolved at 14:06:02.</p></div>';
+    $("firing").textContent = alerts.length + " firing"; $("firing").className = "fe-badge fe-badge--" + (alerts.length ? "err" : "ok"); $("navalerts").textContent = alerts.length;
+  }
+  drawAlerts();
+  $("alerts").addEventListener("click", function (e) { var b = e.target.closest("[data-ack]"); if (!b) return; var a = alerts.splice(+b.dataset.ack, 1)[0]; drawAlerts(); Ferrite.toast({ level: "ok", title: "Acknowledged: " + a.title, action: { label: "Undo", run: function () { alerts.push(a); drawAlerts(); } } }); });
+
+  var h = [2, 6, 18, 44, 80, 100, 86, 60, 38, 22, 13, 8, 5, 3, 2, 1];
+  L.bars($("hist"), h, { h: 140, tips: h.map(function (v, i) { return (i * 0.5).toFixed(1) + "–" + ((i + 1) * 0.5).toFixed(1) + " ms\n" + nf(v * 1210) + " req"; }), tone: function (v, i) { return i >= 10 ? "warn" : ""; }, axis: ["0 ms", "2 ms", "4 ms", "6 ms", "8 ms"] });
+
+  function drawTop(by) {
+    var list = M.nodes.filter(function (n) { return n[by] != null; }).sort(function (a, b) { return b[by] - a[by]; }).slice(0, 6);
+    $("top").innerHTML = list.map(function (n, i) {
+      return '<tr><td class="id">' + (i + 1) + "</td><td>" + n.name + ' <span class="id">· ' + n.ip + '</span></td><td><span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + '</span></td><td class="id">' + n.region + '</td><td class="num">' + nf(n.cpu, 1) + ' %</td><td class="num">' + nf(n.mem, 1) + ' GiB</td><td class="num">' + nf(n.p99, 2) + " ms</td><td>" + L.spark(M.series(20, 50, 12), n.level === "warn" ? "warn" : "") + "</td></tr>";
+    }).join("");
+    document.querySelector("#topby").closest(".fe-panel").querySelector(".fe-panel__title").textContent = "Top nodes by " + by.toUpperCase().replace("P99", "p99");
+  }
+  drawTop("cpu");
+  $("topby").addEventListener("fe:change", function () { drawTop(this.querySelector('[aria-pressed="true"]').value); });
+
+  var timer, sec = 30;
+  function tick() { sec += 10; var v = 12000 + Math.round(M.rnd() * 900); var el = document.querySelector("[data-live]"); el.firstChild.nodeValue = nf(v); $("asof").textContent = "as of 14:0" + (5 + Math.floor(sec / 60)) + ":" + String(sec % 60).padStart(2, "0"); }
+  function setAuto(on) { clearInterval(timer); if (on && !Ferrite.reducedMotion()) timer = setInterval(tick, 10000); }
+  setAuto(true);
+  $("auto").addEventListener("change", function () { setAuto(this.checked); });
+})();
+</script>
+</body>
+</html>

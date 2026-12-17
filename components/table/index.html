@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Data display</span>
+  <span class="demo-bar__title">Table</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Sortable, selectable, row actions</h2>
+    <p>Click a column header to sort (numbers right-aligned, missing values sort last). Tick rows to reveal the bulk bar. Hover or focus a row to reveal its actions.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-bulkbar" id="bulk" hidden data-fe-bulkbar><span class="fe-bulkbar__count">0 selected</span><button class="fe-btn fe-btn--sm" data-fe-busy="900">Restart</button><button class="fe-btn fe-btn--sm">Export CSV</button><button class="fe-btn fe-btn--sm fe-btn--danger" data-fe-toast='{"level":"ok","title":"Drain scheduled","body":"Selected nodes drain in 30 s"}'>Drain</button></div>
+      <div class="fe-table-wrap fe-table-wrap--scroll">
+        <table class="fe-table" data-fe-sortable data-fe-selectable data-fe-bulkbar="#bulk" id="t-main">
+          <thead><tr><th class="fe-table__check"><input type="checkbox" class="fe-check" aria-label="Select all"></th><th data-sort="text" aria-sort="ascending">Node</th><th data-sort="text" aria-sort="none">Status</th><th data-sort="text" aria-sort="none">Region</th><th class="num" data-sort="num" aria-sort="none">CPU %</th><th class="num" data-sort="num" aria-sort="none">Mem GiB</th><th class="num" data-sort="num" aria-sort="none">p99 ms</th><th>Version</th><th class="fe-table__actions"><span class="fe-sr" style="visibility:hidden">Actions</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="fe-table__foot" style="font:400 12px/16px var(--font-mono);color:var(--ink-faint)">48 nodes · sticky header, scroll inside the container</div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Compact</h2>
+    <p><code class="fe-inline-code">fe-table--compact</code>: 26px rows for dense side panels. Same sort behavior.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-table-wrap"><table class="fe-table fe-table--compact" data-fe-sortable id="t-compact"><thead><tr><th data-sort="text" aria-sort="none">Node</th><th data-sort="text" aria-sort="none">Status</th><th class="num" data-sort="num" aria-sort="descending">CPU %</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Empty and loading</h2>
+    <p>Empty rows say why and what to do next. Toggle the filter to see the empty state.</p>
+    <div class="demo-stage  demo-stage--block">
+      <div class="fe-toolbar"><div class="fe-seg" id="flt"><button aria-pressed="true" value="all">all</button><button aria-pressed="false" value="none">region=tok-01</button><button aria-pressed="false" value="loading">loading</button></div></div>
+      <div class="fe-table-wrap"><table class="fe-table" id="t-empty"><thead><tr><th>Node</th><th>Status</th><th class="num">CPU %</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var N = FeMock.nodes, F = FeMock.fmt;
+function cell(v, u) { return v == null ? '<td class="num missing" data-value="">—</td>' : '<td class="num">' + v.toFixed(u) + '</td>'; }
+function status(n) { return '<span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + '</span>'; }
+document.querySelector("#t-main tbody").innerHTML = N.map(function (n) {
+  return '<tr><td class="fe-table__check"><input type="checkbox" class="fe-check" aria-label="Select ' + n.name + '"></td><td data-value="' + n.name + '">' + n.name + ' <span class="id">· ' + n.ip + '</span></td><td>' + status(n) + '</td><td class="id">' + n.region + '</td>' + cell(n.cpu, 1) + cell(n.mem, 1) + cell(n.p99, 2) + '<td class="id">' + n.version + '</td><td class="fe-table__actions"><button class="fe-btn fe-btn--sm fe-btn--ghost">Logs</button> <button class="fe-btn fe-btn--sm" data-fe-busy="900">Restart</button></td></tr>';
+}).join("");
+document.querySelector("#t-compact tbody").innerHTML = N.slice(0, 8).sort(function (a, b) { return (b.cpu || -1) - (a.cpu || -1); }).map(function (n) {
+  return '<tr><td>' + n.name + '</td><td>' + status(n) + '</td>' + cell(n.cpu, 1) + '</tr>';
+}).join("");
+var te = document.querySelector("#t-empty tbody");
+function fill(m) {
+  if (m === "none") te.innerHTML = '<tr><td class="fe-table__empty" colspan="3"><b>No nodes match region=tok-01</b>48 nodes hidden by this filter. <a href="#" onclick="document.querySelector(\'#flt button\').click();return false">Clear filter</a></td></tr>';
+  else if (m === "loading") te.innerHTML = '<tr><td class="fe-table__empty" colspan="3"><span class="fe-spinner" aria-hidden="true"></span> Loading nodes…</td></tr>';
+  else te.innerHTML = N.slice(0, 3).map(function (n) { return '<tr><td>' + n.name + '</td><td>' + status(n) + '</td>' + cell(n.cpu, 1) + '</tr>'; }).join("");
+}
+fill("all");
+document.getElementById("flt").addEventListener("fe:change", function () { fill(this.querySelector('[aria-pressed="true"]').value); });
+</script>
+</body>
+</html>

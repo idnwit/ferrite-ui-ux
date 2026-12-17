@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Feedback</span>
+  <span class="demo-bar__title">Progress</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>States</h2>
+    <p>Determinate when you know the total, indeterminate when you do not, ok when done, err when it stopped. The label always carries the numbers and the state in words.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-5);width:560px">
+        <div class="fe-progress" id="p1" role="progressbar" aria-label="Upload snapshot-1217.tar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
+          <div class="fe-progress__row"><span>Upload snapshot-1217.tar</span><span class="fe-num">512 MiB / 1.2 GiB · 42 %</span></div>
+          <div class="fe-progress__track"><div class="fe-progress__fill" style="--value:42%"></div></div>
+        </div>        <div class="fe-progress" data-state="indeterminate" id="p2" role="progressbar" aria-label="Resolving dependencies" >
+          <div class="fe-progress__row"><span>Resolving dependencies</span><span class="fe-num">working…</span></div>
+          <div class="fe-progress__track"><div class="fe-progress__fill" style="--value:0%"></div></div>
+        </div>        <div class="fe-progress" data-level="ok" id="p3" role="progressbar" aria-label="Rollout v2.14.0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="fe-progress__row"><span>Rollout v2.14.0</span><span class="fe-num">48 / 48 nodes · done</span></div>
+          <div class="fe-progress__track"><div class="fe-progress__fill" style="--value:100%"></div></div>
+        </div>        <div class="fe-progress" data-level="err" id="p4" role="progressbar" aria-label="Rollout v2.14.0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+          <div class="fe-progress__row"><span>Rollout v2.14.0</span><span class="fe-num">failed at 12 / 48</span></div>
+          <div class="fe-progress__track"><div class="fe-progress__fill" style="--value:25%"></div></div><div class="fe-help fe-help--err">sg-core-07: health check timeout after 30 s. 36 nodes still on v2.13.2.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Upload — try it</h2>
+    <p>Shows bytes, percent and time left. Cancel is always available while running.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-3);width:560px">
+        <div class="fe-progress" id="up" role="progressbar" aria-label="Upload model-weights.safetensors" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fe-progress__row"><span>Upload model-weights.safetensors</span><span class="fe-num">—</span></div>
+          <div class="fe-progress__track"><div class="fe-progress__fill" style="--value:0%"></div></div>
+        </div>
+        <div class="fe-btn-group"><button class="fe-btn fe-btn--primary" id="up-go">Start upload</button><button class="fe-btn" id="up-cancel" disabled>Cancel</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Rollout — try it</h2>
+    <p>Node-by-node rollout. It stops at node 31 with a failure; the bar turns err, the count shows where it stopped, and Resume continues from there.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-3);width:560px">
+        <div class="fe-progress" id="ro" role="progressbar" aria-label="Rollout v2.15.0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fe-progress__row"><span>Rollout v2.15.0</span><span class="fe-num">0 / 48 nodes</span></div>
+          <div class="fe-progress__track"><div class="fe-progress__fill" style="--value:0%"></div></div>
+        </div>
+        <div class="fe-btn-group"><button class="fe-btn fe-btn--primary" id="ro-go">Start rollout</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+function set(el, pct, txt, level) {
+    el.querySelector(".fe-progress__fill").style.setProperty("--value", pct + "%");
+    el.setAttribute("aria-valuenow", Math.round(pct)); el.querySelector(".fe-progress__row .fe-num").textContent = txt;
+    if (level) el.dataset.level = level; else delete el.dataset.level;
+  }
+  var up = document.getElementById("up"), go = document.getElementById("up-go"), cancel = document.getElementById("up-cancel"), timer;
+  var TOTAL = 3.4 * 1024;
+  go.onclick = function () {
+    var done = 0; go.disabled = true; cancel.disabled = false;
+    timer = setInterval(function () {
+      done = Math.min(TOTAL, done + 140); var pct = done / TOTAL * 100, left = Math.ceil((TOTAL - done) / 140 * 0.2);
+      set(up, pct, (done / 1024).toFixed(1) + " GiB / 3.4 GiB · " + Math.round(pct) + " % · " + left + " s left");
+      if (done >= TOTAL) { clearInterval(timer); set(up, 100, "3.4 GiB · done", "ok"); go.disabled = false; cancel.disabled = true; go.textContent = "Upload again"; Ferrite.toast({ level: "ok", title: "Upload complete", body: "model-weights.safetensors · 3.4 GiB" }); }
+    }, 200);
+  };
+  cancel.onclick = function () { clearInterval(timer); set(up, 0, "cancelled"); go.disabled = false; cancel.disabled = true; };
+  var ro = document.getElementById("ro"), rgo = document.getElementById("ro-go"), at = 0;
+  rgo.onclick = function () {
+    rgo.disabled = true; delete ro.dataset.level; var h = ro.querySelector(".fe-help"); if (h) h.remove();
+    var t = setInterval(function () {
+      at++; set(ro, at / 48 * 100, at + " / 48 nodes");
+      if (at === 31) { clearInterval(t); set(ro, at / 48 * 100, "failed at 31 / 48", "err");
+        var m = document.createElement("div"); m.className = "fe-help fe-help--err"; m.textContent = "fra-02-31: image pull timeout after 60 s. 17 nodes still on v2.14.0."; ro.appendChild(m);
+        rgo.textContent = "Resume rollout"; rgo.disabled = false; }
+      if (at >= 48) { clearInterval(t); set(ro, 100, "48 / 48 nodes · done", "ok"); rgo.textContent = "Done"; }
+    }, 90);
+  };
+</script>
+</body>
+</html>

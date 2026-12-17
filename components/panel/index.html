@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Structure</span>
+  <span class="demo-bar__title">Panel</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Anatomy — head · meta · actions · body · foot</h2>
+    <p>The panel is the unit of layout and the unit of refresh. The meta in the head says how fresh the data is; it ticks live here. Refresh re-fetches only this panel.</p>
+    <div class="demo-stage demo-stage--block">
+
+      <div class="fe-grid fe-grid--2" style="width:100%">
+        <section class="fe-panel" id="live">
+          <div class="fe-panel__head"><div><h2 class="fe-panel__title">Replication</h2><span class="fe-panel__meta" id="ago">updated 0 s ago</span></div><div class="fe-toolbar"><button class="fe-btn fe-btn--sm fe-btn--ghost" id="refresh">Refresh</button></div></div>
+          <div class="fe-panel__body"><dl class="fe-kv"><dt>Leader</dt><dd class="mono">hn-dc1-03</dd><dt>Followers</dt><dd class="mono">4 / 4 in sync</dd><dt>Max lag</dt><dd class="mono" id="lag">12 ms</dd><dt>Last snapshot</dt><dd class="mono">snap-0412 · 12.1 GiB</dd></dl></div>
+          <div class="fe-panel__foot">Raft term 812 · auto refresh every 10 s</div>
+        </section>
+        <section class="fe-panel">
+          <div class="fe-panel__head"><h2 class="fe-panel__title">Nodes</h2><span class="fe-panel__meta">48 total · 1 unreachable</span></div>
+          <div class="fe-panel__body fe-panel__body--flush">
+            <table class="fe-table fe-table--compact"><thead><tr><th>Node</th><th>Status</th><th class="num">p99</th></tr></thead><tbody id="ntb"></tbody></table>
+          </div>
+          <div class="fe-panel__foot"><a href="#">View all 48 nodes</a></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>States — switch them</h2>
+    <p>Loading keeps the panel size with skeletons. Empty says why and what to do. Error says what failed, keeps the last data timestamp and offers Retry.</p>
+    <div class="demo-stage">
+
+      <div style="width:100%;display:grid;gap:var(--space-3)">
+        <div class="fe-seg" role="group" aria-label="Panel state" id="stsel" style="justify-self:start"><button aria-pressed="true" value="ok">loaded</button><button aria-pressed="false" value="loading">loading</button><button aria-pressed="false" value="empty">empty</button><button aria-pressed="false" value="error">error</button></div>
+        <section class="fe-panel" style="max-width:560px">
+          <div class="fe-panel__head"><h2 class="fe-panel__title">Active alerts</h2><span class="fe-panel__meta" id="smeta">updated 4 s ago</span></div>
+          <div class="fe-panel__body" id="sbody"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var tb = document.getElementById("ntb");
+FeMock.nodes.slice(0, 5).forEach(function (n) { var tr = document.createElement("tr"); tr.innerHTML = '<td>' + n.name + ' <span class="id">· ' + n.ip + '</span></td><td><span class="fe-status fe-status--' + n.level + '"><span class="fe-dot"></span>' + n.status + '</span></td><td class="num">' + (n.p99 == null ? "—" : n.p99.toFixed(2) + " ms") + "</td>"; tb.appendChild(tr); });
+var age = 0, ago = document.getElementById("ago");
+setInterval(function () { age++; ago.textContent = "updated " + age + " s ago"; if (age >= 10) doRefresh(); }, 1000);
+function doRefresh() { age = 0; ago.textContent = "updated just now"; document.getElementById("lag").textContent = Math.round(4 + FeMock.rnd() * 20) + " ms"; var b = document.querySelector("#live .fe-panel__body"); if (!Ferrite.reducedMotion()) { b.style.animation = "none"; b.offsetHeight; b.style.animation = "fe-flash 600ms linear"; } }
+var rb = document.getElementById("refresh");
+rb.addEventListener("click", function () { rb.setAttribute("aria-busy", "true"); setTimeout(function () { rb.removeAttribute("aria-busy"); doRefresh(); }, 500); });
+var S = {
+  ok: ['updated 4 s ago', '<div style="display:grid;gap:8px">' + FeMock.events.slice(0, 3).map(function (e) { return '<div style="display:flex;justify-content:space-between;gap:12px"><span class="fe-status fe-status--' + e.level + '"><span class="fe-dot"></span>' + e.title + '</span><span class="id" style="font:12px var(--font-mono);color:var(--ink-faint)">' + e.ts + '</span></div>'; }).join("") + "</div>"],
+  loading: ['loading…', '<div style="display:grid;gap:10px"><span class="fe-skel fe-skel--text"></span><span class="fe-skel" style="width:75%"></span><span class="fe-skel" style="width:50%"></span></div>'],
+  empty: ['updated 4 s ago', '<div class="fe-empty" style="padding:var(--space-5)"><span class="fe-empty__glyph">0 alerts</span><p class="fe-empty__title">No active alerts</p><p class="fe-empty__body">All 48 nodes are inside SLO. Resolved alerts are in the audit log.</p></div>'],
+  error: ['last data 14:02:11', '<div class="fe-alert fe-alert--err"><span class="fe-alert__tag">error</span><div><div class="fe-alert__title">Alerts API returned 503</div><div class="fe-alert__body">alertmanager.hn-dc1 timed out after 5 s. Showing nothing rather than stale alerts.</div></div><button class="fe-btn fe-btn--sm" id="retry">Retry</button></div>']
+};
+function setState(s) { document.getElementById("smeta").textContent = S[s][0]; document.getElementById("sbody").innerHTML = S[s][1]; var r = document.getElementById("retry"); if (r) r.onclick = function () { pick("loading"); setTimeout(function () { pick("ok"); }, 900); }; }
+function pick(s) { document.querySelectorAll("#stsel button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.value === s)); }); setState(s); }
+document.getElementById("stsel").addEventListener("fe:change", function (e) { setState(e.detail); });
+setState("ok");
+</script>
+</body>
+</html>

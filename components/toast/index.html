@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Feedback</span>
+  <span class="demo-bar__title">Toast</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+  <section class="demo-section">
+    <h2>Preview</h2>
+    <p>Static stack for the reference PNG. Live toasts stack in the bottom-right corner.</p>
+    <div class="demo-stage">
+      <div class="fe-toasts fe-toasts--inline">
+        <div class="fe-toast" data-level="ok" role="status"><span class="fe-toast__tag">ok</span><div><div class="fe-toast__title">hn-edge-01 restarted</div><div class="fe-toast__body">Back to healthy in 4.2 s</div></div><button class="fe-close" aria-label="Dismiss">×</button></div>
+        <div class="fe-toast" data-level="info" role="status"><span class="fe-toast__tag">info</span><div><div class="fe-toast__title">3 alerts archived</div><button class="fe-btn fe-btn--sm fe-toast__action">Undo</button></div><button class="fe-close" aria-label="Dismiss">×</button></div>
+        <div class="fe-toast" data-level="warn" role="status"><span class="fe-toast__tag">warn</span><div><div class="fe-toast__title">Deploy paused at 12/48</div><div class="fe-toast__body">p99 above SLO on 2 nodes</div></div><button class="fe-close" aria-label="Dismiss">×</button></div>
+        <div class="fe-toast" data-level="err" role="alert"><span class="fe-toast__tag">err</span><div><div class="fe-toast__title">Restart failed on sg-core-07</div><div class="fe-toast__body">connect timeout 10.2.0.7:7400 after 5 s</div></div><button class="fe-close" aria-label="Dismiss">×</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Levels — try them</h2>
+    <p>ok / info / warn auto-dismiss after 5 s (hover pauses the timer). err stays until dismissed, because the user may need to read or copy it.</p>
+    <div class="demo-stage">
+      <button class="fe-btn" data-fe-toast='{"level":"ok","title":"hn-edge-01 restarted","body":"Back to healthy in 4.2 s"}'>ok</button>
+      <button class="fe-btn" data-fe-toast='{"level":"info","title":"Snapshot scheduled","body":"prod-hn-01 · 02:00 UTC"}'>info</button>
+      <button class="fe-btn" data-fe-toast='{"level":"warn","title":"Deploy paused at 12/48","body":"p99 above SLO on 2 nodes"}'>warn</button>
+      <button class="fe-btn" data-fe-toast='{"level":"err","title":"Restart failed on sg-core-07","body":"connect timeout 10.2.0.7:7400 after 5 s"}'>err (persists)</button>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>With an undo action</h2>
+    <p>For reversible bulk actions, act immediately and offer Undo for 8 s instead of a confirm dialog.</p>
+    <div class="demo-stage">
+      <div style="display:grid;gap:var(--space-2);width:100%">
+        <div id="alerts" class="fe-faint fe-num" style="font-size:12px"></div>
+        <div><button class="fe-btn" id="archive">Archive 3 alerts</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>Async outcome</h2>
+    <p>The button shows busy, then a toast reports the outcome with numbers. This one fails every other time to show the error path with a Retry action.</p>
+    <div class="demo-stage">
+      <button class="fe-btn fe-btn--primary" id="sync">Sync replicas</button>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var alerts = ["sg-core-07 unreachable", "hn-edge-02 p99 above SLO", "fra-02-11 disk 91 %"], archived = [];
+  function render() { document.getElementById("alerts").textContent = alerts.length ? "open: " + alerts.join(" · ") : "open: —"; }
+  render();
+  document.getElementById("archive").addEventListener("click", function () {
+    if (!alerts.length) return; archived = alerts; alerts = []; render();
+    Ferrite.toast({ level: "info", title: archived.length + " alerts archived", duration: 8000, action: { label: "Undo", run: function () { alerts = archived; render(); Ferrite.toast({ level: "ok", title: "Restored " + alerts.length + " alerts" }); } } });
+  });
+  var n = 0, sync = document.getElementById("sync");
+  function run() {
+    sync.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      sync.removeAttribute("aria-busy");
+      if (n++ % 2 === 0) Ferrite.toast({ level: "ok", title: "12 replicas synced", body: "lag 0 ms · 1.8 s" });
+      else Ferrite.toast({ level: "err", title: "Sync failed on shard 7", body: "replica fra-02-11 refused: disk full (91 %)", action: { label: "Retry", run: run } });
+    }, 1000);
+  }
+  sync.addEventListener("click", run);
+</script>
+</body>
+</html>

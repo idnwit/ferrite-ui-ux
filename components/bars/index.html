@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bars — Ferrite</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/ferrite.css">
+<link rel="stylesheet" href="../../assets/css/demo.css">
+</head>
+<body class="fe-root">
+<header class="demo-bar">
+  <a href="../../fleet.html">← Fleet</a>
+  <span class="demo-bar__kind">Component · Visualization</span>
+  <span class="demo-bar__title">Bars</span>
+  <span class="fe-spacer"></span>
+  <a href="index.md">index.md</a>
+  <button class="fe-btn fe-btn--sm" data-fe-theme-toggle>Light theme</button>
+</header>
+
+<main class="demo-page">
+<section class="demo-section">
+    <h2>Latency histogram — hover a bar, click to inspect</h2>
+    <p>Columns are at most 24px with 2px gaps. Buckets over the SLO are warn/err toned. p50 and p99 markers carry both name and value. Switch the model to regenerate the distribution; click a bucket to see sample requests in it.</p>
+    <div class="demo-stage">
+
+      <div class="fe-panel" style="width:100%;max-width:680px">
+        <div class="fe-panel__head"><div><h2 class="fe-panel__title">TTFT distribution</h2><span class="fe-panel__meta" id="bm"></span></div>
+          <div class="fe-seg" role="group" aria-label="Model" id="model"><button aria-pressed="true" value="llama-70b">llama-70b</button><button aria-pressed="false" value="qwen-32b">qwen-32b</button><button aria-pressed="false" value="mixtral">mixtral</button></div></div>
+        <div class="fe-panel__body" style="display:grid;gap:var(--space-4)">
+          <div class="fe-bars"><div class="fe-bars__plot" style="--h:140px" id="plot"></div><div class="fe-bars__axis"><span>0 ms</span><span>100</span><span>200</span><span>300</span><span>400 ms</span></div></div>
+          <div class="fe-legend"><span><i class="box s1"></i>within slo</span><span><i class="box" style="background:var(--warn)"></i>&gt;300 ms</span><span><i class="box" style="background:var(--err)"></i>&gt;360 ms</span></div>
+          <div class="fe-inspect" id="bi" data-empty>Click a bucket to list sample requests.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/js/mock.js"></script>
+<script src="../../assets/js/ferrite.js"></script>
+<script>
+var shapes = { "llama-70b": [110, 45], "qwen-32b": [80, 35], "mixtral": [150, 70] };
+function gauss(x, m, s) { return Math.exp(-((x - m) * (x - m)) / (2 * s * s)); }
+function draw(m) {
+  var mu = shapes[m][0], sd = shapes[m][1], c = [], tot = 0;
+  for (var i = 0; i < 20; i++) { var v = Math.round(160 * gauss(i * 20 + 10, mu, sd) + 160 * .04 * gauss(i * 20 + 10, mu + 2.6 * sd, sd * 1.2) + FeMock.rnd() * 3); c.push(Math.max(1, v)); tot += c[i]; }
+  var mx = Math.max.apply(0, c), plot = document.getElementById("plot"), h = "", acc = 0, p50 = 0, p99 = 0;
+  c.forEach(function (v, i) { acc += v; if (!p50 && acc >= tot * .5) p50 = i * 20 + 10; if (!p99 && acc >= tot * .99) p99 = i * 20 + 10; var lo = i * 20, tone = lo >= 360 ? ' data-tone="err"' : lo >= 300 ? ' data-tone="warn"' : "", tip = lo + "–" + (lo + 20) + " ms\n" + v + " k req"; h += '<span class="fe-bar"' + tone + ' role="button" aria-pressed="false" style="--v:' + (v / mx * 100).toFixed(1) + '%" tabindex="0" data-i="' + i + '" data-tip="' + tip + '" aria-label="' + tip.replace("\n", ", ") + '"></span>'; });
+  h += '<span class="fe-bars__marker" style="left:' + (p50 / 4) + '%"><span>p50 ' + p50 + ' ms</span></span><span class="fe-bars__marker" style="left:' + (p99 / 4) + '%"><span>p99 ' + p99 + ' ms</span></span>';
+  plot.innerHTML = h; plot.counts = c;
+  document.getElementById("bm").textContent = FeMock.fmt(tot * 1000) + " requests · last 1h · 20 ms buckets";
+  var bi = document.getElementById("bi"); bi.setAttribute("data-empty", ""); bi.textContent = "Click a bucket to list sample requests.";
+}
+function inspect(b) {
+  document.querySelectorAll("#plot .fe-bar").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+  var i = +b.dataset.i, lo = i * 20, bi = document.getElementById("bi"), n = document.getElementById("plot").counts[i];
+  bi.removeAttribute("data-empty");
+  var rows = ""; for (var k = 0; k < 3; k++) rows += "<tr><td class=id>req_" + (Math.floor(FeMock.rnd() * 0xfffff)).toString(16) + "</td><td class=num>" + (lo + Math.floor(FeMock.rnd() * 20)) + " ms</td><td class=id>replica-" + (1 + Math.floor(FeMock.rnd() * 4)) + "</td></tr>";
+  bi.innerHTML = '<div class="fe-inspect__title">' + lo + "–" + (lo + 20) + ' ms <span class="fe-panel__meta">' + n + " k requests</span></div><table class=\"fe-table fe-table--compact\"><thead><tr><th>Request</th><th class=num>TTFT</th><th>Replica</th></tr></thead><tbody>" + rows + "</tbody></table>";
+}
+document.getElementById("plot").addEventListener("click", function (e) { var b = e.target.closest(".fe-bar"); if (b) inspect(b); });
+document.getElementById("plot").addEventListener("keydown", function (e) { var b = e.target.closest(".fe-bar"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); inspect(b); } });
+document.getElementById("model").addEventListener("fe:change", function (e) { draw(e.detail); });
+draw("llama-70b");
+</script>
+</body>
+</html>
