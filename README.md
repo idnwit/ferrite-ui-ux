@@ -81,3 +81,7 @@ node scripts/screenshot.mjs [slug]    # regenerate PNGs (needs Chrome; CHROME=/p
 python3 scripts/build-fleet.py        # regenerate fleet.html / fleet.json / docs/components.md
 python3 scripts/check-links.py        # fail on broken relative links in md/html
 ```
+
+## Live preview
+
+https://idnwit.github.io/ferrite-ui-ux/ is rebuilt by `.github/workflows/pages.yml` on every push to `main`. The workflow regenerates tokens, checks links, re-renders all PNGs and rebuilds the fleet.
