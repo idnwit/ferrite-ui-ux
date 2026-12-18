@@ -258,17 +258,27 @@ body.fe-root { margin: 0; }
 
 /* ---------- Nav ---------- */
 .fe-nav { display: grid; gap: 2px; width: var(--sidebar); padding: var(--space-3) var(--space-2); background: var(--surface); border-right: 1px solid var(--line); align-content: start; }
-.fe-nav__section { padding: var(--space-3) var(--space-2) var(--space-1); font: 500 11px/16px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+.fe-nav__section {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px var(--space-2); margin-bottom: 4px;
+  font: 600 11px/16px var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink); user-select: none;
+}
+.fe-nav__section::before {
+  content: ""; width: 3px; height: 10px; border-radius: 1px;
+  background: var(--line-control); flex: none;
+}
+.fe-nav__section--accent::before { background: var(--accent); }
 .fe-nav__item {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
   height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-md);
   font-size: 13px; color: var(--ink-muted); text-decoration: none !important;
 }
 .fe-nav__item:hover { background: var(--surface-raised); color: var(--ink); }
-.fe-nav__item[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.fe-nav__item[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; box-shadow: inset 2px 0 0 var(--accent); }
 .fe-nav__item .fe-count { font: 400 11px/16px var(--font-mono); color: var(--ink-faint); }
 .fe-nav__item[aria-current="page"] .fe-count { color: var(--accent); }
-.fe-nav__brand { display: flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-2); margin-bottom: var(--space-2); font-weight: 600; font-size: 14px; }
+.fe-nav__brand { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) var(--space-3); margin-bottom: var(--space-3); border-bottom: 1px solid var(--line); height: auto; font-weight: 600; font-size: 14px; }
 .fe-nav__brand .fe-mark { width: 10px; height: 10px; background: var(--accent); border-radius: var(--radius-sm); }
 
 /* =====================================================================
@@ -757,13 +767,15 @@ body.fe-root { margin: 0; }
    ===================================================================== */
 /* ---------- Nav: collapsible groups ---------- */
 .fe-nav__group { display: grid; gap: 2px; }
+.fe-nav__group + .fe-nav__group { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.fe-nav__group > .fe-nav__item, .fe-nav__items > .fe-nav__item { padding-left: calc(var(--space-3) + 6px); }
 .fe-nav__toggle {
   appearance: none; border: 0; background: transparent; cursor: pointer; width: 100%;
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
-  padding: var(--space-3) var(--space-2) var(--space-1); border-radius: var(--radius-sm);
-  font: 500 11px/16px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint);
+  padding: 4px var(--space-2); margin-bottom: 4px; border-radius: var(--radius-sm);
+  font: 600 11px/16px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
 }
-.fe-nav__toggle:hover { color: var(--ink-muted); }
+.fe-nav__toggle:hover { color: var(--ink); background: var(--surface-raised); }
 .fe-nav__toggle:focus-visible, .fe-nav__item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .fe-nav__toggle::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--dur-fast) linear; margin-right: 4px; }
 .fe-nav__toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
@@ -771,7 +783,7 @@ body.fe-root { margin: 0; }
 .fe-nav__items { display: grid; gap: 2px; }
 .fe-nav__item .fe-count[data-level="err"] { color: var(--err); }
 .fe-nav__item .fe-count[data-level="warn"] { color: var(--warn); }
-.fe-nav__foot { margin-top: var(--space-3); padding: var(--space-2); border-top: 1px solid var(--line); font: 400 11px/16px var(--font-mono); color: var(--ink-faint); }
+.fe-nav__foot { margin-top: var(--space-4); padding: var(--space-3) var(--space-2) var(--space-2); border-top: 1px solid var(--line); font: 400 11px/16px var(--font-mono); color: var(--ink-faint); }
 
 /* ---------- Legend swatch (box) ---------- */
 .fe-legend i.box { width: 10px; height: 10px; border-radius: 2px; }

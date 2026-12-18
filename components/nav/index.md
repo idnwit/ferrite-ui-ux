@@ -21,6 +21,7 @@ Primary sidebar navigation: product mark, grouped page links with counts, and th
 | Markup | Use for |
 |---|---|
 | `.fe-nav__section` (static label) | Short navs, under 8 items, that never need collapsing. |
+| `.fe-nav__section--accent` | Privileged or elevated group such as Admin; swaps the leading 3px marker to `--accent`. |
 | `.fe-nav__group > .fe-nav__toggle + .fe-nav__items` | Longer navs. The user collapses rarely used groups such as Admin. |
 | `.fe-count[data-level="warn\|err"]` | A count that needs attention: open alerts, failed jobs. |
 
@@ -36,7 +37,7 @@ Primary sidebar navigation: product mark, grouped page links with counts, and th
 
 ## UX rules
 
-1. **Two levels maximum.** Group → item. A third level means the information architecture is wrong. Move it to tabs on the target page.
+1. **Two levels maximum.** Group → item. Group headers are visually distinct (`--ink`, uppercase semibold mono, leading marker, top divider between groups) and child items indent beneath them. A third level means the information architecture is wrong. Move it to tabs on the target page.
 2. **Counts are signals, not decoration.** Show a count only when it changes a decision (open alerts, failed jobs). Colour it only when it needs attention, and keep the number visible so colour is never the only cue.
 3. **Always show where the user is.** The current item is set server-side so it survives reloads and deep links. Never rely on client JS for this.
 4. **Text first, no icon soup.** Labels are nouns of the resource ("Nodes", not "Manage nodes"). Icons for every item add scanning cost and no information.
@@ -68,7 +69,7 @@ Primary sidebar navigation: product mark, grouped page links with counts, and th
 
 ## Tokens
 
-`--sidebar`, `--surface`, `--surface-raised` (hover), `--line`, `--accent` / `--accent-soft` (current), `--ink-muted`, `--ink-faint`, `--err`, `--warn`, `--control-md`, `--radius-md`, `--focus`.
+`--sidebar`, `--surface`, `--surface-raised` (hover), `--line`, `--line-control`, `--accent` / `--accent-soft` (current), `--ink`, `--ink-muted`, `--ink-faint`, `--err`, `--warn`, `--control-md`, `--radius-md`, `--focus`.
 
 ## Do / Don't
 
